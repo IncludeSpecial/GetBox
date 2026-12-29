@@ -1,8 +1,35 @@
 [
   {
+    "id": "essentials",
+    "name": "Базовые утилиты",
+    "nameEn": "PC essentials",
+    "description": "Открывайте архивы, находите файлы и настраивайте Windows.",
+    "descriptionEn": "Open archives, find files and customize Windows.",
+    "packages": [
+      { "provider": "catalog", "packageId": "7zip" },
+      { "provider": "catalog", "packageId": "everything" },
+      { "provider": "catalog", "packageId": "powertoys" }
+    ]
+  },
+  {
+    "id": "study-desk",
+    "name": "Для учёбы",
+    "nameEn": "Study desk",
+    "description": "Ведите конспекты, храните источники и повторяйте материал по карточкам.",
+    "descriptionEn": "Take notes, collect sources and review with flashcards.",
+    "packages": [
+      { "provider": "catalog", "packageId": "obsidian" },
+      { "provider": "catalog", "packageId": "anki" },
+      { "provider": "catalog", "packageId": "zotero" },
+      { "provider": "catalog", "packageId": "sumatrapdf" }
+    ]
+  },
+  {
     "id": "gaming-rig",
-    "name": "Gaming Rig",
-    "description": "Игровые лаунчеры и голосовой чат: Steam, Epic, GOG Galaxy, Discord",
+    "name": "Игровой компьютер",
+    "nameEn": "Gaming PC",
+    "description": "Соберите библиотеку игр и общайтесь с командой.",
+    "descriptionEn": "Build your game library and chat with teammates.",
     "packages": [
       { "provider": "catalog", "packageId": "steam" },
       { "provider": "catalog", "packageId": "epicgameslauncher" },
@@ -12,8 +39,10 @@
   },
   {
     "id": "dev-starter",
-    "name": "Dev Starter",
-    "description": "Базовый набор для разработчика: Git, Node.js, VS Code",
+    "name": "Старт в разработке",
+    "nameEn": "Developer starter",
+    "description": "Пишите код, запускайте JavaScript и работайте с Git.",
+    "descriptionEn": "Write code, run JavaScript and track changes with Git.",
     "packages": [
       { "provider": "catalog", "packageId": "git" },
       { "provider": "catalog", "packageId": "nodejs-lts" },
@@ -21,29 +50,74 @@
     ]
   },
   {
-    "id": "essentials",
-    "name": "Essentials",
-    "description": "Базовые утилиты: 7-Zip, Everything, PowerToys",
+    "id": "office-desk",
+    "name": "Документы и почта",
+    "nameEn": "Office desk",
+    "description": "Готовьте отчёты, читайте почту и собирайте PDF из сканов.",
+    "descriptionEn": "Write reports, check email and turn scans into PDFs.",
     "packages": [
-      { "provider": "catalog", "packageId": "7zip" },
-      { "provider": "catalog", "packageId": "everything" },
-      { "provider": "catalog", "packageId": "powertoys" }
+      { "provider": "catalog", "packageId": "libreoffice" },
+      { "provider": "catalog", "packageId": "thunderbird" },
+      { "provider": "catalog", "packageId": "naps2" },
+      { "provider": "catalog", "packageId": "pdf24" }
     ]
   },
   {
-    "id": "media-suite",
-    "name": "Media Suite",
-    "description": "Мультимедиа: VLC, Spotify, OBS",
+    "id": "remote-office",
+    "name": "Работа из дома",
+    "nameEn": "Remote work",
+    "description": "Участвуйте в созвонах и делитесь рабочими файлами.",
+    "descriptionEn": "Join meetings and share files with your team.",
     "packages": [
-      { "provider": "catalog", "packageId": "vlc" },
-      { "provider": "catalog", "packageId": "spotify" },
-      { "provider": "catalog", "packageId": "obs-studio" }
+      { "provider": "catalog", "packageId": "zoom" },
+      { "provider": "catalog", "packageId": "slack" },
+      { "provider": "catalog", "packageId": "google-drive" },
+      { "provider": "catalog", "packageId": "sharex" }
+    ]
+  },
+  {
+    "id": "creative-photo",
+    "name": "Обработка фото",
+    "nameEn": "Photo studio",
+    "description": "Разбирайте съёмки, проявляйте RAW и ретушируйте кадры.",
+    "descriptionEn": "Organize photos, develop RAW files and retouch your shots.",
+    "packages": [
+      { "provider": "catalog", "packageId": "digikam" },
+      { "provider": "catalog", "packageId": "darktable" },
+      { "provider": "catalog", "packageId": "gimp" }
+    ]
+  },
+  {
+    "id": "video-editing",
+    "name": "Монтаж видео",
+    "nameEn": "Video editing",
+    "description": "Обрезайте фрагменты, монтируйте ролики и добавляйте субтитры.",
+    "descriptionEn": "Trim clips, edit footage and add subtitles.",
+    "packages": [
+      { "provider": "catalog", "packageId": "losslesscut" },
+      { "provider": "catalog", "packageId": "kdenlive" },
+      { "provider": "catalog", "packageId": "subtitleedit" },
+      { "provider": "catalog", "packageId": "handbrake" }
+    ]
+  },
+  {
+    "id": "audio-studio",
+    "name": "Домашняя студия",
+    "nameEn": "Music studio",
+    "description": "Записывайте звук, создавайте аранжировки и оформляйте ноты.",
+    "descriptionEn": "Record audio, arrange tracks and write sheet music.",
+    "packages": [
+      { "provider": "catalog", "packageId": "audacity" },
+      { "provider": "catalog", "packageId": "lmms" },
+      { "provider": "catalog", "packageId": "musescore" }
     ]
   },
   {
     "id": "creator-kit",
-    "name": "Creator Kit",
-    "description": "Графика и стрим: GIMP, Krita, ShareX, OBS",
+    "name": "Графика и стримы",
+    "nameEn": "Creator kit",
+    "description": "Рисуйте обложки, делайте снимки экрана и выходите в эфир.",
+    "descriptionEn": "Design artwork, capture screenshots and go live.",
     "packages": [
       { "provider": "catalog", "packageId": "gimp" },
       { "provider": "catalog", "packageId": "krita" },
@@ -52,13 +126,175 @@
     ]
   },
   {
+    "id": "media-suite",
+    "name": "Домашняя медиатека",
+    "nameEn": "Media suite",
+    "description": "Слушайте музыку, смотрите фильмы и записывайте экран.",
+    "descriptionEn": "Listen to music, watch videos and record your screen.",
+    "packages": [
+      { "provider": "catalog", "packageId": "vlc" },
+      { "provider": "catalog", "packageId": "spotify" },
+      { "provider": "catalog", "packageId": "obs-studio" }
+    ]
+  },
+  {
+    "id": "print-lab",
+    "name": "3D-печать",
+    "nameEn": "3D printing",
+    "description": "Подготовьте модель, проверьте сетку и нарежьте её на слои.",
+    "descriptionEn": "Model a part, inspect its mesh and slice it for printing.",
+    "packages": [
+      { "provider": "catalog", "packageId": "freecad" },
+      { "provider": "catalog", "packageId": "meshlab" },
+      { "provider": "catalog", "packageId": "prusaslicer" }
+    ]
+  },
+  {
+    "id": "game-design",
+    "name": "Создание игр",
+    "nameEn": "Game development",
+    "description": "Собирайте сцены, создавайте модели и рисуйте текстуры.",
+    "descriptionEn": "Build scenes, model objects and paint textures.",
+    "packages": [
+      { "provider": "catalog", "packageId": "godot" },
+      { "provider": "catalog", "packageId": "blender" },
+      { "provider": "catalog", "packageId": "krita" },
+      { "provider": "catalog", "packageId": "git" }
+    ]
+  },
+  {
+    "id": "local-ai",
+    "name": "Локальный ИИ",
+    "nameEn": "Local AI",
+    "description": "Запускайте языковые модели и расшифровывайте речь на компьютере. Модели скачиваются отдельно.",
+    "descriptionEn": "Run language models and transcribe speech on your PC. Models are downloaded separately.",
+    "packages": [
+      { "provider": "catalog", "packageId": "ollama" },
+      { "provider": "catalog", "packageId": "chatbox" },
+      { "provider": "catalog", "packageId": "handy" }
+    ]
+  },
+  {
+    "id": "python-lab",
+    "name": "Python и данные",
+    "nameEn": "Python & data",
+    "description": "Создавайте окружения, пишите скрипты и анализируйте таблицы.",
+    "descriptionEn": "Manage environments, write scripts and analyze tables.",
+    "packages": [
+      { "provider": "catalog", "packageId": "python" },
+      { "provider": "catalog", "packageId": "uv" },
+      { "provider": "catalog", "packageId": "vscode" },
+      { "provider": "catalog", "packageId": "duckdb" }
+    ]
+  },
+  {
+    "id": "db-lab",
+    "name": "Работа с SQL",
+    "nameEn": "SQL workspace",
+    "description": "Запускайте запросы и изучайте локальные базы без отдельного сервера.",
+    "descriptionEn": "Explore local databases and run queries without a separate server.",
+    "packages": [
+      { "provider": "catalog", "packageId": "sqlite" },
+      { "provider": "catalog", "packageId": "db-browser" },
+      { "provider": "catalog", "packageId": "dbeaver" }
+    ]
+  },
+  {
+    "id": "terminal-set",
+    "name": "Командная строка",
+    "nameEn": "Command line",
+    "description": "Настройте оболочку, ищите текст и файлы из терминала.",
+    "descriptionEn": "Set up your shell and search text and files from a terminal.",
+    "packages": [
+      { "provider": "catalog", "packageId": "windows-terminal" },
+      { "provider": "catalog", "packageId": "powershell-7" },
+      { "provider": "catalog", "packageId": "ripgrep" },
+      { "provider": "catalog", "packageId": "fzf" }
+    ]
+  },
+  {
+    "id": "device-sync",
+    "name": "Обмен файлами",
+    "nameEn": "File sharing",
+    "description": "Передавайте файлы по локальной сети и синхронизируйте папки.",
+    "descriptionEn": "Send files over your network and keep folders in sync.",
+    "packages": [
+      { "provider": "catalog", "packageId": "localsend" },
+      { "provider": "catalog", "packageId": "syncthing" },
+      { "provider": "catalog", "packageId": "kde-connect" }
+    ]
+  },
+  {
     "id": "privacy-pack",
-    "name": "Privacy Pack",
-    "description": "Приватность: Bitwarden, WireGuard, VeraCrypt",
+    "name": "Конфиденциальность",
+    "nameEn": "Privacy tools",
+    "description": "Храните пароли, подключайтесь к VPN и шифруйте файлы.",
+    "descriptionEn": "Manage passwords, connect to a VPN and encrypt files.",
     "packages": [
       { "provider": "catalog", "packageId": "bitwarden" },
       { "provider": "catalog", "packageId": "wireguard" },
       { "provider": "catalog", "packageId": "veracrypt" }
+    ]
+  },
+  {
+    "id": "backup-kit",
+    "name": "Резервные копии",
+    "nameEn": "Backups",
+    "description": "Копируйте данные по расписанию и защищайте файлы в облаке.",
+    "descriptionEn": "Schedule backups and protect files in cloud storage.",
+    "packages": [
+      { "provider": "catalog", "packageId": "duplicati" },
+      { "provider": "catalog", "packageId": "cryptomator" },
+      { "provider": "catalog", "packageId": "onedrive" }
+    ]
+  },
+  {
+    "id": "pc-health",
+    "name": "Диагностика ПК",
+    "nameEn": "PC diagnostics",
+    "description": "Узнайте характеристики компьютера и проверьте состояние накопителей.",
+    "descriptionEn": "Identify hardware and check the health of your drives.",
+    "packages": [
+      { "provider": "catalog", "packageId": "cpu-z" },
+      { "provider": "catalog", "packageId": "gpu-z" },
+      { "provider": "catalog", "packageId": "hwinfo" },
+      { "provider": "catalog", "packageId": "crystaldiskinfo" }
+    ]
+  },
+  {
+    "id": "desktop-kit",
+    "name": "Оформление Windows",
+    "nameEn": "Desktop customization",
+    "description": "Настройте обои, виджеты и смену темы по расписанию.",
+    "descriptionEn": "Customize wallpapers, widgets and scheduled theme changes.",
+    "packages": [
+      { "provider": "catalog", "packageId": "lively" },
+      { "provider": "catalog", "packageId": "rainmeter" },
+      { "provider": "catalog", "packageId": "auto-dark-mode" }
+    ]
+  },
+  {
+    "id": "reader-kit",
+    "name": "Электронные книги",
+    "nameEn": "E-book library",
+    "description": "Соберите библиотеку, читайте PDF и сохраняйте заметки.",
+    "descriptionEn": "Manage e-books, read PDFs and keep notes.",
+    "packages": [
+      { "provider": "catalog", "packageId": "calibre" },
+      { "provider": "catalog", "packageId": "sumatrapdf" },
+      { "provider": "catalog", "packageId": "joplin" }
+    ]
+  },
+  {
+    "id": "math-kit",
+    "name": "Математика и наука",
+    "nameEn": "Math & science",
+    "description": "Стройте графики, решайте уравнения и исследуйте звёздное небо.",
+    "descriptionEn": "Plot functions, solve equations and explore the night sky.",
+    "packages": [
+      { "provider": "catalog", "packageId": "geogebra" },
+      { "provider": "catalog", "packageId": "octave" },
+      { "provider": "catalog", "packageId": "stellarium" }
     ]
   }
 ]

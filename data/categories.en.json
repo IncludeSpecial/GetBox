@@ -1,0 +1,23 @@
+{
+  "games": "Games",
+  "browsers": "Browsers",
+  "comms": "Communication",
+  "office": "Office & PDF",
+  "notes": "Notes & tasks",
+  "education": "Education",
+  "media": "Video & streaming",
+  "audio": "Music & audio",
+  "graphics": "Photo & graphics",
+  "design": "3D & CAD",
+  "ai": "AI tools",
+  "dev": "Development",
+  "sdk": "Languages & SDKs",
+  "terminal": "Terminal & CLI",
+  "data": "Databases",
+  "network": "Networking",
+  "files": "Files & cloud",
+  "security": "Security",
+  "system": "System",
+  "utils": "Utilities",
+  "other": "Other"
+}

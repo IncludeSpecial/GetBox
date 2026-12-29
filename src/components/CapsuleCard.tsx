@@ -44,41 +44,24 @@ function CapsuleCardInner({ app, categoryLabel, reason, job, onInstall, onRetry,
         <button
           className={`capsule-fav${app.isFavorite ? ' active' : ''}`}
           onClick={stop(() => onToggleFavorite(app))}
+          aria-pressed={app.isFavorite}
           title={app.isFavorite ? t.app.unfavorite : t.app.favorite}
           aria-label={app.isFavorite ? t.app.unfavorite : t.app.favorite}
         >
-          {app.isFavorite ? <IconStarFilled size={13} /> : <IconStar size={13} />}
+          {app.isFavorite ? <IconStarFilled size={15} /> : <IconStar size={15} />}
         </button>
         {/* Tiles keep the action over the art so the name row stays compact. */}
         {tile && <AppAction app={app} job={job} onInstall={onInstall} onRetry={onRetry} onCancel={onCancel} className="capsule-cta--tile" />}
       </div>
       <div className="capsule-body">
         <div className="capsule-text">
-          <div className="capsule-name" title={app.name}>{app.name}</div>
-          {categoryLabel && <div className="capsule-meta">{categoryLabel}</div>}
+          <button type="button" className="capsule-name open-app" title={app.name} aria-haspopup="dialog">{app.name}</button>
+          {(reason || categoryLabel) && <div className="capsule-meta" title={reason ?? categoryLabel}>{reason ?? categoryLabel}</div>}
         </div>
         {!tile && <AppAction app={app} job={job} onInstall={onInstall} onRetry={onRetry} onCancel={onCancel} />}
       </div>
-      {reason && <div className="capsule-reason" title={reason}>{reason}</div>}
     </article>
   );
 }
 
-export const CapsuleCard = memo(CapsuleCardInner, (prev, next) => (
-  prev.app.id === next.app.id &&
-  prev.app.provider === next.app.provider &&
-  prev.app.isInstalled === next.app.isInstalled &&
-  prev.app.isFavorite === next.app.isFavorite &&
-  prev.app.iconUrl === next.app.iconUrl &&
-  prev.app.brandColor === next.app.brandColor &&
-  prev.app.name === next.app.name &&
-  prev.categoryLabel === next.categoryLabel &&
-  prev.reason === next.reason &&
-  prev.tile === next.tile &&
-  prev.job?.status === next.job?.status &&
-  prev.job?.errorCode === next.job?.errorCode &&
-  prev.job?.progress?.phase === next.job?.progress?.phase &&
-  prev.job?.progress?.percent === next.job?.progress?.percent &&
-  prev.onCancel === next.onCancel &&
-  prev.onRetry === next.onRetry
-));
+export const CapsuleCard = memo(CapsuleCardInner);

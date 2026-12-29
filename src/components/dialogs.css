@@ -1,0 +1,79 @@
+dialog.modal,
+dialog.queue-panel {
+  color: var(--text-primary);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+dialog.modal::backdrop,
+dialog.queue-panel::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(3px);
+}
+
+/* Translucent Mica surfaces need a solid base above a dimmed backdrop. */
+:root[data-theme='mica'] dialog:modal { background: #f7f9fc; }
+
+dialog.modal {
+  margin: auto;
+  max-width: calc(100vw - 48px);
+  padding: 0;
+  scroll-padding-bottom: 72px;
+}
+
+.modal .modal-heading { min-width: 0; }
+.modal .modal-provider { margin-top: 3px; color: var(--text-secondary); }
+.modal .modal-close {
+  align-self: flex-start;
+  margin-left: auto;
+  color: var(--text-primary);
+}
+
+.modal .modal-close,
+.queue-header .btn-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.modal .modal-actions {
+  position: sticky;
+  bottom: 0;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding-block: 14px;
+  margin-top: 20px;
+  background: inherit;
+  border-top: 1px solid var(--border);
+}
+
+.modal-back { margin-left: auto; }
+
+dialog.queue-panel {
+  left: auto;
+  margin: 0;
+  max-width: 100vw;
+  max-height: none;
+  height: calc(100% - var(--titlebar-height));
+  padding: 0;
+  border-width: 0 0 0 1px;
+  overflow: hidden;
+}
+
+dialog.queue-panel:not([open]) { display: none; }
+.queue-panel .queue-header { flex: none; }
+.queue-panel .queue-list { overscroll-behavior: contain; }
+.queue-panel .queue-item { display: flex; flex-direction: column; }
+.queue-panel .queue-item-status { flex: none; }
+.queue-panel .queue-progress-meta { flex-wrap: wrap; }
+.queue-panel .queue-detail-toggle { align-self: flex-start; }
+.queue-panel .queue-actions { border-top: 1px solid var(--border); border-bottom: 0; }
+
+@media (width < 1160px) {
+  .app-shell .main-area.with-queue { padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.modal,
+  dialog.queue-panel { animation: none; transition: none; }
+}

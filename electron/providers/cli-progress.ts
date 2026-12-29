@@ -15,6 +15,8 @@ export interface CliRunResult {
 }
 
 export interface CliRunOptions {
+  /** Native executables accept argv directly. Only shims need the command shell. */
+  native?: boolean;
   timeout?: number;
   env?: Record<string, string>;
   onProgress?: (progress: InstallProgress) => void;
@@ -109,18 +111,10 @@ export function runCliWithProgress(
       return;
     }
 
-    let command: string;
-    try {
-      command = shellCommand(exe, args);
-    } catch (err) {
-      reject(err);
-      return;
-    }
-    const child = spawn(command, {
-      windowsHide: true,
-      shell: true,
-      env: { ...process.env, ...env },
-    });
+    const options = { windowsHide: true, env: { ...process.env, ...env } };
+    const child = opts.native
+      ? spawn(exe, args, options)
+      : spawn(shellCommand(exe, args), { ...options, shell: true });
 
     let output = '';
     let phase: InstallPhase = 'download';

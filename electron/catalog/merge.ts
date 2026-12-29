@@ -1,10 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { MergedApp, Package, PickEntry, ProfileEntry, RelatedData } from '../providers/types.js';
-import { packageKey, softIsInstalled } from '../providers/types.js';
-import { loadCuratedCatalog } from '../providers/catalog.js';
+import type { MergedApp, PickEntry, ProfileEntry, RelatedData } from '../providers/types.js';
+import { createInstalledMatcher, packageKey } from '../providers/types.js';
+import { loadCuratedCatalog, peekCatalogInstalledCache, versionOf } from '../providers/catalog.js';
 import { peekScoopInstalledCache } from '../providers/scoop.js';
-import { peekCatalogInstalledCache } from '../providers/catalog.js';
 import { loadIndexFromDisk } from '../index-builder.js';
 import { getDataDir } from '../paths.js';
 import { getSettings } from '../store/settings.js';
@@ -44,24 +43,22 @@ function isCuratedMetaPending(
   return false;
 }
 
-type InvalidateReason = 'favorites' | 'index' | 'installed';
+type InvalidateReason = 'favorites' | 'index' | 'installed' | 'curated';
 
-interface MergeCache {
+interface Catalog {
   apps: MergedApp[];
-  indexEntries: Package[];
-  installedSet: Set<string>;
-  invalidated: Set<InvalidateReason>;
+  categories: Record<string, string>;
+  profiles: ProfileEntry[];
+  related: RelatedData;
 }
 
-let cache: MergeCache | null = null;
+let cache: Catalog | null = null;
+let curatedDirty = false;
 let installedSetLive: Set<string> = new Set();
 
 export function invalidateCatalog(reason: InvalidateReason): void {
-  if (!cache) {
-    cache = { apps: [], indexEntries: [], installedSet: new Set(), invalidated: new Set([reason]) };
-    return;
-  }
-  cache.invalidated.add(reason);
+  if (reason === 'curated') curatedDirty = true;
+  else cache = null;
 }
 
 export function setInstalledSet(installed: Set<string>): void {
@@ -126,12 +123,11 @@ function loadCategories(): Record<string, string> {
   }
 }
 
-function mergeApps(): MergedApp[] {
+function mergeApps(previous?: MergedApp[]): MergedApp[] {
   const lang = resolveLang();
   const curated = loadCuratedCatalog();
-  const index = loadIndexFromDisk();
   const favorites = getFavorites();
-  const installed = peekInstalledSet();
+  const isInstalled = createInstalledMatcher(peekInstalledSet());
   const picks = loadPicks();
   const pickMap = new Map(picks.map((p) => [p.packageRef, p]));
 
@@ -141,20 +137,25 @@ function mergeApps(): MergedApp[] {
     const key = packageKey(entry.provider, entry.packageId);
     const pick = localizePick(pickMap.get(key), lang);
     const meta = resolveMeta(entry.id, entry.logoSlug);
+    // Keep the bundled text and its translation in sync, even with an older
+    // Wikipedia entry cached on this PC.
+    const localized = lang === 'en' ? entry.descriptionEn : entry.description;
+    const description = pick?.descriptionOverlay ?? localized;
     appsMap.set(key, {
       id: entry.packageId,
       provider: entry.provider,
       name: entry.name,
-      description: pick?.descriptionOverlay ?? entry.description,
+      version: versionOf(entry.id),
+      description: description ?? entry.description,
       category: entry.category,
-      features: entry.features,
+      features: lang === 'en' ? entry.featuresEn ?? entry.features : entry.features,
       wikiTitle: entry.wikiTitle,
       logoSlug: entry.logoSlug,
       recommended: entry.recommended,
       curatedId: entry.id,
-      isInstalled: softIsInstalled(entry.name, installed) || installed.has(entry.packageId),
+      isInstalled: isInstalled(entry.packageId, entry.name),
       isFavorite: favorites.has(key),
-      enrichedDescription: resolveAppDescription(meta, lang, entry.description, pick?.descriptionOverlay),
+      enrichedDescription: description ?? resolveAppDescription(meta, lang, entry.description),
       iconUrl: meta?.iconUrl,
       brandColor: resolveBrandColor({ id: entry.id, logoSlug: entry.logoSlug, simpleSlug: entry.simpleSlug, name: entry.name }),
       pickTag: pick?.tag,
@@ -163,14 +164,20 @@ function mergeApps(): MergedApp[] {
     });
   }
 
-  for (const pkg of index) {
+  // Prewarm only touches the bundled entries. Their keys and order are stable
+  // until a full invalidation, so keep the already merged provider rows.
+  if (previous) return [...appsMap.values(), ...previous.slice(appsMap.size)];
+
+  const enabled = new Set(getSettings().enabledProviders);
+  for (const pkg of loadIndexFromDisk()) {
+    if (!enabled.has(pkg.provider)) continue;
     const key = packageKey(pkg.provider, pkg.id);
     if (appsMap.has(key)) continue;
     // Provider packages are enriched under their own slug, resolved on demand.
     const meta = resolveMeta(packageMetaSlug(pkg.provider, pkg.id), pkg.logoSlug);
     appsMap.set(key, {
       ...pkg,
-      isInstalled: softIsInstalled(pkg.name, installed) || installed.has(pkg.id),
+      isInstalled: isInstalled(pkg.id, pkg.name),
       isFavorite: favorites.has(key),
       enrichedDescription: resolveAppDescription(meta, lang, pkg.description),
       iconUrl: meta?.iconUrl,
@@ -181,27 +188,19 @@ function mergeApps(): MergedApp[] {
   return [...appsMap.values()];
 }
 
-export function getCatalog(): {
-  apps: MergedApp[];
-  categories: Record<string, string>;
-  profiles: ProfileEntry[];
-  related: RelatedData;
-} {
-  if (!cache || cache.invalidated.size > 0) {
-    const apps = mergeApps();
+export function getCatalog(): Catalog {
+  if (!cache) {
     cache = {
-      apps,
-      indexEntries: loadIndexFromDisk(),
-      installedSet: peekInstalledSet(),
-      invalidated: new Set(),
+      apps: mergeApps(),
+      categories: loadCategories(),
+      profiles: loadProfiles(),
+      related: loadRelated(),
     };
+  } else if (curatedDirty) {
+    cache = { ...cache, apps: mergeApps(cache.apps) };
   }
-  return {
-    apps: cache.apps,
-    categories: loadCategories(),
-    profiles: loadProfiles(),
-    related: loadRelated(),
-  };
+  curatedDirty = false;
+  return cache;
 }
 
 export function getAppsByCategory(category: string): MergedApp[] {

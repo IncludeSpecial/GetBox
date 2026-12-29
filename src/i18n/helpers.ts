@@ -7,16 +7,6 @@ export function categoryLabel(t: TranslationKey, id: string, fallback?: string):
   return cats[id] ?? fallback ?? id;
 }
 
-export function profileLabel(
-  t: TranslationKey,
-  id: string,
-  field: 'name' | 'description',
-  fallback: string,
-): string {
-  const profiles = t.profiles as Record<string, { name: string; description: string }>;
-  return profiles[id]?.[field] ?? fallback;
-}
-
 /** One line under a recommended app saying why it is there. */
 export function reasonLabel(
   t: TranslationKey,

@@ -10,7 +10,7 @@ export interface ThemePreview {
 }
 
 export const THEMES: ThemePreview[] = [
-  { id: 'classic', bg: '#0b1219', surface: '#1a2735', text: '#dfe7ee', accent: '#66c0f4' },
+  { id: 'classic', bg: '#0c111b', surface: '#192334', text: '#f0f4fb', accent: '#66c0f4' },
   { id: 'light', bg: '#eef2f6', surface: '#ffffff', text: '#14202b', accent: '#8b6cff' },
   { id: 'oled', bg: '#000000', surface: '#141414', text: '#e8e8e8', accent: '#2dd4bf' },
   { id: 'contrast', bg: '#000000', surface: '#000000', text: '#ffffff', accent: '#ffd400' },

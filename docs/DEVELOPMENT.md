@@ -33,22 +33,28 @@ npm run dist
 | `npm run dist` | Portable Windows x64 |
 | `npm run index` | Пересборка индекса пакетов (CLI) |
 | `npm run prewarm` | Предзагрузка метаданных (CLI) |
-| `npm test` | Проверка каталога + smoke |
-| `npm run verify:catalog` | Только проверка `data/catalog.json` |
+| `npm run test:offline` | Локальные проверки каталога, поиска, очереди, источников и индекса |
+| `npm test` | Дополнительно проверяет ссылки и интеграцию менеджеров в Windows |
+| `npm run catalog:icons` | Обновление значков и палитры. Обычная сборка использует локальные файлы |
+| `npm run verify:catalog` | Проверяет приложения, категории, наборы, рекомендации, значки и ссылки. Для работы без сети добавьте `-- --no-links` |
 | `npm run catalog:installers` | Обновить `data/installers.json` из манифестов winget (Node 22.5+); `-- --check` только проверяет |
 | `npm run lint` | ESLint |
 
 ## Откуда берутся установщики
 
-В `data/catalog.json` только витрина: название, описание, категория, иконка. Как ставить программу, решает `data/installers.json`, сгенерированный `npm run catalog:installers` из официального индекса winget (`cdn.winget.microsoft.com`, тот же источник, что у клиента winget):
+В `data/catalog.json` хранятся карточки программ. В `data/installers.json` записаны способы установки. Команда `npm run catalog:installers` сверяет идентификаторы из `data/winget-map.json` с официальным индексом WinGet и проверяет контрольные суммы манифестов.
 
-- **прямая загрузка** (113 программ) — URL, SHA256, тип и ключи тихой установки из манифеста. GetBox качает только по HTTPS, сверяет SHA256 и лишь потом запускает; при любом сбое ставит через winget;
-- **только winget** — у программы есть лишь MSIX / portable-сборка (Teams, ImageGlass, Rufus);
-- **другой менеджер** — записи вида `{ "provider": "chocolatey", "packageId": "filezilla" }` для программ, которых нет в winget. Их скрипт не трогает.
+- Для прямой загрузки нужны HTTPS, SHA256 файла и поддерживаемый тип установщика. При сбое загрузки GetBox может передать установку WinGet.
+- Установку пакетов с зависимостями и неподдерживаемыми форматами выполняет WinGet. Область установки определяется пакетом, поэтому Windows может запросить повышение прав.
+- Записи с полями `provider` и `packageId` закрепляют другой менеджер, например Chocolatey. Скрипт обновления их сохраняет.
+- Для AIMP указан файл и SHA256 со страницы издателя `publisherPage`. Поле `publisherOverrideFor` сохраняет это исключение, пока в WinGet остаётся устаревшая версия. После смены версии скрипт снова использует манифест WinGet.
 
-Связь «программа → winget Id» — в `data/winget-map.json`. Скрипт сверяет название пакета с каталогом и не даст подставить чужую программу из-за опечатки в Id.
+## Как добавить программу
 
-Добавили программу: допишите её в `catalog.json` и `winget-overrides.json`, затем `npm run winget:map` и `npm run catalog:installers`.
+1. Укажите уникальные `id` и `packageId`, категорию, пояснения и три особенности на обоих языках. Добавьте ключевые слова и варианты написания. Для новой категории нужны записи в `data/categories.json` и `data/categories.en.json`.
+2. Внесите проверенный идентификатор WinGet в `data/winget-overrides.json`. Запустите `npm run winget:map`, затем `npm run catalog:installers -- <id>` и `npm run catalog:icons`.
+3. Наборы в `data/profiles.json` и рекомендации в `data/picks.json` используют пару `provider` и `packageId`. В `data/related.json` группы используют `id` карточек.
+4. Запустите `npm run test:offline`, `npm run verify:catalog` и `npm run build`. Для соседнего репозитория лендинга выполните из его корня `npm run sync:screenshots -- ../GetBox --catalog-only`, затем `npm run build`.
 
 Раз в неделю workflow `refresh-installers.yml` запускает этот скрипт и открывает PR с новыми версиями. Чтобы он мог создавать PR, в настройках репозитория включите *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
 

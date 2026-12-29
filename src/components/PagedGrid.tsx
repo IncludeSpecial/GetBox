@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import { categoryLabel } from '../i18n/helpers';
 import type { ListView, MergedApp, QueueJob } from '../types';
@@ -47,27 +47,32 @@ export function PagedGrid({
   layout = 'cards',
 }: PagedGridProps) {
   const { t } = useI18n();
-  const [page, setPage] = useState(1);
-  const listIdRef = useRef(listIdentity(apps));
+  const listId = listIdentity(apps);
+  const [pagination, setPagination] = useState({ listId, page: 1 });
+  const lastVisible = useRef<MergedApp[]>([]);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const currentListId = listIdentity(apps);
-    if (currentListId !== listIdRef.current) {
-      listIdRef.current = currentListId;
-      setPage(1);
-    }
-  }, [apps]);
-
-  const visible = apps.slice(0, page * PAGE_SIZE);
+  // Reset before notifying the caller so an old page count never requests
+  // hundreds of packages from a newly filtered list.
+  const page = pagination.listId === listId ? pagination.page : 1;
+  if (pagination.listId !== listId) setPagination({ listId, page });
+  const visible = useMemo(() => apps.slice(0, page * PAGE_SIZE), [apps, page]);
   const hasMore = visible.length < apps.length;
 
   const loadMore = useCallback(() => {
-    setPage((p) => p + 1);
+    setPagination((prev) => ({ ...prev, page: prev.page + 1 }));
   }, []);
 
   useEffect(() => {
-    onVisibleChange?.(visible);
+    if (!onVisibleChange) return;
+    // Metadata and favorite changes replace app objects. They do not make a
+    // new package visible and must not trigger another metadata request.
+    const previous = lastVisible.current;
+    if (previous.length === visible.length && visible.every((app, index) =>
+      app.provider === previous[index].provider && app.id === previous[index].id,
+    )) return;
+    lastVisible.current = visible;
+    onVisibleChange(visible);
   }, [visible, onVisibleChange]);
 
   useEffect(() => {

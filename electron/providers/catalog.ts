@@ -16,6 +16,7 @@ import type {
   PackageProvider,
 } from './types.js';
 import { getAppDataDir, getDataDir } from '../paths.js';
+import { createCatalogFilter } from '../catalog/search.js';
 import {
   InstallError,
   classifyError,
@@ -63,6 +64,7 @@ export interface InstallPlan {
 let catalogCache: CatalogItem[] | null = null;
 let wingetMapCache: Record<string, string> | null = null;
 let installersCache: Record<string, InstallerEntry> | null = null;
+let catalogFilter: ReturnType<typeof createCatalogFilter> | null = null;
 let remoteCatalogCache: CatalogItem[] | null = null;
 let remoteCatalogFetchedAt = 0;
 
@@ -203,7 +205,7 @@ function saveInstalledTracking(ids: Set<string>): void {
   fs.writeFileSync(installedTrackingPath(), JSON.stringify([...ids]));
 }
 
-function versionOf(appId: string): string | undefined {
+export function versionOf(appId: string): string | undefined {
   const entry = loadInstallers()[appId];
   return entry && 'version' in entry ? entry.version : undefined;
 }
@@ -224,18 +226,25 @@ function toPackage(item: CatalogItem): Package {
   };
 }
 
+function loadCategoryLabels(filename: string): Record<string, string> {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(getDataDir(), filename), 'utf-8')) ?? {};
+  } catch {
+    return {};
+  }
+}
+
 function filterCatalog(items: CatalogItem[], query: string): Package[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return items.map(toPackage);
-  return items
-    .filter(
-      (item) =>
-        item.name.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q) ||
-        item.description?.toLowerCase().includes(q) ||
-        item.packageId?.toLowerCase().includes(q),
-    )
-    .map(toPackage);
+  catalogFilter ??= createCatalogFilter(
+    ['categories.json', 'categories.en.json'].map(loadCategoryLabels),
+    (id) => [loadWingetMap()[id], resolveInstallPlan(id).fallback?.packageId],
+  );
+  return catalogFilter(items, query).map(toPackage);
+}
+
+/** Return IDs only. The renderer already has localized cards for this snapshot. */
+export function localCatalogMatches(query: string): string[] {
+  return query.trim() ? filterCatalog(loadLocalCatalog(), query).map((pkg) => pkg.id) : [];
 }
 
 async function fetchRemoteCatalog(url: string): Promise<CatalogItem[]> {
@@ -268,7 +277,10 @@ function sanitizeRemoteCatalog(raw: unknown): CatalogItem[] {
     .map((rest) => ({
       ...rest,
       description: typeof rest.description === 'string' ? rest.description : '',
+      descriptionEn: typeof rest.descriptionEn === 'string' ? rest.descriptionEn : undefined,
       features: Array.isArray(rest.features) ? rest.features.filter((f) => typeof f === 'string') : [],
+      featuresEn: Array.isArray(rest.featuresEn) ? rest.featuresEn.filter((f) => typeof f === 'string') : undefined,
+      keywords: Array.isArray(rest.keywords) ? rest.keywords.filter((f) => typeof f === 'string') : undefined,
       category: typeof rest.category === 'string' ? rest.category : 'other',
       provider: 'catalog',
     }));
@@ -766,6 +778,8 @@ export function invalidateCatalogCache(): void {
   catalogCache = null;
   wingetMapCache = null;
   installersCache = null;
+  catalogFilter = null;
+  remoteCatalogCache = null;
 }
 
 /**

@@ -43,9 +43,11 @@ export interface GetBoxAPI {
     related: RelatedData;
   }>;
   onCatalogDirty: (cb: () => void) => () => void;
+  searchLocal: (query: string) => Promise<string[]>;
   search: (query: string) => Promise<SearchResult>;
   enrichMeta: (items: Array<{ slug: string; wikiTitle?: string; logoSlug?: string }>) => Promise<unknown[]>;
-  enrichPackages: (items: Array<{ provider: string; id: string; name: string }>) => Promise<void>;
+  /** Keys to clear immediately: cached, skipped, or evicted from the shared queue. */
+  enrichPackages: (items: Array<{ provider: string; id: string; name: string }>) => Promise<string[]>;
   onPackageMeta: (cb: (updates: PackageMetaUpdate[]) => void) => () => void;
   prewarmMeta: () => Promise<{ ok: boolean; count: number; message?: string }>;
   getMetaCompleteness: () => Promise<number>;
@@ -82,7 +84,7 @@ export interface GetBoxAPI {
   getSettings: () => Promise<AppSettings>;
   updateSettings: (partial: Partial<AppSettings>) => Promise<AppSettings>;
   toggleFavorite: (provider: string, packageId: string) => Promise<boolean>;
-  installProfile: (profileId: string) => Promise<{ ok: boolean; message: string }>;
+  installProfile: (profileId: string, selected?: string[]) => Promise<{ ok: boolean; message: string }>;
   onToastError: (cb: (msg: string) => void) => () => void;
   openExternal: (url: string) => Promise<void>;
   getBootstrapStatus: () => Promise<BootstrapStatus>;
@@ -128,6 +130,7 @@ const api: GetBoxAPI = {
     ipcRenderer.on('catalog:onDirty', handler);
     return () => ipcRenderer.removeListener('catalog:onDirty', handler);
   },
+  searchLocal: (query) => ipcRenderer.invoke('search:local', query),
   search: (query) => ipcRenderer.invoke('search:query', query),
   enrichMeta: (items) => ipcRenderer.invoke('meta:enrich', items),
   enrichPackages: (items) => ipcRenderer.invoke('meta:enrichPackages', items),
@@ -191,7 +194,7 @@ const api: GetBoxAPI = {
   getSettings: () => ipcRenderer.invoke('settings:get'),
   updateSettings: (partial) => ipcRenderer.invoke('settings:update', partial),
   toggleFavorite: (provider, packageId) => ipcRenderer.invoke('favorites:toggle', provider, packageId),
-  installProfile: (profileId) => ipcRenderer.invoke('profiles:install', profileId),
+  installProfile: (profileId, selected) => ipcRenderer.invoke('profiles:install', profileId, selected),
   onToastError: (cb) => {
     const handler = (_: unknown, msg: string) => cb(msg);
     ipcRenderer.on('toast:error', handler);

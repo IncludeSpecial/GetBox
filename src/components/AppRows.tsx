@@ -46,7 +46,7 @@ function ListRowInner({ app, metaLabel, reason, job, onInstall, onRetry, onCance
       <AppCover name={app.name} iconUrl={app.iconUrl} size="sm" />
       <div className="list-row-text">
         <div className="list-row-title">
-          <span className="list-row-name">{app.name}</span>
+          <button type="button" className="list-row-name open-app" aria-haspopup="dialog">{app.name}</button>
           {app.version && <span className="list-row-version mono">{app.version}</span>}
           {app.isInstalled && <span className="badge badge--ok">{t.app.installedBadge}</span>}
         </div>
@@ -93,11 +93,11 @@ export function AppTable({ apps, activeJobs, metaLabel, onInstall, onRetry, onCa
               <td className="app-table-name">
                 <div className="app-table-cell">
                   <AppCover name={app.name} iconUrl={app.iconUrl} size="xs" />
-                  <span>{app.name}</span>
+                  <button type="button" className="open-app" title={app.version ? `${app.name} · ${app.version}` : app.name} aria-haspopup="dialog">{app.name}</button>
                 </div>
               </td>
-              <td className="mono">{app.version ?? '—'}</td>
-              <td className="app-table-meta">{metaLabel(app) ?? '—'}</td>
+              <td className="mono" title={app.version}>{app.version ?? '—'}</td>
+              <td className="app-table-meta" title={metaLabel(app)}>{metaLabel(app) ?? '—'}</td>
               <td>{app.isInstalled ? <span className="badge badge--ok">{t.app.installedBadge}</span> : <span className="app-table-dim">—</span>}</td>
               <td>
                 <div className="app-table-cell app-table-actions">

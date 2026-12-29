@@ -3,7 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { initProviders, getAllProviders, setCatalogRemoteUrl } from './providers/registry.js';
-import { warmMetaCacheFromDisk, enrichMeta, prewarmMeta, maybeAutoPrewarm, getMetaCompleteness, getMetaProgress } from './enrich/meta-cache.js';
+import { warmMetaCacheFromDisk, enrichMeta, prewarmMeta, maybeAutoPrewarm, getMetaCompleteness, getMetaProgress, type MetaProgress } from './enrich/meta-cache.js';
 import { enqueuePackageMeta, onPackageMetaUpdate, type PackageMetaRequest } from './enrich/package-meta.js';
 import { getCatalog, invalidateCatalog, setInstalledSet, findApp } from './catalog/merge.js';
 import { searchPackages } from './search-cache.js';
@@ -17,10 +17,11 @@ import { buildIndex, isIndexEmptyOrSmall } from './index-builder.js';
 import { getSettings, updateSettings } from './store/settings.js';
 import { toggleFavorite, isFavorite } from './store/favorites.js';
 import { registerMediaProtocol } from './protocol.js';
-import { loadCuratedCatalog } from './providers/catalog.js';
+import { catalogIdsBySource, loadCuratedCatalog, localCatalogMatches } from './providers/catalog.js';
 import fs from 'node:fs';
 import { getDataDir } from './paths.js';
-import type { ProfileEntry, UpdateInfo } from './providers/types.js';
+import type { UpdateInfo } from './providers/types.js';
+import { planProfileInstall } from './catalog/profiles.js';
 import {
   bootstrapRuntime,
   isBootstrapComplete,
@@ -68,8 +69,15 @@ if (!singleInstance) {
   });
 }
 
-/** Single entry point for index builds so the renderer always gets progress and a terminating event. */
-async function runIndexBuild(): Promise<{ ok: boolean; count: number; message?: string }> {
+let runningBuild: ReturnType<typeof buildIndex> | undefined;
+
+/** Startup and manual refresh can overlap. Share the work and publish one result. */
+function runIndexBuild() {
+  runningBuild ??= publishIndex().finally(() => { runningBuild = undefined; });
+  return runningBuild;
+}
+
+async function publishIndex() {
   try {
     const result = await buildIndex((msg) => sendToRenderer('index:progress', msg));
     invalidateCatalog('index');
@@ -84,6 +92,12 @@ async function runIndexBuild(): Promise<{ ok: boolean; count: number; message?: 
   }
 }
 
+async function refreshAfterBootstrap() {
+  // A previous scan may have started before this source was available.
+  if (runningBuild) await runningBuild;
+  await Promise.all([runIndexBuild(), refreshInstalledInBackground()]);
+}
+
 async function startBootstrap(): Promise<void> {
   if (bootstrapRunning || isBootstrapComplete()) return;
   bootstrapRunning = true;
@@ -93,8 +107,7 @@ async function startBootstrap(): Promise<void> {
       true,
     );
     sendToRenderer('bootstrap:done', state);
-    await runIndexBuild();
-    await refreshInstalledInBackground();
+    await refreshAfterBootstrap();
   } catch (err) {
     sendToRenderer('bootstrap:error', err instanceof Error ? err.message : String(err));
   } finally {
@@ -219,16 +232,34 @@ function sendToRenderer(channel: string, ...args: unknown[]): void {
   mainWindow?.webContents.send(channel, ...args);
 }
 
+function publishMetaProgress(progress: MetaProgress): void {
+  sendToRenderer('meta:progress', progress);
+  // Starting the next chunk only changes its label. The previous chunk's
+  // completion already requested a snapshot with pending states for all apps.
+  if (progress.current) return;
+  invalidateCatalog('curated');
+  sendToRenderer('catalog:onDirty');
+}
+
+let installedRevision = 0;
+
 async function refreshInstalledInBackground(): Promise<void> {
+  const revision = ++installedRevision;
+  const aliases = catalogIdsBySource();
   const allInstalled = new Set<string>();
-  for (const provider of getAllProviders()) {
+  await Promise.all(getAllProviders().map(async (provider) => {
     try {
       const items = await provider.listInstalled();
-      for (const item of items) allInstalled.add(item);
+      for (const item of items) {
+        allInstalled.add(item);
+        const catalogId = aliases.get(`${provider.id}:${item.toLowerCase()}`);
+        if (catalogId) allInstalled.add(catalogId);
+      }
     } catch {
-      // provider unavailable
+      // An unavailable manager must not hide other sources' installed apps.
     }
-  }
+  }));
+  if (revision !== installedRevision) return;
   setInstalledSet(allInstalled);
   sendToRenderer('catalog:onDirty');
 }
@@ -244,6 +275,9 @@ function setupIpc(): void {
     }
   });
 
+  ipcMain.handle('search:local', (_e, query: string) =>
+    getSettings().enabledProviders.includes('catalog') ? localCatalogMatches(query) : [],
+  );
   ipcMain.handle('search:query', (_e, query: string) => searchPackages(query));
 
   ipcMain.handle('meta:enrich', async (_e, items: Array<{ slug: string; wikiTitle?: string; logoSlug?: string }>) => {
@@ -265,17 +299,9 @@ function setupIpc(): void {
     );
   });
 
-  ipcMain.handle('meta:prewarm', () =>
-    prewarmMeta((progress) => {
-      sendToRenderer('meta:progress', progress);
-      invalidateCatalog('index');
-      sendToRenderer('catalog:onDirty');
-    }),
-  );
+  ipcMain.handle('meta:prewarm', () => prewarmMeta(publishMetaProgress));
 
-  ipcMain.handle('meta:enrichPackages', (_e, items: PackageMetaRequest[]) => {
-    enqueuePackageMeta(items);
-  });
+  ipcMain.handle('meta:enrichPackages', (_e, items: PackageMetaRequest[]) => enqueuePackageMeta(items));
 
   ipcMain.handle('meta:progress', () => getMetaProgress());
   ipcMain.handle('meta:completeness', () => getMetaCompleteness());
@@ -366,7 +392,7 @@ function setupIpc(): void {
     setCatalogRemoteUrl(next.remoteCatalogUrl);
     if (next.uiScale !== prev.uiScale || next.theme !== prev.theme) applyAppearance();
     if (next.autoCheckUpdates !== prev.autoCheckUpdates) updates.schedule();
-    if (partial.language && partial.language !== prev.language) {
+    if ((partial.language && partial.language !== prev.language) || partial.enabledProviders) {
       invalidateCatalog('index');
       sendToRenderer('catalog:onDirty');
     }
@@ -381,19 +407,17 @@ function setupIpc(): void {
     return isFavorite(provider, packageId);
   });
 
-  ipcMain.handle('profiles:install', (_e, profileId: string) => {
-    const profiles = JSON.parse(
-      fs.readFileSync(path.join(getDataDir(), 'profiles.json'), 'utf-8'),
-    ) as ProfileEntry[];
-    const profile = profiles.find((p) => p.id === profileId);
-    if (!profile) return { ok: false, message: 'Профиль не найден' };
-
-    const items = profile.packages.map((pkg) => {
-      const app = findApp(pkg.provider, pkg.packageId);
-      return { provider: pkg.provider, packageId: pkg.packageId, name: app?.name ?? pkg.packageId };
-    });
+  ipcMain.handle('profiles:install', (_e, profileId: string, selected?: string[]) => {
+    const en = getSettings().language === 'en';
+    const profile = getCatalog().profiles.find((p) => p.id === profileId);
+    const items = profile && planProfileInstall(
+      profile, selected, findApp, (provider, id) => installQueue.isQueued(provider, id),
+    );
+    if (!items) return { ok: false, message: en ? 'Invalid bundle selection' : 'Проверьте состав набора' };
+    if (!items.length) return { ok: false, message: en ? 'No new apps to install' : 'Нет новых программ для установки' };
     installQueue.addMany(items);
-    return { ok: true, message: `Добавлено в очередь: ${items.length}` };
+    const label = en ? 'Added to queue' : 'Добавлено в очередь';
+    return { ok: true, message: `${label}: ${items.length}` };
   });
 
   ipcMain.handle('shell:openExternal', (_e, url: string) => {
@@ -429,16 +453,14 @@ function setupIpc(): void {
   ipcMain.handle('bootstrap:retry', async () => {
     const state = await retryBootstrap((msg) => sendToRenderer('bootstrap:progress', msg));
     sendToRenderer('bootstrap:done', state);
-    await runIndexBuild();
-    await refreshInstalledInBackground();
+    await refreshAfterBootstrap();
     return state;
   });
 
   ipcMain.handle('bootstrap:approveChoco', async () => {
     const state = await approveChocolatey((msg) => sendToRenderer('bootstrap:progress', msg));
     sendToRenderer('bootstrap:done', state);
-    await runIndexBuild();
-    await refreshInstalledInBackground();
+    await refreshAfterBootstrap();
     return state;
   });
 
@@ -509,24 +531,16 @@ app.whenReady().then(async () => {
 
   // Background tasks — don't block first paint
   setImmediate(async () => {
-    if (process.argv.includes('--index-rebuild') || isIndexEmptyOrSmall()) {
+    if (!bootstrapRunning && (process.argv.includes('--index-rebuild') || isIndexEmptyOrSmall())) {
       runIndexBuild();
     }
 
     if (process.argv.includes('--prewarm-meta')) {
-      prewarmMeta((progress) => {
-        sendToRenderer('meta:progress', progress);
-        invalidateCatalog('index');
-        sendToRenderer('catalog:onDirty');
-      })
+      prewarmMeta(publishMetaProgress)
         .then(() => sendToRenderer('meta:done'))
         .catch((err) => sendToRenderer('toast:error', err instanceof Error ? err.message : String(err)));
     } else {
-      maybeAutoPrewarm((progress) => {
-        sendToRenderer('meta:progress', progress);
-        invalidateCatalog('index');
-        sendToRenderer('catalog:onDirty');
-      })
+      maybeAutoPrewarm(publishMetaProgress)
         .then((didPrewarm) => {
           if (didPrewarm) sendToRenderer('meta:done');
         })

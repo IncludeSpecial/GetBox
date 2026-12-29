@@ -10,7 +10,8 @@
  *
  * Also emits data/brand-colors.json, used by the UI for capsule gradients.
  *
- * Run: node scripts/fetch-icons.cjs [--force]
+ * Bundled pictograms are checked-in artwork for programs without a distinct logo.
+ * Run: node scripts/fetch-icons.cjs [--force] [--cached]
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -332,6 +333,13 @@ function faviconTiers(homepage) {
   }
 }
 
+function iconSource(entry) {
+  const slug = entry.logoSlug || entry.id;
+  const simpleSlug = entry.simpleSlug || slug;
+  const tiers = `${DASHBOARD}${slug}.svg|${SIMPLE}${simpleSlug}.svg|${entry.homepage || ''}`;
+  return `${entry.iconUrl || tiers}#${PIPELINE_REV}`;
+}
+
 async function resolveIcon(entry, simpleMeta) {
   const slug = entry.logoSlug || entry.id;
   const simpleSlug = entry.simpleSlug || slug;
@@ -350,7 +358,10 @@ async function resolveIcon(entry, simpleMeta) {
     if (t.tier === 'simple' && ext === '.svg') {
       body = colorizeSvg(body, t.hex || hashColor(entry.name));
     } else if (ext === '.svg') {
-      body = normalizeDarkSvg(body);
+      // Some dashboard glyphs rely entirely on SVG's implicit black fill.
+      body = /(?:fill|stroke|stop-color)\s*[:=]/.test(body.toString('utf8'))
+        ? normalizeDarkSvg(body)
+        : colorizeSvg(body, simpleMeta.get(simpleSlug) || hashColor(entry.name));
     }
     let color = simpleMeta.get(simpleSlug);
     if (!color && ext === '.svg') color = dominantSvgColor(body);
@@ -368,7 +379,21 @@ async function resolveIcon(entry, simpleMeta) {
   }
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  const manifest = FORCE ? {} : readJson(MANIFEST, {});
+  const manifest = readJson(MANIFEST, {});
+  // Release builds already contain the product artwork and brand palette.
+  // Refresh external metadata only on demand or if this checkout is incomplete.
+  if (!FORCE && process.argv.includes('--cached') && Object.keys(manifest).length === catalog.length) {
+    const colors = readJson(BRAND_COLORS, {});
+    if (catalog.every((entry) => {
+      const slug = entry.logoSlug || entry.id;
+      const prev = manifest[slug];
+      return prev && colors[slug] === prev.color && existingFileFor(slug) &&
+        (prev.tier === 'bundled' || prev.source === iconSource(entry));
+    })) {
+      console.log(`Using ${catalog.length} bundled catalog icons`);
+      return;
+    }
+  }
   const { colors: simpleMeta, titles: simpleTitles } = await loadSimpleIconsMeta();
   console.log(`simple-icons brand colours: ${simpleMeta.size}`);
   await buildIconIndex(simpleTitles);
@@ -382,12 +407,11 @@ async function resolveIcon(entry, simpleMeta) {
 
   for (const entry of catalog) {
     const slug = entry.logoSlug || entry.id;
-    const simpleSlug = entry.simpleSlug || slug;
-    const expectedSource = `${entry.iconUrl || `${DASHBOARD}${slug}.svg|${SIMPLE}${simpleSlug}.svg|${entry.homepage || ''}`}#${PIPELINE_REV}`;
+    const expectedSource = iconSource(entry);
     const prev = manifest[slug];
     const onDisk = existingFileFor(slug);
 
-    if (prev && onDisk && prev.source === expectedSource) {
+    if (prev && onDisk && (prev.tier === 'bundled' || (!FORCE && prev.source === expectedSource))) {
       nextManifest[slug] = prev;
       brandColors[slug] = prev.color;
       cached++;

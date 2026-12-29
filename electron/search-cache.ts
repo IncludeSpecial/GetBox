@@ -47,21 +47,25 @@ function dedupeResults(results: Package[]): Package[] {
   });
 }
 
-async function liveSearch(query: string): Promise<Package[]> {
-  const settings = getSettings();
-  const providers = getEnabledProviders(settings.enabledProviders);
+async function liveSearch(query: string, enabled: string[]) {
+  const providers = getEnabledProviders(enabled);
   const batches = await Promise.all(
-    providers.map(async (p: import('./providers/types.js').PackageProvider) => {
-      const status = await p.available();
-      if (!status.ok) return [] as Package[];
+    providers.map(async (p) => {
       try {
+        const status = await p.available();
+        if (!status.ok) return null;
         return await p.search(query);
       } catch {
-        return [] as Package[];
+        return null;
       }
     }),
   );
-  return dedupeResults(batches.flat());
+  const successful = batches.filter((batch) => batch !== null);
+  return {
+    results: dedupeResults(successful.flat()),
+    answered: successful.length > 0,
+    catalogAnswered: providers.some((p, index) => p.id === 'catalog' && batches[index] !== null),
+  };
 }
 
 export async function searchPackages(query: string): Promise<SearchResult> {
@@ -72,15 +76,23 @@ export async function searchPackages(query: string): Promise<SearchResult> {
   const cacheValid = cached && Date.now() - cached.cachedAt < TTL_MS;
 
   try {
-    const live = await liveSearch(q);
-    if (live.length > 0) {
-      writeCache(q, live);
-      return { results: live, fromCache: false, stale: false };
+    const enabled = getSettings().enabledProviders;
+    const live = await liveSearch(q, enabled);
+    if (live.results.length) {
+      try {
+        writeCache(q, live.results);
+      } catch {
+        // A read-only cache must not hide current results.
+      }
+      return { results: live.results, fromCache: false, stale: false };
     }
-    if (cacheValid && cached) {
-      return { results: cached.results, fromCache: true, stale: true };
-    }
-    return { results: cached?.results ?? [], fromCache: !!cached, stale: !cacheValid };
+    // The local catalog is authoritative even when its answer is empty. Do
+    // not resurrect removed cards or disabled providers from a prior search.
+    const fallback = cached?.results.filter((pkg) =>
+      enabled.includes(pkg.provider) && !(live.catalogAnswered && pkg.provider === 'catalog'),
+    );
+    if (fallback?.length) return { results: fallback, fromCache: true, stale: true };
+    return { results: [], fromCache: false, stale: !live.answered };
   } catch {
     if (cached) {
       return { results: cached.results, fromCache: true, stale: !cacheValid };

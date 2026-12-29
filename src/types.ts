@@ -142,13 +142,16 @@ export interface MetaProgress {
 export interface ProfileEntry {
   id: string;
   name: string;
+  nameEn?: string;
   description: string;
+  descriptionEn?: string;
   packages: Array<{ provider: string; packageId: string }>;
 }
 
 export type ViewMode =
   | 'home'
   | 'catalog'
+  | 'profiles'
   | 'packages'
   | 'recommended'
   | 'favorites'

@@ -21,6 +21,7 @@
  *   --check   do not write; exit 1 if installers.json is out of date
  */
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const os = require('node:os');
@@ -49,12 +50,16 @@ const ARCH_RANK = { x64: 0, neutral: 1, x86: 2 };
 const SCOPE_RANK = { user: 0, undefined: 1, machine: 2 };
 const LOCALE_RANK = { 'ru-RU': 0, 'en-US': 1, undefined: 2 };
 
-async function get(url) {
+async function get(url, expectedHash) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return Buffer.from(await res.arrayBuffer());
+      const data = Buffer.from(await res.arrayBuffer());
+      if (expectedHash && createHash('sha256').update(data).digest('hex') !== expectedHash.toLowerCase()) {
+        throw new Error(`SHA256 mismatch for ${url}`);
+      }
+      return data;
     } catch (err) {
       if (attempt >= 3 || /HTTP 404/.test(err.message)) throw err;
       await new Promise((r) => setTimeout(r, 1000 * attempt));
@@ -158,6 +163,7 @@ function pickInstaller(manifest) {
     InstallerLocale: inst.InstallerLocale ?? manifest.InstallerLocale,
     InstallerSwitches: { ...manifest.InstallerSwitches, ...inst.InstallerSwitches },
     InstallerSuccessCodes: inst.InstallerSuccessCodes ?? manifest.InstallerSuccessCodes,
+    Dependencies: inst.Dependencies ?? manifest.Dependencies,
   }));
   const usable = candidates.filter((i) => i.Architecture in ARCH_RANK);
   const runnable = usable.filter((i) => RUNNABLE[String(i.InstallerType).toLowerCase()]);
@@ -173,9 +179,14 @@ function pickInstaller(manifest) {
 
 function toEntry(wingetId, version, manifest) {
   const { direct, fallbackType } = pickInstaller(manifest);
-  if (!direct) {
-    return { wingetId, version, type: String(fallbackType ?? 'unknown').toLowerCase(), direct: false };
+  if (!fallbackType) throw new Error(`${wingetId} has no Windows x64-compatible installer`);
+  // Only WinGet resolves manifest prerequisites (e.g. R for RStudio and
+  // the Visual C++ runtimes). Running just the main installer can leave
+  // the application installed but unable to start.
+  if (!direct || Object.keys(direct.Dependencies ?? {}).length || !direct.InstallerUrl?.startsWith('https://')) {
+    return { wingetId, version, type: String(direct?.InstallerType ?? fallbackType).toLowerCase(), direct: false };
   }
+  if (!/^[\da-f]{64}$/i.test(direct.InstallerSha256)) throw new Error(`${wingetId} has no valid installer SHA256`);
   const type = String(direct.InstallerType).toLowerCase();
   const switches = direct.InstallerSwitches ?? {};
   const silent = [switches.Silent ?? DEFAULT_SILENT[type], switches.Custom].filter(Boolean).join(' ').trim();
@@ -200,19 +211,22 @@ function namesAgree(app, packageName, wingetId) {
   return words.some((w) => pkg.includes(w));
 }
 
+function latestManifest(data, row) {
+  // YAML's numeric coercion would turn versions such as 8.70 into 8.7.
+  const versionData = yaml.load(decodeMszip(data).toString('utf-8'), { schema: yaml.FAILSAFE_SCHEMA });
+  const latest = versionData.vD?.find((v) => v.v === row.latest_version);
+  if (!latest?.rP) throw new Error(`${row.id}: no manifest for ${row.latest_version}`);
+  if (!/^[\da-f]{64}$/i.test(latest.s256H)) throw new Error(`${row.id}: no valid manifest SHA256`);
+  return latest;
+}
+
 async function resolve(index, app, wingetId) {
   const row = index.lookup(wingetId);
   if (!row) throw new Error(`${wingetId} is not in the winget index`);
-  const versionData = yaml.load(
-    decodeMszip(await get(`${CDN}/packages/${row.id}/${row.hash.slice(0, 8).toLowerCase()}/versionData.mszyml`)).toString(
-      'utf-8',
-    ),
-  );
-  const versions = versionData.vD ?? [];
-  const latest = versions.find((v) => String(v.v) === row.latest_version) ?? versions[0];
-  if (!latest) throw new Error(`${wingetId}: no versions`);
-  const manifest = yaml.load(decodeMszip(await get(`${CDN}/${latest.rP}`)).toString('utf-8'));
-  if (!namesAgree(app, manifest.PackageName, row.id)) {
+  const url = `${CDN}/packages/${row.id}/${row.hash.slice(0, 8).toLowerCase()}/versionData.mszyml`;
+  const latest = latestManifest(await get(url, row.hash), row);
+  const manifest = yaml.load(decodeMszip(await get(`${CDN}/${latest.rP}`, latest.s256H)).toString('utf-8'));
+  if (manifest.PackageIdentifier?.toLowerCase() !== row.id.toLowerCase() || !namesAgree(app, manifest.PackageName, row.id)) {
     throw new Error(`${wingetId} is "${manifest.PackageName}", not "${app.name}" — check winget-map`);
   }
   return toEntry(row.id, String(latest.v), manifest);
@@ -241,7 +255,13 @@ async function main() {
             continue;
           }
           try {
-            result[app.id] = await resolve(index, app, wingetId);
+            const resolved = await resolve(index, app, wingetId);
+            // A vendor can retire a build before WinGet updates its manifest.
+            // Keep the publisher's verified replacement only for that stale version.
+            const pinned = previous[app.id];
+            const usePublisher = pinned?.publisherOverrideFor === resolved.version &&
+              pinned.wingetId === resolved.wingetId && pinned.publisherPage?.startsWith('https://');
+            result[app.id] = usePublisher ? pinned : resolved;
           } catch (err) {
             failures.push(`${app.id}: ${err.message}`);
           }
@@ -287,7 +307,10 @@ async function main() {
   if (failures.length > 0) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+module.exports = { latestManifest, toEntry };
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

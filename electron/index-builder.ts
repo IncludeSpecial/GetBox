@@ -4,6 +4,7 @@ import type { Package } from './providers/types.js';
 import { getIndexPath } from './paths.js';
 import { getEnabledProviders } from './providers/registry.js';
 import { getSettings } from './store/settings.js';
+import { loadCuratedCatalog } from './providers/catalog.js';
 
 const CATEGORY_RULES: Array<{ pattern: RegExp; category: string }> = [
   { pattern: /chrome|firefox|edge|brave|opera|browser|safari/i, category: 'browsers' },
@@ -16,18 +17,24 @@ const CATEGORY_RULES: Array<{ pattern: RegExp; category: string }> = [
 ];
 
 export function categorizePackage(pkg: Package): string {
+  if (pkg.category) return pkg.category;
   const haystack = `${pkg.id} ${pkg.name} ${pkg.description ?? ''}`;
   for (const rule of CATEGORY_RULES) {
     if (rule.pattern.test(haystack)) return rule.category;
   }
-  return pkg.category ?? 'other';
+  return 'other';
 }
 
 export function loadIndexFromDisk(): Package[] {
   try {
     const p = getIndexPath();
     if (!fs.existsSync(p)) return [];
-    return JSON.parse(fs.readFileSync(p, 'utf-8')) as Package[];
+    const rows = JSON.parse(fs.readFileSync(p, 'utf-8')) as Package[];
+    if (!Array.isArray(rows)) return [];
+    return rows.filter((pkg) =>
+      pkg && typeof pkg.provider === 'string' && typeof pkg.id === 'string' && pkg.id.trim() &&
+      typeof pkg.name === 'string' && pkg.name.trim(),
+    );
   } catch {
     return [];
   }
@@ -36,12 +43,19 @@ export function loadIndexFromDisk(): Package[] {
 export function saveIndexToDisk(packages: Package[]): void {
   const p = getIndexPath();
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, JSON.stringify(packages, null, 2));
+  const temp = p + '.tmp';
+  fs.writeFileSync(temp, JSON.stringify(packages));
+  fs.renameSync(temp, p);
 }
 
 export function isIndexEmptyOrSmall(): boolean {
   const index = loadIndexFromDisk();
-  return index.length < 50;
+  if (index.length < 50) return true;
+  // Also migrate indexes created before the expanded bundled catalog, even
+  // if the previous Scoop bucket alone was large enough to pass the size check.
+  if (!getSettings().enabledProviders.includes('catalog')) return false;
+  const indexed = new Set(index.filter((pkg) => pkg.provider === 'catalog').map((pkg) => pkg.id));
+  return loadCuratedCatalog().some((pkg) => !indexed.has(pkg.packageId));
 }
 
 export type IndexProgressCallback = (msg: string) => void;
@@ -55,30 +69,46 @@ export async function buildIndex(onProgress?: IndexProgressCallback): Promise<{ 
     ...enabled.filter((id) => !order.includes(id)),
   ];
   const providers = getEnabledProviders(sortedIds);
+  const previous = loadIndexFromDisk();
+  const en = settings.language === 'en';
+  const unavailable: string[] = [];
+  const fallback: string[] = [];
+
+  // Independent sources can be slow. Preserve deterministic source order
+  // while fetching concurrently, and keep each manager's last usable list.
+  const batches = await Promise.all(providers.map(async (provider) => {
+    onProgress?.(`${en ? 'Indexing' : 'Индексация'}: ${provider.displayName}…`);
+    try {
+      if ((await provider.available()).ok) {
+        const rows = provider.listAll ? await provider.listAll() : await provider.search('');
+        if (rows.length) return rows;
+      }
+    } catch (error) {
+      console.warn('Index refresh failed for', provider.id, error);
+    }
+    const saved = previous.filter((pkg) => pkg.provider === provider.id);
+    (saved.length ? fallback : unavailable).push(provider.displayName);
+    return saved;
+  }));
+
   const allPackages: Package[] = [];
   const seen = new Set<string>();
-
-  for (const provider of providers) {
-    onProgress?.(`Индексация: ${provider.displayName}...`);
-    const status = await provider.available();
-    if (!status.ok) continue;
-
-    try {
-      const listFn = provider.listAll ?? (() => provider.search(''));
-      const pkgs = await listFn.call(provider);
-      for (const pkg of pkgs) {
-        const key = `${pkg.provider}:${pkg.id}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        allPackages.push({ ...pkg, category: categorizePackage(pkg) });
-      }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      onProgress?.(`Ошибка ${provider.displayName}: ${msg}`);
+  for (const batch of batches) {
+    for (const pkg of batch) {
+      const key = `${pkg.provider}:${pkg.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      allPackages.push({ ...pkg, category: categorizePackage(pkg) });
     }
   }
 
-  saveIndexToDisk(allPackages);
-  onProgress?.(`Индекс собран: ${allPackages.length} пакетов`);
-  return { ok: true, count: allPackages.length };
+  if (allPackages.length) saveIndexToDisk(allPackages);
+  const count = allPackages.length;
+  const message = [
+    en ? `Indexed packages: ${count}` : `Пакетов в индексе: ${count}`,
+    fallback.length && (en ? 'Saved list: ' : 'Из кэша: ') + fallback.join(', '),
+    unavailable.length && (en ? 'Unavailable: ' : 'Недоступны: ') + unavailable.join(', '),
+  ].filter(Boolean).join(' · ');
+  onProgress?.(message);
+  return { ok: count > 0, count, message };
 }

@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import { getAppDataDir, getMetaDir, getImagesDir, getBundledIconsDir } from '../paths.js';
+import { getMetaDir, getImagesDir, getBundledIconsDir } from '../paths.js';
 import { loadCuratedCatalog } from '../providers/catalog.js';
 import { getSettings } from '../store/settings.js';
 import {
@@ -28,6 +27,9 @@ export interface MetaEntry {
 }
 
 const memoryCache = new Map<string, MetaEntry>();
+const bundledIcons = new Map<string, string>();
+const cachedIcons = new Map<string, string>();
+let cacheLoaded = false;
 
 export interface MetaProgress {
   running: boolean;
@@ -85,26 +87,16 @@ function saveMeta(entry: MetaEntry): void {
 }
 
 function localIconPath(slug: string): string | undefined {
-  for (const ext of ICON_EXTENSIONS) {
-    const cached = path.join(getImagesDir(), `${slug}${ext}`);
-    if (fs.existsSync(cached)) return mediaUrl(`${slug}${ext}`);
-    const bundled = path.join(getBundledIconsDir(), `${slug}${ext}`);
-    if (fs.existsSync(bundled)) {
-      fs.mkdirSync(getImagesDir(), { recursive: true });
-      fs.copyFileSync(bundled, cached);
-      return mediaUrl(`${slug}${ext}`);
-    }
-  }
-  return undefined;
+  return bundledIcons.get(slug) ?? cachedIcons.get(slug);
 }
 
 function getMetaEntry(slug: string): MetaEntry | undefined {
-  return memoryCache.get(slug) ?? readMetaFromDisk(slug) ?? undefined;
+  return memoryCache.get(slug) ?? (cacheLoaded ? undefined : readMetaFromDisk(slug) ?? undefined);
 }
 
 function aliasCatalogIcons(): void {
   for (const item of loadCuratedCatalog()) {
-    const keys = new Set([item.id, item.logoSlug].filter(Boolean) as string[]);
+    const keys = new Set([item.logoSlug, item.id].filter(Boolean) as string[]);
     let iconUrl: string | undefined;
     for (const key of keys) {
       iconUrl = localIconPath(key) ?? getMetaEntry(key)?.iconUrl;
@@ -140,6 +132,7 @@ export function warmMetaCacheFromDisk(): void {
       }
     }
   }
+  cacheLoaded = true;
   hydrateIconsFromDisk();
   aliasCatalogIcons();
 }
@@ -155,6 +148,7 @@ function hydrateIconsFromDisk(): void {
     if (!isIconFile(file)) continue;
     const slug = path.basename(file, path.extname(file));
     const iconUrl = mediaUrl(file);
+    cachedIcons.set(slug, iconUrl);
     const existing = getMetaEntry(slug);
     if (existing?.iconUrl) continue;
     memoryCache.set(slug, {
@@ -168,78 +162,21 @@ function hydrateIconsFromDisk(): void {
   }
 }
 
-function iconRevisionFile(): string {
-  return path.join(getAppDataDir(), 'icon-revision');
-}
-
-function bundledIconRevision(): string {
-  try {
-    const raw = fs.readFileSync(path.join(getBundledIconsDir(), 'manifest.json'), 'utf-8');
-    return createHash('sha1').update(raw).digest('hex').slice(0, 16);
-  } catch {
-    return 'none';
-  }
-}
-
-/**
- * The bundled icon set changed, so cached images and any iconUrl pointing at
- * them are stale. Descriptions survive; only the icon side is invalidated.
- */
-function resetIconCacheIfStale(): void {
-  const revision = bundledIconRevision();
-  let previous = '';
-  try {
-    previous = fs.readFileSync(iconRevisionFile(), 'utf-8').trim();
-  } catch {
-    previous = '';
-  }
-  if (previous === revision) return;
-
-  const imagesDir = getImagesDir();
-  if (fs.existsSync(imagesDir)) {
-    for (const file of fs.readdirSync(imagesDir)) {
-      if (isIconFile(file)) fs.rmSync(path.join(imagesDir, file), { force: true });
-    }
-  }
-
-  const metaDir = getMetaDir();
-  if (fs.existsSync(metaDir)) {
-    for (const file of fs.readdirSync(metaDir)) {
-      if (!file.endsWith('.json')) continue;
-      const p = path.join(metaDir, file);
-      try {
-        const entry = JSON.parse(fs.readFileSync(p, 'utf-8')) as MetaEntry;
-        if (!entry.iconUrl) continue;
-        delete entry.iconUrl;
-        entry.complete = false;
-        fs.writeFileSync(p, JSON.stringify(entry));
-      } catch {
-        // skip corrupt
-      }
-    }
-  }
-
-  memoryCache.clear();
-  fs.mkdirSync(getAppDataDir(), { recursive: true });
-  fs.writeFileSync(iconRevisionFile(), revision);
-}
-
-export function seedBundledIcons(): void {
-  const bundledDir = getBundledIconsDir();
-  if (!fs.existsSync(bundledDir)) return;
-  resetIconCacheIfStale();
-  fs.mkdirSync(getImagesDir(), { recursive: true });
-  for (const file of fs.readdirSync(bundledDir)) {
-    if (!isIconFile(file)) continue;
-    const dest = path.join(getImagesDir(), file);
-    if (!fs.existsSync(dest)) {
-      fs.copyFileSync(path.join(bundledDir, file), dest);
-    }
+/** The media protocol reads packaged files in place. Do not copy hundreds
+ * of icons or invalidate unrelated downloaded artwork on each app update. */
+function seedBundledIcons(): void {
+  if (bundledIcons.size) return;
+  const dir = getBundledIconsDir();
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir)) {
+    if (isIconFile(file)) bundledIcons.set(path.basename(file, path.extname(file)), mediaUrl(file));
   }
 }
 
 export function getMetaFromMemory(slug: string): MetaEntry | undefined {
-  return getMetaEntry(slug);
+  // Startup reads all existing entries before IPC is registered. A miss for
+  // an unvisited provider package should never trigger a synchronous stat.
+  return memoryCache.get(slug);
 }
 
 export function saveMetaEntry(entry: MetaEntry): void {
@@ -289,7 +226,9 @@ export async function downloadIcon(slug: string, url: string, paintWith?: string
 
     fs.mkdirSync(getImagesDir(), { recursive: true });
     fs.writeFileSync(path.join(getImagesDir(), `${slug}${ext}`), body);
-    return mediaUrl(`${slug}${ext}`);
+    const iconUrl = mediaUrl(`${slug}${ext}`);
+    cachedIcons.set(slug, iconUrl);
+    return iconUrl;
   } catch {
     return undefined;
   }
@@ -315,12 +254,12 @@ async function fetchIcon(target: IconTarget): Promise<string | undefined> {
   return undefined;
 }
 
-function needsEnrich(item: { id: string; logoSlug?: string; wikiTitle?: string; description?: string }): boolean {
+function needsEnrich(item: { id: string; logoSlug?: string; wikiTitle?: string; description?: string; descriptionEn?: string }): boolean {
   const slug = item.id;
   const meta = getMetaEntry(slug) ?? getMetaEntry(item.logoSlug || slug);
   const iconSlug = iconSlugFor(item);
   const hasIcon = !!meta?.iconUrl || !!localIconPath(iconSlug);
-  const hasEn = !!meta?.descriptions?.en?.trim() || !!meta?.description?.trim();
+  const hasEn = !!item.descriptionEn?.trim() || !!meta?.descriptions?.en?.trim() || !!meta?.description?.trim();
   const hasRu = !!meta?.descriptions?.ru?.trim() || !!item.description?.trim();
   if (!hasIcon) return true;
   if (item.wikiTitle && !hasEn) return true;
@@ -328,7 +267,7 @@ function needsEnrich(item: { id: string; logoSlug?: string; wikiTitle?: string; 
   return false;
 }
 
-export function appNeedsMetaEnrich(item: { id: string; logoSlug?: string; wikiTitle?: string; description?: string }): boolean {
+export function appNeedsMetaEnrich(item: { id: string; logoSlug?: string; wikiTitle?: string; description?: string; descriptionEn?: string }): boolean {
   return needsEnrich(item);
 }
 
@@ -340,6 +279,7 @@ export interface EnrichRequest {
   iconUrl?: string;
   homepage?: string;
   description?: string;
+  descriptionEn?: string;
   name?: string;
 }
 
@@ -362,7 +302,8 @@ export async function enrichMeta(slugs: EnrichRequest[]): Promise<MetaEntry[]> {
     const iconUrl = entry?.iconUrl ?? localIconPath(iconSlug) ?? (await fetchIcon(target));
 
     const descriptions: Partial<Record<MetaLang, string>> = { ...(entry?.descriptions ?? {}) };
-    if (item.description && !descriptions.ru) descriptions.ru = item.description;
+    if (item.description) descriptions.ru = item.description;
+    if (item.descriptionEn) descriptions.en = item.descriptionEn;
     if (item.wikiTitle) {
       if (!descriptions.ru) {
         descriptions.ru = (await fetchWikipediaSummary(item.wikiTitle, 'ru')) ?? descriptions.ru;
@@ -414,9 +355,7 @@ export async function prewarmMeta(onProgress?: MetaProgressCallback): Promise<{ 
     return { ok: true, count: 0, message: 'Meta: already running' };
   }
   prewarmRunning = true;
-  seedBundledIcons();
-  hydrateIconsFromDisk();
-  aliasCatalogIcons();
+  if (!cacheLoaded) warmMetaCacheFromDisk();
 
   const curated = loadCuratedCatalog();
   const toFetch: Array<EnrichRequest & { name: string }> = curated.filter(needsEnrich).map((item) => ({
@@ -427,6 +366,7 @@ export async function prewarmMeta(onProgress?: MetaProgressCallback): Promise<{ 
     iconUrl: item.iconUrl,
     homepage: item.homepage,
     description: item.description,
+    descriptionEn: item.descriptionEn,
     name: item.name,
   }));
 
@@ -481,9 +421,7 @@ export async function prewarmMeta(onProgress?: MetaProgressCallback): Promise<{ 
 }
 
 export async function maybeAutoPrewarm(onProgress?: MetaProgressCallback): Promise<boolean> {
-  seedBundledIcons();
-  hydrateIconsFromDisk();
-  aliasCatalogIcons();
+  if (!cacheLoaded) warmMetaCacheFromDisk();
   const curated = loadCuratedCatalog();
   const anyNeed = curated.some(needsEnrich);
   if (!anyNeed && getMetaCompleteness() >= 0.98) return false;

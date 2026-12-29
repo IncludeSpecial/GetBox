@@ -30,10 +30,10 @@
     "packageRef": "catalog:firefox",
     "why": "Лучший выбор для приватного серфинга",
     "tag": "Приватность",
-    "descriptionOverlay": "Firefox блокирует межсайтовые трекеры по умолчанию и остаётся независимым от Chromium движком.",
+    "descriptionOverlay": "Firefox работает на движке Gecko и по умолчанию блокирует межсайтовые трекеры.",
     "whyEn": "The best pick for private browsing",
     "tagEn": "Privacy",
-    "descriptionOverlayEn": "Firefox blocks cross-site trackers by default and remains the one major engine independent of Chromium."
+    "descriptionOverlayEn": "Firefox uses the Gecko engine and blocks cross-site trackers by default."
   },
   {
     "packageRef": "catalog:7zip",
@@ -64,5 +64,110 @@
     "tag": "Безопасность",
     "whyEn": "Your passwords, synced everywhere",
     "tagEn": "Security"
+  },
+  {
+    "packageRef": "catalog:localsend",
+    "why": "Обменивайтесь файлами с телефоном по локальной сети",
+    "tag": "Передача файлов",
+    "whyEn": "Transfer files to your phone over your local network",
+    "tagEn": "File sharing"
+  },
+  {
+    "packageRef": "catalog:onlyoffice",
+    "why": "Редактируйте документы, таблицы и презентации в одном окне",
+    "tag": "Для работы",
+    "whyEn": "Edit documents, spreadsheets and slides in one window",
+    "tagEn": "Office"
+  },
+  {
+    "packageRef": "catalog:obsidian",
+    "why": "Связывайте заметки в локальной папке Markdown",
+    "tag": "Для заметок",
+    "whyEn": "Connect your notes in a local Markdown folder",
+    "tagEn": "Notes"
+  },
+  {
+    "packageRef": "catalog:anki",
+    "why": "Повторяйте материал по расписанию с интервальными карточками",
+    "tag": "Для учёбы",
+    "whyEn": "Review at the right time with spaced repetition",
+    "tagEn": "Learning"
+  },
+  {
+    "packageRef": "catalog:kdenlive",
+    "why": "Собирайте ролики из нескольких дорожек видео и звука",
+    "tag": "Монтаж",
+    "whyEn": "Edit multiple video and audio tracks together",
+    "tagEn": "Video editing"
+  },
+  {
+    "packageRef": "catalog:audacity",
+    "why": "Записывайте голос и вырезайте паузы из подкастов",
+    "tag": "Запись звука",
+    "whyEn": "Record voice tracks and cut pauses in your podcasts",
+    "tagEn": "Recording"
+  },
+  {
+    "packageRef": "catalog:krita",
+    "why": "Рисуйте с нажимом пера и настраивайте собственные кисти",
+    "tag": "Рисование",
+    "whyEn": "Paint with pen pressure and customize your brushes",
+    "tagEn": "Illustration"
+  },
+  {
+    "packageRef": "catalog:blender",
+    "why": "Пройдите путь от модели до готовой анимации",
+    "tag": "Для 3D",
+    "whyEn": "Go from a 3D model to a finished animation",
+    "tagEn": "3D design"
+  },
+  {
+    "packageRef": "catalog:lm-studio",
+    "why": "Выбирайте модели и работайте с ними на своём компьютере",
+    "tag": "Локальный ИИ",
+    "whyEn": "Choose and run models locally on your PC",
+    "tagEn": "Local AI"
+  },
+  {
+    "packageRef": "catalog:windows-terminal",
+    "why": "Открывайте разные оболочки во вкладках и рядом на экране",
+    "tag": "Для терминала",
+    "whyEn": "Run shells in separate tabs and side by side",
+    "tagEn": "Command line"
+  },
+  {
+    "packageRef": "catalog:dbeaver",
+    "why": "Выполняйте SQL-запросы и просматривайте таблицы разных баз",
+    "tag": "Для данных",
+    "whyEn": "Query and browse tables across different database systems",
+    "tagEn": "Databases"
+  },
+  {
+    "packageRef": "catalog:signal",
+    "why": "Переписывайтесь и созванивайтесь с контактами Signal",
+    "tag": "Для общения",
+    "whyEn": "Message and call your Signal contacts",
+    "tagEn": "Messaging"
+  },
+  {
+    "packageRef": "catalog:syncthing",
+    "why": "Синхронизируйте папки напрямую между своими устройствами",
+    "tag": "Синхронизация",
+    "whyEn": "Sync folders directly between your devices",
+    "tagEn": "Folder sync"
+  },
+  {
+    "packageRef": "catalog:python",
+    "why": "Изучайте программирование и автоматизируйте повседневные задачи",
+    "tag": "Для скриптов",
+    "whyEn": "Learn programming and automate everyday tasks",
+    "tagEn": "Scripting"
+  },
+  {
+    "packageRef": "catalog:crystaldiskinfo",
+    "why": "Проверяйте температуру и показатели S.M.A.R.T. накопителей",
+    "tag": "Диагностика",
+    "whyEn": "Check drive temperature and S.M.A.R.T. data",
+    "tagEn": "Diagnostics"
   }
 ]

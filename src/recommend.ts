@@ -59,7 +59,19 @@ export function buildRecommender(apps: MergedApp[], related: RelatedData, profil
   ].map((group) => group.filter((id) => byCatalogId.has(id)));
   const alternatives = related.alternatives.map((g) => g.apps.filter((id) => byCatalogId.has(id)));
 
-  const groupsOf = (groups: string[][], id: string) => groups.filter((g) => g.includes(id));
+  const indexGroups = (groups: string[][]) => {
+    const index = new Map<string, string[][]>();
+    for (const group of groups) {
+      for (const id of group) {
+        const existing = index.get(id);
+        if (existing) existing.push(group);
+        else index.set(id, [group]);
+      }
+    }
+    return index;
+  };
+  const stacksById = indexGroups(stacks);
+  const alternativesById = indexGroups(alternatives);
   const owned = new Set(curated.filter((a) => a.isInstalled).map((a) => a.curatedId!));
   const liked = new Set(curated.filter((a) => a.isFavorite && !a.isInstalled).map((a) => a.curatedId!));
   const personalized = owned.size + liked.size > 0;
@@ -75,7 +87,7 @@ export function buildRecommender(apps: MergedApp[], related: RelatedData, profil
     // Which owned/liked app shares the most stacks with this one — it names the reason.
     const anchors = new Map<string, number>();
     let pairScore = 0;
-    for (const group of groupsOf(stacks, id)) {
+    for (const group of (stacksById.get(id) ?? [])) {
       for (const other of group) {
         if (other === id) continue;
         if (owned.has(other)) {
@@ -95,7 +107,7 @@ export function buildRecommender(apps: MergedApp[], related: RelatedData, profil
     const isLiked = liked.has(id);
 
     let total = pairScore + categoryShare * WEIGHT.categoryShare + editorial + (isLiked ? WEIGHT.favorite : 0);
-    const hasOwnedAlternative = groupsOf(alternatives, id).some((g) => g.some((other) => other !== id && owned.has(other)));
+    const hasOwnedAlternative = (alternativesById.get(id) ?? []).some((g) => g.some((other) => other !== id && owned.has(other)));
     if (hasOwnedAlternative && !isLiked) total *= WEIGHT.alternativeOwned;
 
     let reason: RecommendationReason;
@@ -124,9 +136,9 @@ export function buildRecommender(apps: MergedApp[], related: RelatedData, profil
     pairsWith(app, limit = 6) {
       const id = app.curatedId;
       if (!id) return [];
-      const altIds = new Set(groupsOf(alternatives, id).flat());
+      const altIds = new Set((alternativesById.get(id) ?? []).flat());
       const counts = new Map<string, number>();
-      for (const group of groupsOf(stacks, id)) {
+      for (const group of (stacksById.get(id) ?? [])) {
         for (const other of group) {
           if (other !== id && !altIds.has(other)) counts.set(other, (counts.get(other) ?? 0) + 1);
         }
@@ -145,7 +157,7 @@ export function buildRecommender(apps: MergedApp[], related: RelatedData, profil
     alternativesTo(app, limit = 6) {
       const id = app.curatedId;
       if (!id) return [];
-      const ids = new Set(groupsOf(alternatives, id).flat());
+      const ids = new Set((alternativesById.get(id) ?? []).flat());
       ids.delete(id);
       return [...ids]
         .map((other) => byCatalogId.get(other)!)

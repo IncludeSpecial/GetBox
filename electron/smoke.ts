@@ -39,9 +39,32 @@ export function runSmoke(win: BrowserWindow): void {
       }
       const bridge = await win.webContents.executeJavaScript('typeof window.getbox === "object"');
       const catalog = getCatalog();
+      // Exercise the packaged media protocol as well as file existence.
+      // Keep smoke tests fully local, even with an old metadata cache.
+      const icons = catalog.apps.filter((item) => item.curatedId).map((item) => item.iconUrl);
+      const failures: string[] = await win.webContents.executeJavaScript(`(async () => {
+        const queue = ${JSON.stringify(icons)};
+        const missing = [];
+        const worker = async () => {
+          while (queue.length) {
+            const src = queue.pop();
+            if (!src?.startsWith('getbox-media://local/')) {
+              missing.push('missing local URL');
+              continue;
+            }
+            const image = new Image();
+            image.src = src;
+            try { await image.decode(); } catch { missing.push(src); }
+          }
+        };
+        await Promise.all(Array.from({ length: 10 }, worker));
+        return missing;
+      })()`);
+      if (failures.length) errors.push(`Icon failures: ${failures.length}, ${failures.slice(0, 5).join(', ')}`);
       await sleep(1500); // let effects settle so late renderer errors are caught
-      const result = { ok: nodes >= 100 && bridge && catalog.apps.length > 0 && errors.length === 0,
-        version: app.getVersion(), electron: process.versions.electron, nodes, bridge, apps: catalog.apps.length, errors };
+      const result = { ok: nodes >= 100 && bridge && icons.length > 0 && errors.length === 0,
+        version: app.getVersion(), electron: process.versions.electron, nodes, bridge, apps: catalog.apps.length,
+        icons: icons.length - failures.length, bundles: catalog.profiles.length, errors };
       finish(result);
     } catch (err) {
       finish({ ok: false, reason: err instanceof Error ? err.message : String(err), errors });

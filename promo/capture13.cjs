@@ -43,11 +43,11 @@ const server = http.createServer((req, res) => {
 // The promos frame and highlight these instead of guessing coordinates. Lists are unions of the
 // first few matches; a key is left out when the element is not on screen.
 const MARK_SELECTORS = {
-  search: ['.search-box'], tabs: ['.tab-bar'], viewSwitch: ['.view-switch'],
+  search: ['.search-box'], tabs: ['.sidebar-nav > button', 8], viewSwitch: ['.view-switch'],
   hero: ['.hero-banner'], heroActions: ['.hero-banner-actions'], heroCta: ['.hero-banner-actions > *', 3], forYou: ['.shelf >> nth=0'],
   results: ['.list-row', 4], sources: ['.list-row-meta', 4], firstRows: ['.list-row', 3],
   grid: ['.paged-grid'], gridTop: ['.capsule', 9], table: ['.app-table'], tableTop: ['.app-table tr', 8],
-  profiles: ['.profiles-section'], queue: ['.queue-panel.open .queue-list, .queue-panel.open'], queueFirst: ['.queue-item >> nth=0'],
+  profiles: ['.bundle-browser, .profiles-section'], queue: ['.queue-panel.open .queue-list, .queue-panel.open'], queueFirst: ['.queue-item >> nth=0'],
   pending: ['.upd-group >> nth=0'], history: ['.upd-group >> nth=1'], autoUpdate: ['.updates-aside'],
   rollback: [(p) => p.getByRole('button', { name: 'Откатить до 1.140.2' })],
   themes: ['.theme-gallery'], accent: ['.accent-row > *', 12], appearanceGrid: ['.appearance-grid'],
@@ -93,7 +93,7 @@ async function shot(browser, base, name, { owned = [], lang = 'ru', queue = [], 
       getProvidersStatus: async () => [['catalog', 'Каталог GetBox'], ['scoop', 'Scoop'], ['winget', 'winget'], ['chocolatey', 'Chocolatey']].map(([id, displayName]) => ({ id, displayName, ok: true })),
       getQueue: async () => queue,
       getBootstrapStatus: async () => ({ complete: true, running: false, state: {}, tools: { scoop: { status: 'ok', ok: true }, winget: { status: 'ok', ok: true }, chocolatey: { status: 'ok', ok: true } } }),
-      getMetaProgress: async () => null, enrichMeta: async () => [], search: async () => ({ results, fromCache: false, stale: false }),
+      getMetaProgress: async () => null, enrichMeta: async () => [], enrichPackages: async () => [], searchLocal: async () => [], search: async () => ({ results, fromCache: false, stale: false }),
     };
     window.__s = { enabledProviders: ['catalog', 'scoop', 'winget', 'chocolatey'], quietInstall: true, language: lang, theme: 'classic', uiScale: 1, listView: 'cards', autoCheckUpdates: true, autoInstallUpdates: false, ...look };
     window.getbox = new Proxy({}, { get: (_t, k) => values[k] ?? (String(k).startsWith('on') ? () => () => {} : ok) });
@@ -116,7 +116,7 @@ server.listen(0, async () => {
   const me = ['vscode', 'steam', 'git'];
   const tab = (name) => (p) => p.getByRole('button', { name }).first().click();
   const catalogTab = tab(/Каталог/);
-  const settings = (p) => p.locator('.sidebar').getByText('Расширенные').first().click();
+  const settings = (p) => p.locator('.sidebar').getByText('Настройки').first().click();
   const updatesTab = tab(/Обновления/);
 
   for (const theme of ['classic', 'light', 'oled', 'contrast', 'mica']) {
@@ -146,10 +146,7 @@ server.listen(0, async () => {
     { id: 'VideoLAN.VLC.Nightly', provider: 'winget', name: 'VLC media player Nightly' },
   ], look: { listView: 'list' }, act: async (p) => { const box = p.getByPlaceholder(/Поиск/); await box.fill('vlc'); await box.press('Enter'); } });
   await shot(browser, base, 'feat-games', { owned: me, act: (p) => p.locator('.sidebar').getByText('Игры').first().click() });
-  await shot(browser, base, 'feat-profiles', { owned: me, act: (p) => p.locator('.content-area').evaluate((el) => {
-    const target = el.querySelector('.profiles-section');
-    el.scrollTo(0, target.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 24);
-  }) });
+  await shot(browser, base, 'feat-profiles', { owned: me, act: tab(/Наборы/) });
   await shot(browser, base, 'feat-favorites', { owned: me, act: tab(/Избранное/) });
   await shot(browser, base, 'feat-packages', { owned: me, look: { listView: 'table' }, act: tab(/Все пакеты/) });
   await shot(browser, base, 'feat-scale', { owned: me, zoom: 1.25 });

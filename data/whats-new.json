@@ -1,19 +1,13 @@
 {
   "1.3.2": [
-    { "icon": "shield", "title": "Надёжнее и безопаснее", "text": "Новый движок Electron с исправлениями безопасности. Обновления GetBox идут через системный прокси и не упираются в лимиты GitHub.",
-      "titleEn": "Sturdier and safer", "textEn": "A current Electron with security fixes. GetBox updates go through the system proxy and don't hit GitHub's limits." },
-    { "icon": "grid", "title": "Отчёт для поддержки", "text": "Если что-то не ставится — «Скопировать отчёт» в настройках, и вставьте его в issue на GitHub.", "action": "settings", "actionLabel": "Открыть настройки",
-      "titleEn": "A report for support", "textEn": "If something won't install, use “Copy report” in Settings and paste it into a GitHub issue.", "actionLabelEn": "Open settings" },
-    { "icon": "palette", "title": "Новый значок", "text": "GetBox сменил логотип: он чётко виден в панели задач — и на тёмной, и на светлой.",
-      "titleEn": "New icon", "textEn": "GetBox has a new logo that stays crisp in the taskbar, light or dark." },
-    { "icon": "refresh", "title": "Обновления программ", "text": "Всё, что можно обновить, — на одной вкладке. История и откат в один клик.", "action": "updates", "actionLabel": "Открыть обновления",
-      "titleEn": "Program updates", "textEn": "Everything that can be updated in one tab, with history and one-click rollback.", "actionLabelEn": "Open updates" },
-    { "icon": "palette", "title": "Пять тем и свой акцент", "text": "Светлая, OLED, высокий контраст, Windows 11, свой цвет и масштаб.", "action": "settings", "actionLabel": "Выбрать тему",
-      "titleEn": "Five themes and your accent", "textEn": "Light, OLED, high contrast, Windows 11, your own colour and scale.", "actionLabelEn": "Pick a theme" },
-    { "icon": "grid", "title": "Четыре вида списка", "text": "Карточки, список с описанием, таблица и плитки — переключатель над любым списком.", "action": "catalog", "actionLabel": "Попробовать",
-      "titleEn": "Four list views", "textEn": "Cards, a detailed list, a table and tiles — switch above any list.", "actionLabelEn": "Try it" },
-    { "icon": "shield", "title": "GetBox обновляется сам", "text": "Новая версия скачивается в фоне и проверяется по SHA256 — кнопка появится в заголовке окна.",
-      "titleEn": "GetBox updates itself", "textEn": "New versions download in the background and are checked by SHA256 — a button appears in the title bar." }
+    { "icon": "grid", "title": "372 программы", "text": "В каталоге 20 категорий. Ищите программы по названию, назначению или ID пакета.", "action": "catalog", "actionLabel": "Открыть каталог",
+      "titleEn": "372 apps", "textEn": "Browse 20 categories or find an app by name, task or package ID.", "actionLabelEn": "Browse catalog" },
+    { "icon": "bundle", "title": "24 готовых набора", "text": "Выберите программы для работы, учёбы или игр. GetBox пропустит уже установленные.", "action": "profiles", "actionLabel": "Выбрать набор",
+      "titleEn": "24 app bundles", "textEn": "Choose apps for work, study or gaming. GetBox skips the ones already installed.", "actionLabelEn": "Choose a bundle" },
+    { "icon": "refresh", "title": "Поиск по источникам", "text": "Результаты из локального индекса видны до ответа менеджеров пакетов. В списке можно выбрать источник.", "action": "packages", "actionLabel": "Все пакеты",
+      "titleEn": "Search across sources", "textEn": "Local matches appear before package managers respond. Filter the package list by source.", "actionLabelEn": "All packages" },
+    { "icon": "shield", "title": "Обновления и поддержка", "text": "Обновления GetBox учитывают системный прокси Windows. В настройках можно скопировать отчёт для поддержки.", "action": "settings", "actionLabel": "Открыть настройки",
+      "titleEn": "Updates and support", "textEn": "GetBox updates use the Windows system proxy. Copy a support report from Settings if you need help.", "actionLabelEn": "Open settings" }
   ],
   "1.3.1": [
     { "icon": "palette", "title": "Новый значок", "text": "GetBox сменил логотип: он чётко виден в панели задач — и на тёмной, и на светлой.",

@@ -1,3 +1,4 @@
+import { IconDownload } from './Icons';
 import { useI18n } from '../i18n/I18nContext';
 import type { MergedApp, QueueJob } from '../types';
 
@@ -45,7 +46,7 @@ export function InstallButton({
   if (!busy) {
     return (
       <button className={className} onClick={() => onInstall(app)}>
-        {app.isInstalled ? t.app.reinstall : t.app.install}
+        <IconDownload /> {app.isInstalled ? t.app.reinstall : t.app.install}
       </button>
     );
   }

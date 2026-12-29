@@ -20,11 +20,13 @@ interface ShelfRowProps {
   /** Why each app is shown, keyed by packageKey. */
   reasons?: Map<string, string>;
   hint?: string;
+  lazy?: boolean;
 }
 
-export function ShelfRow({ title, apps, categories, activeJobs, onInstall, onRetry, onCancel, onOpen, onToggleFavorite, onSeeAll, reasons, hint }: ShelfRowProps) {
+export function ShelfRow({ title, apps, categories, activeJobs, onInstall, onRetry, onCancel, onOpen, onToggleFavorite, onSeeAll, reasons, hint, lazy = false }: ShelfRowProps) {
   const { t } = useI18n();
   const viewportRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(!lazy);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
 
@@ -36,44 +38,51 @@ export function ShelfRow({ title, apps, categories, activeJobs, onInstall, onRet
   }, []);
 
   useEffect(() => {
+    const el = viewportRef.current;
+    if (ready || !el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setReady(true);
+    }, { rootMargin: '480px 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready) return;
     syncArrows();
     const el = viewportRef.current;
     if (!el) return;
     const observer = new ResizeObserver(syncArrows);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [syncArrows, apps.length]);
+  }, [syncArrows, apps.length, ready]);
 
   const scrollBy = (direction: -1 | 1) => {
     const el = viewportRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * Math.max(el.clientWidth - 80, 200), behavior: 'smooth' });
+    el.scrollBy({ left: direction * el.clientWidth + 12, behavior: 'auto' });
   };
 
   if (apps.length === 0) return null;
 
   return (
-    <section className="shelf">
+    <section className="shelf" onFocusCapture={ready ? undefined : () => setReady(true)}>
       <div className="shelf-header">
         <h3 className="shelf-title">{title}</h3>
-        <span className="shelf-count mono">{apps.length}</span>
+        {!hint && <span className="shelf-count">{apps.length}</span>}
         <div className="shelf-spacer" />
-        <button
-          className="shelf-arrow"
-          onClick={() => scrollBy(-1)}
-          disabled={atStart}
-          aria-label={t.shelf.scrollLeft}
-        >
-          <IconChevronLeft size={14} />
-        </button>
-        <button
-          className="shelf-arrow"
-          onClick={() => scrollBy(1)}
-          disabled={atEnd}
-          aria-label={t.shelf.scrollRight}
-        >
-          <IconChevronRight size={14} />
-        </button>
+        {!(atStart && atEnd) && (
+          <>
+            <button type="button" className="shelf-arrow" onClick={() => scrollBy(-1)}
+              disabled={atStart} aria-label={t.shelf.scrollLeft}>
+              <IconChevronLeft size={16} />
+            </button>
+            <button type="button" className="shelf-arrow" onClick={() => scrollBy(1)}
+              disabled={atEnd} aria-label={t.shelf.scrollRight}>
+              <IconChevronRight size={16} />
+            </button>
+          </>
+        )}
         {onSeeAll && (
           <button className="btn btn-ghost btn-sm" onClick={onSeeAll}>
             {t.app.seeAll}
@@ -81,8 +90,8 @@ export function ShelfRow({ title, apps, categories, activeJobs, onInstall, onRet
         )}
       </div>
       {hint && <p className="shelf-hint">{hint}</p>}
-      <div className="shelf-viewport" ref={viewportRef} onScroll={syncArrows}>
-        {apps.slice(0, 16).map((app) => (
+      <div className="shelf-viewport" ref={viewportRef} onScroll={syncArrows} data-placeholder={!ready || undefined}>
+        {ready && apps.slice(0, 16).map((app) => (
           <CapsuleCard
             key={`${app.provider}:${app.id}`}
             app={app}

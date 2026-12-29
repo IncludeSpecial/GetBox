@@ -16,6 +16,22 @@ import { parseChocoOutdated } from '../updates/parse.js';
 
 const INFO_LABEL = /^\s*(Summary|Description|Software Site|Title)\s*:\s*(.*)$/i;
 
+// --limit-output emits ID|version. Ignore headers, warnings and summaries rather
+// than ever exposing those lines to the queue as installable package IDs.
+const PACKAGE_ROW = /^([a-z0-9_][a-z0-9_.-]{0,99})\s*\|\s*(\d+(?:\.\d+){0,3}(?:-[a-z0-9.-]+)?(?:\+[a-z0-9.-]+)?)$/i;
+
+function parsePackages(output: string): Package[] {
+  const packages = new Map<string, Package>();
+  for (const line of output.split('\n')) {
+    const match = PACKAGE_ROW.exec(line.trim());
+    if (!match) continue;
+    const [, id, version] = match;
+    const key = id.toLowerCase();
+    if (!packages.has(key)) packages.set(key, { provider: 'chocolatey', id, name: id, version });
+  }
+  return [...packages.values()];
+}
+
 /**
  * `choco info` prints an indented block per field. Summary is one line and reads
  * better on a card; the Description block is the fallback when there is none.
@@ -68,28 +84,40 @@ export class ChocolateyProvider implements PackageProvider {
     const q = cleanQuery(query);
     if (!q || !(await this.available()).ok) return [];
     try {
-      const out = await runCmd(this.chocoExe(), ['search', q, '--limit-output', '--exact=false'], 60000);
-      return out
-        .split('\n')
-        .filter((l) => l.trim() && !l.startsWith('|') && !l.includes('Approved'))
-        .map((line) => {
-          const parts = line.split('|');
-          const id = parts[0]?.trim() || line.trim();
-          return {
-            id,
-            provider: this.id,
-            name: id,
-            version: parts[1]?.trim(),
-          };
-        })
-        .filter((p) => p.id);
+      return parsePackages(await runCmd(this.chocoExe(), ['search', q, '--limit-output', '--no-color'], 60000));
     } catch {
       return [];
     }
   }
 
   async listAll(): Promise<Package[]> {
-    return this.search('');
+    const status = await this.available();
+    if (!status.ok) return [];
+    // Chocolatey 2.7 rejects a page size above 100. Request pages in
+    // order, with a total time limit, so a slow feed cannot stall startup.
+    const [major, minor] = (status.version ?? '').replace(/^v/i, '').split('.').map(Number);
+    const order = major > 2 || (major === 2 && minor >= 5) ? '--order-by=Popularity' : '--order-by-popularity';
+    const pageSize = 100;
+    const maxResults = 1000;
+    const deadline = Date.now() + 90000;
+    const packages = new Map<string, Package>();
+    for (let page = 0; page < maxResults / pageSize; page++) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) break;
+      const before = packages.size;
+      const output = await runCmd(this.chocoExe(), [
+        'search', `--page=${page}`, `--page-size=${pageSize}`, order, '--limit-output', '--no-color',
+      ], remaining);
+      const rows = parsePackages(output);
+      for (const row of rows) {
+        const key = row.id.toLowerCase();
+        if (!packages.has(key)) packages.set(key, row);
+        if (packages.size >= maxResults) break;
+      }
+      // Some private feeds ignore --page or return fewer than 100 entries.
+      if (packages.size === before || packages.size >= maxResults || rows.length < pageSize) break;
+    }
+    return [...packages.values()];
   }
 
   async describe(packageId: string): Promise<PackageDetails | undefined> {
@@ -139,15 +167,14 @@ export class ChocolateyProvider implements PackageProvider {
   }
 
   async listInstalled(): Promise<Set<string>> {
-    if (!(await this.available()).ok) return new Set();
+    const status = await this.available();
+    if (!status.ok) return new Set();
     try {
-      const out = await runCmd(this.chocoExe(), ['list', '--local-only', '--limit-output'], 60000);
-      const items = new Set<string>();
-      for (const line of out.split('\n')) {
-        const id = line.split('|')[0]?.trim();
-        if (id && id !== 'Chocolatey') items.add(id);
-      }
-      return items;
+      // From 2.0 onward list is local-only and the old switch was removed.
+      const legacy = /^v?[01]\./i.test(status.version ?? '');
+      const args = ['list', ...(legacy ? ['--local-only'] : []), '--limit-output', '--no-color'];
+      const out = await runCmd(this.chocoExe(), args, 60000);
+      return new Set(parsePackages(out).map(({ id }) => id));
     } catch {
       return new Set();
     }

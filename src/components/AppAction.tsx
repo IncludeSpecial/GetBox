@@ -1,3 +1,4 @@
+import { IconDownload } from './Icons';
 import { useI18n } from '../i18n/I18nContext';
 import type { MergedApp, QueueJob } from '../types';
 
@@ -30,6 +31,7 @@ export function AppAction({ app, job, onInstall, onRetry, onCancel, className = 
         aria-live="polite"
         onClick={stop(() => job && onCancel?.(job.id))}
         title={t.app.cancel}
+        aria-label={`${t.app.cancel} · ${app.name}`}
       >
         <span
           className={`capsule-cta-fill${typeof percent === 'number' ? '' : ' pulse'}`}
@@ -61,9 +63,10 @@ export function AppAction({ app, job, onInstall, onRetry, onCancel, className = 
     <button
       type="button"
       className={`capsule-cta${app.isInstalled ? ' reinstall' : ''} ${className}`}
+      aria-label={`${app.isInstalled ? t.app.reinstall : t.app.install} · ${app.name}`}
       onClick={stop(() => onInstall(app))}
     >
-      {app.isInstalled ? t.app.reinstall : t.app.install}
+      <IconDownload size={14} /> {app.isInstalled ? t.app.reinstall : t.app.install}
     </button>
   );
 }

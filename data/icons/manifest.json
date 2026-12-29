@@ -706,5 +706,1529 @@
     "tier": "dashboard",
     "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openvpn.svg",
     "color": "#ea7e20"
+  },
+  "itchdotio": {
+    "source": "https://cdn.winget.microsoft.com/icons/8fc8d591335119ee75a46312965ad8198a41afa8a858bb1dd404907832167a50.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/8fc8d591335119ee75a46312965ad8198a41afa8a858bb1dd404907832167a50.ico",
+    "color": "#ff5f5f"
+  },
+  "retroarch": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/retroarch.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/retroarch.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/retroarch.svg",
+    "color": "#000000"
+  },
+  "dolphin-emu": {
+    "source": "https://raw.githubusercontent.com/dolphin-emu/dolphin/HEAD/Data/Sys/Resources/dolphin_logo@2x.png#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/dolphin-emu/dolphin/HEAD/Data/Sys/Resources/dolphin_logo@2x.png",
+    "color": "#0ccfff"
+  },
+  "pcsx2": {
+    "source": "https://cdn.winget.microsoft.com/icons/40d92b9cf32255999c3e3ac29ad5ee4a5959253e2525744dba23fa30989d3392.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/40d92b9cf32255999c3e3ac29ad5ee4a5959253e2525744dba23fa30989d3392.ico",
+    "color": "#659aff"
+  },
+  "ppsspp": {
+    "source": "https://cdn.winget.microsoft.com/icons/250707a1d89256f804446fdcfbdd1475cae75540ac3cf985d615c6c723e158fc.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/250707a1d89256f804446fdcfbdd1475cae75540ac3cf985d615c6c723e158fc.ico",
+    "color": "#a1d2e3"
+  },
+  "modrinth": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/modrinth.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/modrinth.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/modrinth.svg",
+    "color": "#00af5c"
+  },
+  "curseforge": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/curseforge.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/curseforge.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/curseforge.svg",
+    "color": "#f16436"
+  },
+  "osu": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/osu.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/osu.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/osu.svg",
+    "color": "#ff66aa"
+  },
+  "openttd": {
+    "source": "https://cdn.winget.microsoft.com/icons/bbad75662124f697a8fdc41ccc4c244a2b888661472de5f3b3361f791e262197.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/bbad75662124f697a8fdc41ccc4c244a2b888661472de5f3b3361f791e262197.ico",
+    "color": "#ff7d0d"
+  },
+  "supertuxkart": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/supertuxkart.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/supertuxkart.svg|https://supertuxkart.net/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=supertuxkart.net&sz=256",
+    "color": "#bb0111"
+  },
+  "luanti": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/luanti.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/luanti.svg|https://www.luanti.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.luanti.org&sz=256",
+    "color": "#3f9100"
+  },
+  "librewolf": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/librewolf.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/librewolf.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/librewolf.svg",
+    "color": "#00acff"
+  },
+  "waterfox": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/waterfox.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/waterfox.svg|https://www.waterfox.net/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.waterfox.net&sz=256",
+    "color": "#06c2fb"
+  },
+  "torbrowser": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/torbrowser.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/torbrowser.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/torbrowser.svg",
+    "color": "#7d4698"
+  },
+  "floorp": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/floorp.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/floorp.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/floorp.svg",
+    "color": "#1f0774"
+  },
+  "zen-browser": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zen-browser.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/zen-browser.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zen-browser.svg",
+    "color": "#202020"
+  },
+  "mullvad-browser": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mullvad-browser.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mullvad-browser.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mullvad-browser.svg",
+    "color": "#d59c14"
+  },
+  "operagx": {
+    "source": "https://cdn.winget.microsoft.com/icons/ed2c535ec97e5dc3d0581a2cb6cb03622f04f9d68c14df28a0972a6282d1afb7.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/ed2c535ec97e5dc3d0581a2cb6cb03622f04f9d68c14df28a0972a6282d1afb7.ico",
+    "color": "#fa1d4d"
+  },
+  "duckduckgo": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/duckduckgo.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/duckduckgo.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/duckduckgo.svg",
+    "color": "#de5833"
+  },
+  "signal": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/signal.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/signal.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/signal.svg",
+    "color": "#3a76f0"
+  },
+  "viber": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/viber.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/viber.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/viber.svg",
+    "color": "#7360f2"
+  },
+  "mattermost": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mattermost.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mattermost.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mattermost.svg",
+    "color": "#0058cc"
+  },
+  "mumble": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mumble.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mumble.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mumble.svg",
+    "color": "#000000"
+  },
+  "jitsi": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jitsi.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/jitsi.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jitsi.svg",
+    "color": "#97979a"
+  },
+  "zulip": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zulip.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/zulip.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zulip.svg",
+    "color": "#6492fe"
+  },
+  "rocket-chat": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/rocket-chat.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/rocket-chat.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/rocket-chat.svg",
+    "color": "#f5455c"
+  },
+  "webex": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/webex.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/webex.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/webex.svg",
+    "color": "#000000"
+  },
+  "ferdium": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ferdium.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/ferdium.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ferdium.svg",
+    "color": "#7266f0"
+  },
+  "wechat": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/wechat.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/wechat.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/wechat.svg",
+    "color": "#07c160"
+  },
+  "yandex-messenger": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/yandex-messenger.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/yandex-messenger.svg|https://yandex.ru/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=yandex.ru&sz=256",
+    "color": "#fd3d1e"
+  },
+  "vk-workspace": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vk-workspace.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/vk-workspace.svg|https://biz.mail.ru/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=biz.mail.ru&sz=256",
+    "color": "#0176ff"
+  },
+  "onlyoffice": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/onlyoffice.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/onlyoffice.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/onlyoffice.svg",
+    "color": "#444444"
+  },
+  "openoffice": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openoffice.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openoffice.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openoffice.svg",
+    "color": "#0e85cd"
+  },
+  "adobeacrobatreader": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/adobeacrobatreader.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/adobeacrobatreader.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/adobeacrobatreader.svg",
+    "color": "#ec1c24"
+  },
+  "foxit-reader": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/foxit-reader.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/foxit-reader.svg|https://www.foxit.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.foxit.com&sz=256",
+    "color": "#ff5e00"
+  },
+  "pdf24": {
+    "source": "https://cdn.winget.microsoft.com/icons/ac68ea8a8d6ac797a8ed247c7d8e801947599037a00a45a799acd24f74430d8d.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/ac68ea8a8d6ac797a8ed247c7d8e801947599037a00a45a799acd24f74430d8d.ico",
+    "color": "#dbc9a9"
+  },
+  "pdfsam": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/pdfsam.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/pdfsam.svg|https://pdfsam.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=pdfsam.org&sz=256",
+    "color": "#019144"
+  },
+  "okular": {
+    "source": "https://cdn.winget.microsoft.com/icons/f67478ca8a9509c766f05b1913d6f3e0888fb5c11f18929439111d89accb51fd.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f67478ca8a9509c766f05b1913d6f3e0888fb5c11f18929439111d89accb51fd.ico",
+    "color": "#2a8dca"
+  },
+  "scribus": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/scribus.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/scribus.svg|https://www.scribus.net/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.scribus.net&sz=256",
+    "color": "#7fbeee"
+  },
+  "draw-io": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/draw-io.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/draw-io.svg",
+    "color": "#f08705"
+  },
+  "mailspring": {
+    "source": "https://cdn.winget.microsoft.com/icons/7154768faf48fd41ff1ef5ab60f7cfed0f7a46af5f3f09c921cebaffeb72239e.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/7154768faf48fd41ff1ef5ab60f7cfed0f7a46af5f3f09c921cebaffeb72239e.ico",
+    "color": "#53e5d1"
+  },
+  "naps2": {
+    "source": "https://cdn.winget.microsoft.com/icons/77dd9d833690bfce339a9f424ff770154c34de394116de0df7d2591c98d866f2.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/77dd9d833690bfce339a9f424ff770154c34de394116de0df7d2591c98d866f2.ico",
+    "color": "#c7e3fc"
+  },
+  "deepl": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deepl.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/deepl.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deepl.svg",
+    "color": "#0f2b46"
+  },
+  "notion": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/notion.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/notion.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/notion.svg",
+    "color": "#000000"
+  },
+  "todoist": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/todoist.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/todoist.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/todoist.svg",
+    "color": "#e44332"
+  },
+  "standard-notes": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/standard-notes.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/standard-notes.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/standard-notes.svg",
+    "color": "#086dd6"
+  },
+  "simplenote": {
+    "source": "https://cdn.winget.microsoft.com/icons/81f1acac7a50fa9e255cc4b7c67d5e99499eed12ecdf5f8e96961602249aebc5.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/81f1acac7a50fa9e255cc4b7c67d5e99499eed12ecdf5f8e96961602249aebc5.ico",
+    "color": "#3764cd"
+  },
+  "anytype": {
+    "source": "https://cdn.winget.microsoft.com/icons/c559defd8d7ef0e9629532584ac89cae337e1c4e9dc8c567e48955da77385174.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/c559defd8d7ef0e9629532584ac89cae337e1c4e9dc8c567e48955da77385174.ico",
+    "color": "#ff6a7b"
+  },
+  "notesnook": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/notesnook.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/notesnook.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/notesnook.svg",
+    "color": "#9f4238"
+  },
+  "trilium": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/trilium.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/trilium.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/trilium.svg",
+    "color": "#000000"
+  },
+  "zettlr": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zettlr.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/zettlr.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/zettlr.svg",
+    "color": "#1cb27e"
+  },
+  "ticktick": {
+    "source": "https://cdn.winget.microsoft.com/icons/92b7a70114daf97b884555bd3d74ca5aa99688883e2611e7c4bd8ec29edb2f87.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/92b7a70114daf97b884555bd3d74ca5aa99688883e2611e7c4bd8ec29edb2f87.ico",
+    "color": "#ffac00"
+  },
+  "appflowy": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/appflowy.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/appflowy.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/appflowy.svg",
+    "color": "#ffce00"
+  },
+  "xmind": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/xmind.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/xmind.svg|https://xmind.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=xmind.com&sz=256",
+    "color": "#ef431c"
+  },
+  "toggl": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/toggl.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/toggl.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/toggl.svg",
+    "color": "#ffde91"
+  },
+  "affine": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/affine-light.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/affine-light.svg",
+    "color": "#1e96eb"
+  },
+  "geogebra": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.geogebra.GeoGebra.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.geogebra.GeoGebra.png",
+    "color": "#a2a2ff"
+  },
+  "stellarium": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/stellarium.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/stellarium.svg|https://stellarium.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=stellarium.org&sz=256",
+    "color": "#322f6a"
+  },
+  "gcompris": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.kde.gcompris.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.kde.gcompris.png",
+    "color": "#e76f25"
+  },
+  "tuxpaint": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.tuxpaint.Tuxpaint.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.tuxpaint.Tuxpaint.png",
+    "color": "#f8bc01"
+  },
+  "scratch": {
+    "source": "https://cdn.winget.microsoft.com/icons/d740417e4ab5bfcdf5b783c4714faa950d9daa09da55788db9c1d6cd0303a6cf.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/d740417e4ab5bfcdf5b783c4714faa950d9daa09da55788db9c1d6cd0303a6cf.ico",
+    "color": "#ffa812"
+  },
+  "mendeley": {
+    "source": "https://cdn.winget.microsoft.com/icons/9df4ae36d93ea99ee4a1c96ab837cb4aa28d944ec3e43c1344a40ae33a4cbb3a.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/9df4ae36d93ea99ee4a1c96ab837cb4aa28d944ec3e43c1344a40ae33a4cbb3a.ico",
+    "color": "#e71c2c"
+  },
+  "jabref": {
+    "source": "https://raw.githubusercontent.com/JabRef/jabref/HEAD/jabgui/src/main/resources/icons/jabref.svg#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/JabRef/jabref/HEAD/jabgui/src/main/resources/icons/jabref.svg",
+    "color": "#4f5f8f"
+  },
+  "texstudio": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.texstudio.TeXstudio.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.texstudio.TeXstudio.png",
+    "color": "#3d2aad"
+  },
+  "miktex": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/miktex.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/miktex.svg|https://miktex.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=miktex.org&sz=256",
+    "color": "#ffdd02"
+  },
+  "google-earth": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-earth.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/google-earth.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-earth.svg",
+    "color": "#255fdb"
+  },
+  "octave": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/octave.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/octave.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/octave.svg",
+    "color": "#0790c0"
+  },
+  "rstudio": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/rstudio.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/rstudio.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/rstudio.svg",
+    "color": "#75aadb"
+  },
+  "r": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/r.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/r.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/r.svg",
+    "color": "#276dc3"
+  },
+  "kiwix": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.kiwix.desktop.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.kiwix.desktop.png",
+    "color": "#389f51"
+  },
+  "mpv": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mpv.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mpv.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mpv.svg",
+    "color": "#691f69"
+  },
+  "potplayer": {
+    "source": "https://cdn.winget.microsoft.com/icons/f530ceccd3a97b844493dc4f9e02e01a2197529fbec243f6be444c0aca8b968e.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f530ceccd3a97b844493dc4f9e02e01a2197529fbec243f6be444c0aca8b968e.ico",
+    "color": "#ffe916"
+  },
+  "plex": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/plex.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/plex.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/plex.svg",
+    "color": "#ebaf00"
+  },
+  "streamlabs": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/streamlabs.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/streamlabs.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/streamlabs.svg",
+    "color": "#80f5d2"
+  },
+  "losslesscut": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/no.mifi.losslesscut.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/no.mifi.losslesscut.png",
+    "color": "#14b0be"
+  },
+  "openshot": {
+    "source": "https://cdn.winget.microsoft.com/icons/8df97c30c3463de93944130c1dc05673114290c550c633c5dd4c77486241a3e6.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/8df97c30c3463de93944130c1dc05673114290c550c633c5dd4c77486241a3e6.ico",
+    "color": "#86ceed"
+  },
+  "mkvtoolnix": {
+    "source": "https://cdn.winget.microsoft.com/icons/c66d5bb76926e2ab998be714cb49f0de9a150784f932a174bc1c4acfb0813000.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/c66d5bb76926e2ab998be714cb49f0de9a150784f932a174bc1c4acfb0813000.ico",
+    "color": "#a20303"
+  },
+  "subtitleedit": {
+    "source": "https://cdn.winget.microsoft.com/icons/174e6cfdbc47eb4be8272296f8a0921df11240a712822d29b8d073aafd68ef0c.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/174e6cfdbc47eb4be8272296f8a0921df11240a712822d29b8d073aafd68ef0c.ico",
+    "color": "#ce2121"
+  },
+  "ffmpeg": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ffmpeg.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/ffmpeg.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/ffmpeg.svg",
+    "color": "#007808"
+  },
+  "mediainfo": {
+    "source": "https://cdn.winget.microsoft.com/icons/2e5da7000de70acdd0da980749b6320ea18b8c4114f32ec678ac3bc697bebb51.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/2e5da7000de70acdd0da980749b6320ea18b8c4114f32ec678ac3bc697bebb51.ico",
+    "color": "#f40c09"
+  },
+  "screentogif": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/screentogif.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/screentogif.svg|https://www.screentogif.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.screentogif.com&sz=256",
+    "color": "#4fc995"
+  },
+  "cap-cut": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/cap-cut.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/cap-cut.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/cap-cut.svg",
+    "color": "#d8dde2"
+  },
+  "aimp": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/aimp.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/aimp.svg|https://www.aimp.ru/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.aimp.ru&sz=256",
+    "color": "#fd9e13"
+  },
+  "winamp": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/winamp.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/winamp.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/winamp.svg",
+    "color": "#f93821"
+  },
+  "deezer": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deezer.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/deezer.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deezer.svg",
+    "color": "#a238ff"
+  },
+  "tidal": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/tidal-dark.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/tidal-dark.svg",
+    "color": "#000000"
+  },
+  "yandex-music": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/yandex-music.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/yandex-music.svg|https://music.yandex.ru/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=music.yandex.ru&sz=256",
+    "color": "#f5e700"
+  },
+  "lmms": {
+    "source": "https://cdn.winget.microsoft.com/icons/bc4bfa87f54e22aba0eb733f4e2e39c8fbb30b5715aebb687005b5ff9de5f473.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/bc4bfa87f54e22aba0eb733f4e2e39c8fbb30b5715aebb687005b5ff9de5f473.ico",
+    "color": "#25a95d"
+  },
+  "reaper": {
+    "source": "https://cdn.winget.microsoft.com/icons/ace12ec5c4ae14edfbec05b7cdf07385a1061e6d5046c6a9bdf813d6507a4b69.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/ace12ec5c4ae14edfbec05b7cdf07385a1061e6d5046c6a9bdf813d6507a4b69.ico",
+    "color": "#55c210"
+  },
+  "picard": {
+    "source": "https://cdn.winget.microsoft.com/icons/87906b6134ce32f1ca68a8ddd8bec255d8e105d71936cdd14f7d9fba3e29f2cd.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/87906b6134ce32f1ca68a8ddd8bec255d8e105d71936cdd14f7d9fba3e29f2cd.ico",
+    "color": "#781b84"
+  },
+  "mp3tag": {
+    "source": "https://cdn.winget.microsoft.com/icons/dd5a7429a52d01d07815b878906c3c6a6c2375016a151937a57359c639ed9ec4.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/dd5a7429a52d01d07815b878906c3c6a6c2375016a151937a57359c639ed9ec4.ico",
+    "color": "#f7a607"
+  },
+  "freac": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/freac.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/freac.svg|https://www.freac.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.freac.org&sz=256",
+    "color": "#6d9fdf"
+  },
+  "fxsound": {
+    "source": "https://www.fxsound.com/favicon.ico#v3",
+    "tier": "explicit",
+    "url": "https://www.fxsound.com/favicon.ico",
+    "color": "#389f5c"
+  },
+  "mixxx": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.mixxx.Mixxx.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.mixxx.Mixxx.png",
+    "color": "#951e1d"
+  },
+  "musescore": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/musescore.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/musescore.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/musescore.svg",
+    "color": "#1a70b8"
+  },
+  "paint-net": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/paint-net.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/paint-net.svg|https://www.getpaint.net/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.getpaint.net&sz=256",
+    "color": "#3c599a"
+  },
+  "irfanview": {
+    "source": "https://cdn.winget.microsoft.com/icons/42cc7545c089384f697efe6e37693a5b7770ae94169e8351bb7e256e40a08066.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/42cc7545c089384f697efe6e37693a5b7770ae94169e8351bb7e256e40a08066.ico",
+    "color": "#990500"
+  },
+  "faststone": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/faststone.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/faststone.svg|https://www.faststone.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.faststone.org&sz=256",
+    "color": "#e5892b"
+  },
+  "greenshot": {
+    "source": "https://cdn.winget.microsoft.com/icons/f35b4655dc5ffae84e2e2af48c83574ab1d2cb440f425643ddff1514fc0ff16c.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f35b4655dc5ffae84e2e2af48c83574ab1d2cb440f425643ddff1514fc0ff16c.ico",
+    "color": "#8af403"
+  },
+  "flameshot": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/flameshot.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/flameshot.svg|https://flameshot.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=flameshot.org&sz=256",
+    "color": "#8800a9"
+  },
+  "rawtherapee": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.rawtherapee.RawTherapee.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/com.rawtherapee.RawTherapee.png",
+    "color": "#fff503"
+  },
+  "digi-kam": {
+    "source": "https://cdn.winget.microsoft.com/icons/4336ed09355f737a0c493d51f02f9aae00d53849ab536817dd8455b2f63ff36e.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/4336ed09355f737a0c493d51f02f9aae00d53849ab536817dd8455b2f63ff36e.ico",
+    "color": "#1f455f"
+  },
+  "canva": {
+    "source": "https://cdn.winget.microsoft.com/icons/01b606da42e3de189d6dd4f86f22c146c7cc9b5c66270fa2bb68b74ee0b8ffb2.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/01b606da42e3de189d6dd4f86f22c146c7cc9b5c66270fa2bb68b74ee0b8ffb2.ico",
+    "color": "#02bfcc"
+  },
+  "lunacy": {
+    "source": "https://cdn.winget.microsoft.com/icons/095c3c7dedc47701248e4b2f2e15c72341e986630d986b6c39c837b5e3845cee.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/095c3c7dedc47701248e4b2f2e15c72341e986630d986b6c39c837b5e3845cee.ico",
+    "color": "#2ea8e9"
+  },
+  "opentoonz": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/opentoonz.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/opentoonz.svg|https://opentoonz.github.io/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=opentoonz.github.io&sz=256",
+    "color": "#5ea047"
+  },
+  "upscayl": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/upscayl.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/upscayl.svg|https://upscayl.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=upscayl.org&sz=256",
+    "color": "#589fde"
+  },
+  "imagemagick": {
+    "source": "https://cdn.winget.microsoft.com/icons/d28bd1f9c03f4a52f4c8968132cd319d7351bc95e6399965852d998378dd4419.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/d28bd1f9c03f4a52f4c8968132cd319d7351bc95e6399965852d998378dd4419.ico",
+    "color": "#f3f300"
+  },
+  "fontforge": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/fontforge.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/fontforge.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/fontforge.svg",
+    "color": "#f2712b"
+  },
+  "sweethome3d": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sweethome3d.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/sweethome3d.svg|https://www.sweethome3d.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.sweethome3d.com&sz=256",
+    "color": "#d90000"
+  },
+  "openscad": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openscad.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openscad.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openscad.svg",
+    "color": "#f9d72c"
+  },
+  "librecad": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.librecad.librecad.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/org.librecad.librecad.png",
+    "color": "#89d00a"
+  },
+  "kicad": {
+    "source": "https://cdn.winget.microsoft.com/icons/592ed7c1fe5bfe6923698a8c076682ae7b01eb08cc0e7d24af3725f320e1fd33.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/592ed7c1fe5bfe6923698a8c076682ae7b01eb08cc0e7d24af3725f320e1fd33.ico",
+    "color": "#2a49b8"
+  },
+  "easyeda": {
+    "source": "https://cdn.winget.microsoft.com/icons/1058b273fd95b923c2658f2ad645fee64d1f8a27d21c18a6895b57f65e0efa59.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/1058b273fd95b923c2658f2ad645fee64d1f8a27d21c18a6895b57f65e0efa59.ico",
+    "color": "#5487ff"
+  },
+  "qgis": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/qgis.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/qgis.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/qgis.svg",
+    "color": "#589632"
+  },
+  "cura": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/cura.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/cura.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/cura.svg",
+    "color": "#00abe5"
+  },
+  "prusaslicer": {
+    "source": "https://cdn.winget.microsoft.com/icons/46f41355bb20d78893a840b493c3caad1a193e8e495df977330a89b27c48377f.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/46f41355bb20d78893a840b493c3caad1a193e8e495df977330a89b27c48377f.ico",
+    "color": "#e86317"
+  },
+  "bambu-studio": {
+    "source": "https://cdn.winget.microsoft.com/icons/8d8c3d6e219066fabd043742e27666c529a9c6a2013ffde874d307685231a6a6.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/8d8c3d6e219066fabd043742e27666c529a9c6a2013ffde874d307685231a6a6.ico",
+    "color": "#00ae41"
+  },
+  "orcaslicer": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/orcaslicer.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/orcaslicer.svg|https://www.orcaslicer.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.orcaslicer.com&sz=256",
+    "color": "#009c8d"
+  },
+  "meshlab": {
+    "source": "https://cdn.winget.microsoft.com/icons/2337369188e09955426ce5831214fff6c24e36ddd8b2c0d5ef45b41a5f089c81.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/2337369188e09955426ce5831214fff6c24e36ddd8b2c0d5ef45b41a5f089c81.ico",
+    "color": "#689d61"
+  },
+  "blockbench": {
+    "source": "https://cdn.winget.microsoft.com/icons/76eed52c6e2bbe13db91b527765afe691777e1a45601506b71ac512c03a78b8c.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/76eed52c6e2bbe13db91b527765afe691777e1a45601506b71ac512c03a78b8c.ico",
+    "color": "#0065a0"
+  },
+  "chatgpt": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/chatgpt.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/chatgpt.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/chatgpt.svg",
+    "color": "#74aa9c"
+  },
+  "claude": {
+    "source": "https://cdn.winget.microsoft.com/icons/525d5c063365f7656ba0fe8b9165742c4874e70852d9bed7153b6faca8663a02.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/525d5c063365f7656ba0fe8b9165742c4874e70852d9bed7153b6faca8663a02.ico",
+    "color": "#dd7958"
+  },
+  "google-gemini": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/google-gemini.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg",
+    "color": "#00b95c"
+  },
+  "lm-studio": {
+    "source": "https://cdn.winget.microsoft.com/icons/b26a947bee27c02147e9e3e65ae540b41c271cb2611523e9936513449b1094d8.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/b26a947bee27c02147e9e3e65ae540b41c271cb2611523e9936513449b1094d8.ico",
+    "color": "#5f4fdb"
+  },
+  "gpt4all": {
+    "source": "https://cdn.winget.microsoft.com/icons/f569359d0d2d01ac4c4d585e207bed5c6f5f810a67362631d1934359d417f329.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f569359d0d2d01ac4c4d585e207bed5c6f5f810a67362631d1934359d417f329.ico",
+    "color": "#3d613e"
+  },
+  "jan": {
+    "source": "https://cdn.winget.microsoft.com/icons/97969ffa229be0e714bec1e0d13adf41edb15668be0714f23d4d3c7322103581.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/97969ffa229be0e714bec1e0d13adf41edb15668be0714f23d4d3c7322103581.ico",
+    "color": "#f9c01f"
+  },
+  "cherry-studio": {
+    "source": "https://cdn.winget.microsoft.com/icons/6416339e5a25cbad3a1e7c073ba15746be1fcfb27faba04f11038b11753b66b1.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/6416339e5a25cbad3a1e7c073ba15746be1fcfb27faba04f11038b11753b66b1.ico",
+    "color": "#ff5e5e"
+  },
+  "chatbox": {
+    "source": "https://cdn.winget.microsoft.com/icons/76933da3cd03571ddc5409548f1b8dab3d9e3879f334a8bb504cc1e80ae92085.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/76933da3cd03571ddc5409548f1b8dab3d9e3879f334a8bb504cc1e80ae92085.ico",
+    "color": "#f7c471"
+  },
+  "comfyui": {
+    "source": "https://raw.githubusercontent.com/Comfy-Org/desktop/HEAD/assets/UI/Comfy_Logo_x256.png#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/Comfy-Org/desktop/HEAD/assets/UI/Comfy_Logo_x256.png",
+    "color": "#162cd7"
+  },
+  "llama-cpp": {
+    "source": "https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/ui/lib/ui/static/favicon.svg#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/ui/lib/ui/static/favicon.svg",
+    "color": "#d8dde2"
+  },
+  "open-webui": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/open-webui.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/open-webui.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/open-webui.svg",
+    "color": "#389f80"
+  },
+  "handy": {
+    "source": "https://cdn.winget.microsoft.com/icons/4a9f3f5f65fdafe1bfd325aa7c4f238df98c8b7e60ca7956ca06aab3b4ce6dd5.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/4a9f3f5f65fdafe1bfd325aa7c4f238df98c8b7e60ca7956ca06aab3b4ce6dd5.ico",
+    "color": "#f9a2ca"
+  },
+  "cursor": {
+    "source": "https://cdn.winget.microsoft.com/icons/6386b28790db236b1695ddebdacad582e066c7945f37459c1d6cc0e4175b6aae.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/6386b28790db236b1695ddebdacad582e066c7945f37459c1d6cc0e4175b6aae.ico",
+    "color": "#9f7938"
+  },
+  "zed": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/dev.zed.Zed.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/dev.zed.Zed.png",
+    "color": "#7b9f38"
+  },
+  "vscodium": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vscodium.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/vscodium.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/vscodium.svg",
+    "color": "#2f80ed"
+  },
+  "androidstudio": {
+    "source": "https://cdn.winget.microsoft.com/icons/b449246112fb9a65a67748941cb61c69dca2fec709b7e2bd013afdc837467ed5.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/b449246112fb9a65a67748941cb61c69dca2fec709b7e2bd013afdc837467ed5.ico",
+    "color": "#347cf2"
+  },
+  "rider": {
+    "source": "https://cdn.winget.microsoft.com/icons/73b8864e32765970e8273cdd34c86e5a4208eecaa8c54da184b50154b2a564a3.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/73b8864e32765970e8273cdd34c86e5a4208eecaa8c54da184b50154b2a564a3.ico",
+    "color": "#f82551"
+  },
+  "webstorm": {
+    "source": "https://cdn.winget.microsoft.com/icons/f21dec46a289b9be81f49acb02fe86b4322b7fd6dc387db1eaa7e18e4d16ff1b.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f21dec46a289b9be81f49acb02fe86b4322b7fd6dc387db1eaa7e18e4d16ff1b.ico",
+    "color": "#008dff"
+  },
+  "clion": {
+    "source": "https://cdn.winget.microsoft.com/icons/1e4146ec68b2d6419161a053d72c360cce8ee3fecbecd9382c938be3c4384529.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/1e4146ec68b2d6419161a053d72c360cce8ee3fecbecd9382c938be3c4384529.ico",
+    "color": "#00dd86"
+  },
+  "phpstorm": {
+    "source": "https://cdn.winget.microsoft.com/icons/81e2dda0fdbd095eb5be364aba576d90b2e4daef79a3be63f036fea725cf0406.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/81e2dda0fdbd095eb5be364aba576d90b2e4daef79a3be63f036fea725cf0406.ico",
+    "color": "#7460ff"
+  },
+  "goland": {
+    "source": "https://cdn.winget.microsoft.com/icons/af467d63ad8b508b3ee640985ac3e630e781ea632ecdd7b67691d9217462018c.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/af467d63ad8b508b3ee640985ac3e630e781ea632ecdd7b67691d9217462018c.ico",
+    "color": "#0079f8"
+  },
+  "jetbrains-toolbox": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jetbrains-toolbox.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/jetbrains-toolbox.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jetbrains-toolbox.svg",
+    "color": "#fc801d"
+  },
+  "arduino": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/arduino.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/arduino.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/arduino.svg",
+    "color": "#00878f"
+  },
+  "godot": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/godot.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/godot.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/godot.svg",
+    "color": "#478cbf"
+  },
+  "unity": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/unity.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/unity.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/unity.svg",
+    "color": "#ffffff"
+  },
+  "bruno": {
+    "source": "https://cdn.winget.microsoft.com/icons/68212ad705079fcfed29566671bde073acf16ebf5ef6e1ad0d72e334cb997c3d.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/68212ad705079fcfed29566671bde073acf16ebf5ef6e1ad0d72e334cb997c3d.ico",
+    "color": "#f2a840"
+  },
+  "gitkraken": {
+    "source": "https://cdn.winget.microsoft.com/icons/e6cb08c7d48e86e7599456904b074dfbdaf4b09422f7ed06e001ff79d5b7d1e3.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/e6cb08c7d48e86e7599456904b074dfbdaf4b09422f7ed06e001ff79d5b7d1e3.ico",
+    "color": "#2e6866"
+  },
+  "sourcetree": {
+    "source": "https://cdn.winget.microsoft.com/icons/d4c17afa93263e4867825cc06a12f22cb8a05e89cbfb8bf1bbf624fa3df2620c.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/d4c17afa93263e4867825cc06a12f22cb8a05e89cbfb8bf1bbf624fa3df2620c.ico",
+    "color": "#005bef"
+  },
+  "deno": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deno-light.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deno-light.svg",
+    "color": "#000000"
+  },
+  "bun": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bun.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/bun.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/bun.svg",
+    "color": "#000000"
+  },
+  "uv": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/uv.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/uv.svg|https://docs.astral.sh/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=docs.astral.sh&sz=256",
+    "color": "#d7ff64"
+  },
+  "podman": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/podman.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/podman.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/podman.svg",
+    "color": "#892ca0"
+  },
+  "windowsterminal": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/windowsterminal.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/windowsterminal.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/windowsterminal.svg",
+    "color": "#4d4d4d"
+  },
+  "wezterm": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/wezterm.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/wezterm.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/wezterm.svg",
+    "color": "#4e49ee"
+  },
+  "alacritty": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/alacritty.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/alacritty.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/alacritty.svg",
+    "color": "#f46d01"
+  },
+  "tabby": {
+    "source": "https://cdn.winget.microsoft.com/icons/f935c2522c13620e885746d1bd9cdd292fad23af17453cf0680f939314741686.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f935c2522c13620e885746d1bd9cdd292fad23af17453cf0680f939314741686.ico",
+    "color": "#6890b2"
+  },
+  "oh-my-posh": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/oh-my-posh-dark.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/oh-my-posh-dark.svg",
+    "color": "#9f3938"
+  },
+  "starship": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/starship.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/starship.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/starship.svg",
+    "color": "#dd0b78"
+  },
+  "ripgrep": {
+    "source": "data/icons/ripgrep.svg",
+    "tier": "bundled",
+    "url": "data/icons/ripgrep.svg",
+    "color": "#1b75c4"
+  },
+  "bat": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bat.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/bat.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/bat.svg",
+    "color": "#31369e"
+  },
+  "fzf": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/fzf.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/fzf.svg|https://junegunn.github.io/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=junegunn.github.io&sz=256",
+    "color": "#fdfd00"
+  },
+  "jq": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jq.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/jq.svg|https://jqlang.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=jqlang.org&sz=256",
+    "color": "#389f7b"
+  },
+  "nushell": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nushell.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/nushell.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/nushell.svg",
+    "color": "#4e9a06"
+  },
+  "fastfetch": {
+    "source": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/HEAD/src/logo/logo.svg#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/HEAD/src/logo/logo.svg",
+    "color": "#3498db"
+  },
+  "github-cli": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/github-light.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/github-light.svg",
+    "color": "#9f3858"
+  },
+  "codex": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openai-light.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openai-light.svg",
+    "color": "#389d9f"
+  },
+  "claude-code": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/claude-code.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/claude-code.svg|https://claude.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=claude.com&sz=256",
+    "color": "#dd876b"
+  },
+  "gemini-cli": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg#v3",
+    "tier": "explicit",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg",
+    "color": "#00b95c"
+  },
+  "terraform": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/terraform.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/terraform.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/terraform.svg",
+    "color": "#844fba"
+  },
+  "kubernetes": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kubernetes.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/kubernetes.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kubernetes.svg",
+    "color": "#326ce5"
+  },
+  "mysql-workbench": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mysql-workbench.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mysql-workbench.svg|https://www.mysql.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.mysql.com&sz=256",
+    "color": "#02537f"
+  },
+  "mariadb": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mariadb.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mariadb.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mariadb.svg",
+    "color": "#003545"
+  },
+  "mysql": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mysql.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mysql.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mysql.svg",
+    "color": "#4479a1"
+  },
+  "sqlite": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sqlite.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/sqlite.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/sqlite.svg",
+    "color": "#003b57"
+  },
+  "sqlite-studio": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sqlite-studio.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/sqlite-studio.svg|https://sqlitestudio.pl/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=sqlitestudio.pl&sz=256",
+    "color": "#38499f"
+  },
+  "db-browser": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/db-browser.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/db-browser.svg|https://sqlitebrowser.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=sqlitebrowser.org&sz=256",
+    "color": "#9f7438"
+  },
+  "beekeeper": {
+    "source": "https://cdn.winget.microsoft.com/icons/cdb7f6306a2945628fc57f080a9e45db91763c51b28b5b738b2afb70821e3466.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/cdb7f6306a2945628fc57f080a9e45db91763c51b28b5b738b2afb70821e3466.ico",
+    "color": "#f9d639"
+  },
+  "redis": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/redis.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/redis.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/redis.svg",
+    "color": "#dc382d"
+  },
+  "heidisql": {
+    "source": "https://cdn.winget.microsoft.com/icons/aa721b1a93f91991e4894161e0ba6b1fd8fc0f1d20f17e5c70047898b5af92b2.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/aa721b1a93f91991e4894161e0ba6b1fd8fc0f1d20f17e5c70047898b5af92b2.ico",
+    "color": "#71ba46"
+  },
+  "datagrip": {
+    "source": "https://cdn.winget.microsoft.com/icons/8b7ccdc547f1883d5f34544e5603d133ed9d9f2f655610812de90d143efdebc5.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/8b7ccdc547f1883d5f34544e5603d133ed9d9f2f655610812de90d143efdebc5.ico",
+    "color": "#00d885"
+  },
+  "duckdb": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/duckdb.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/duckdb.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/duckdb.svg",
+    "color": "#fff000"
+  },
+  "microsoftsqlserver": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoftsqlserver.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/microsoftsqlserver.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/microsoftsqlserver.svg",
+    "color": "#cc2927"
+  },
+  "mongodb": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mongodb.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mongodb.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mongodb.svg",
+    "color": "#47a248"
+  },
+  "dbgate": {
+    "source": "https://cdn.winget.microsoft.com/icons/b3f0cc686c11220c33e3835e39bb3961d4d11febdd814a82681f9242f83ef583.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/b3f0cc686c11220c33e3835e39bb3961d4d11febdd814a82681f9242f83ef583.ico",
+    "color": "#1d8dab"
+  },
+  "termius": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/termius.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/termius.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/termius.svg",
+    "color": "#000000"
+  },
+  "mobaxterm": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mobaxterm.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mobaxterm.svg|https://mobaxterm.mobatek.net/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=mobaxterm.mobatek.net&sz=256",
+    "color": "#b0f60c"
+  },
+  "tightvnc": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/tightvnc.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/tightvnc.svg|https://www.tightvnc.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.tightvnc.com&sz=256",
+    "color": "#009f00"
+  },
+  "realvnc-viewer": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/realvnc-viewer.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/realvnc-viewer.svg|https://www.realvnc.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.realvnc.com&sz=256",
+    "color": "#278bf3"
+  },
+  "cyberduck": {
+    "source": "https://cdn.winget.microsoft.com/icons/cd199bb1040af4ab450503efbb968d29ae9790a2dc486c20c38f11cfe91f0655.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/cd199bb1040af4ab450503efbb968d29ae9790a2dc486c20c38f11cfe91f0655.ico",
+    "color": "#f6d11b"
+  },
+  "zerotier": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zerotier.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/zerotier.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/zerotier.svg",
+    "color": "#feb355"
+  },
+  "netbird": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/netbird.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/netbird.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/netbird.svg",
+    "color": "#4d4d4d"
+  },
+  "sunshine": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sunshine.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/sunshine.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/sunshine.svg",
+    "color": "#fdd107"
+  },
+  "localsend": {
+    "source": "https://cdn.winget.microsoft.com/icons/da340046a7506bc495e519cfd45569d5df025591eed173afc43e4c63a45a500b.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/da340046a7506bc495e519cfd45569d5df025591eed173afc43e4c63a45a500b.ico",
+    "color": "#008080"
+  },
+  "kde-connect": {
+    "source": "https://cdn.winget.microsoft.com/icons/0b237b747a4e6a5bece439c93e8a4ee6bc880a655433b52712985300670eeb37.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/0b237b747a4e6a5bece439c93e8a4ee6bc880a655433b52712985300670eeb37.ico",
+    "color": "#9f6b38"
+  },
+  "quickshare": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/quickshare.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/quickshare.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/quickshare.svg",
+    "color": "#5a389f"
+  },
+  "yandex-disk": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/yandex-disk.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/yandex-disk.svg|https://disk.yandex.ru/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=disk.yandex.ru&sz=256",
+    "color": "#ff6a2e"
+  },
+  "microsoft-onedrive": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-onedrive.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/microsoft-onedrive.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-onedrive.svg",
+    "color": "#38949f"
+  },
+  "dropbox": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dropbox.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/dropbox.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dropbox.svg",
+    "color": "#0061ff"
+  },
+  "mega": {
+    "source": "https://cdn.winget.microsoft.com/icons/f45bdff754eefc7802c16c9c16d1d063367ee8c7dc5caa8e49d07ea12dadb3a1.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f45bdff754eefc7802c16c9c16d1d063367ee8c7dc5caa8e49d07ea12dadb3a1.ico",
+    "color": "#ef080f"
+  },
+  "proton-drive": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proton-drive.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/proton-drive.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proton-drive.svg",
+    "color": "#6d4aff"
+  },
+  "owncloud": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/owncloud.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/owncloud.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/owncloud.svg",
+    "color": "#041e42"
+  },
+  "seafile": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/seafile.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/seafile.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/seafile.svg",
+    "color": "#fad956"
+  },
+  "syncthing": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/syncthing.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/syncthing.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/syncthing.svg",
+    "color": "#0891d1"
+  },
+  "duplicati": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/duplicati.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/duplicati.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/duplicati.svg",
+    "color": "#65b1dd"
+  },
+  "kopia": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kopia.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/kopia.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kopia.svg",
+    "color": "#2f80ff"
+  },
+  "rclone": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/rclone.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/rclone.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/rclone.svg",
+    "color": "#70caf2"
+  },
+  "teracopy": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/teracopy.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/teracopy.svg|https://www.codesector.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.codesector.com/favicon.ico",
+    "color": "#f69a0f"
+  },
+  "total-commander": {
+    "source": "https://cdn.winget.microsoft.com/icons/1253c2f467a086fc5f62989b41faef2dc81bee9521cf4f5dad12e9f752c44ead.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/1253c2f467a086fc5f62989b41faef2dc81bee9521cf4f5dad12e9f752c44ead.ico",
+    "color": "#0b3ac8"
+  },
+  "double-commander": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/double-commander.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/double-commander.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/double-commander.svg",
+    "color": "#fefefe"
+  },
+  "transmission": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/transmission.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/transmission.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/transmission.svg",
+    "color": "#d70008"
+  },
+  "aria2": {
+    "source": "data/icons/aria2.svg",
+    "tier": "bundled",
+    "url": "data/icons/aria2.svg",
+    "color": "#138771"
+  },
+  "jdownloader": {
+    "source": "https://cdn.winget.microsoft.com/icons/ca4422f74242954350de35efa9db4f92ff748ad278b56cecf02c0ca9192460f2.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/ca4422f74242954350de35efa9db4f92ff748ad278b56cecf02c0ca9192460f2.ico",
+    "color": "#e7a400"
+  },
+  "1password": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/1password.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/1password.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/1password.svg",
+    "color": "#3b66bc"
+  },
+  "enpass": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/enpass.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/enpass.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/enpass.svg",
+    "color": "#0d47a1"
+  },
+  "proton-pass": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proton-pass.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/proton-pass.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proton-pass.svg",
+    "color": "#ffd580"
+  },
+  "cryptomator": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/cryptomator.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/cryptomator.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/cryptomator.svg",
+    "color": "#585e62"
+  },
+  "gpg4win": {
+    "source": "https://cdn.winget.microsoft.com/icons/0ef8f30c72292fb8f7151b42500ae537000591160d9fff00719e1a0186169fd6.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/0ef8f30c72292fb8f7151b42500ae537000591160d9fff00719e1a0186169fd6.ico",
+    "color": "#0096e2"
+  },
+  "sandboxie-plus": {
+    "source": "https://cdn.winget.microsoft.com/icons/5de1a43adb0f4cdfc05f0403fc264d3bc8e3e03e9023641d94dcf2126cc32e99.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/5de1a43adb0f4cdfc05f0403fc264d3bc8e3e03e9023641d94dcf2126cc32e99.ico",
+    "color": "#ffcb01"
+  },
+  "yubico-authenticator": {
+    "source": "https://raw.githubusercontent.com/Yubico/yubioath-flutter/HEAD/assets/graphics/app-icon.png#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/Yubico/yubioath-flutter/HEAD/assets/graphics/app-icon.png",
+    "color": "#4da646"
+  },
+  "ente-auth": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ente-auth.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/ente-auth.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ente-auth.svg",
+    "color": "#1e1e1e"
+  },
+  "proton-vpn": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proton-vpn.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/proton-vpn.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proton-vpn.svg",
+    "color": "#8effee"
+  },
+  "mullvad-vpn": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mullvad-vpn.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mullvad-vpn.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/mullvad-vpn.svg",
+    "color": "#192e45"
+  },
+  "gpu-z": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/gpu-z.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/gpu-z.svg|https://www.techpowerup.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.techpowerup.com&sz=256",
+    "color": "#ce151b"
+  },
+  "hwinfo": {
+    "source": "https://cdn.winget.microsoft.com/icons/d8eecd4fdc76777715a552f71755c91fc991c54813665c691bbd81636b2f3bca.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/d8eecd4fdc76777715a552f71755c91fc991c54813665c691bbd81636b2f3bca.ico",
+    "color": "#1683bd"
+  },
+  "aida64": {
+    "source": "https://cdn.winget.microsoft.com/icons/74d44c20a0aca7dac97fbfc14019089043b0471bad293126f720003f5be2824f.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/74d44c20a0aca7dac97fbfc14019089043b0471bad293126f720003f5be2824f.ico",
+    "color": "#b90000"
+  },
+  "afterburner": {
+    "source": "https://cdn.winget.microsoft.com/icons/6517f01e282512e1fe62d1090d65d116bc40961cd6d82fcf06420d92cd55f90b.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/6517f01e282512e1fe62d1090d65d116bc40961cd6d82fcf06420d92cd55f90b.ico",
+    "color": "#00f51a"
+  },
+  "fan-control": {
+    "source": "https://cdn.winget.microsoft.com/icons/af93a54e15e8adacce862aaed1b099d9cc8abbe0bef80c79b509735a5e4a8dee.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/af93a54e15e8adacce862aaed1b099d9cc8abbe0bef80c79b509735a5e4a8dee.ico",
+    "color": "#38389f"
+  },
+  "crystaldiskmark": {
+    "source": "https://cdn.winget.microsoft.com/icons/66213a50f2531bcb3c19a1d8dd68de1e1443eb4779386903f2850307bc9698a1.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/66213a50f2531bcb3c19a1d8dd68de1e1443eb4779386903f2850307bc9698a1.ico",
+    "color": "#4eca4f"
+  },
+  "windirstat": {
+    "source": "https://raw.githubusercontent.com/WinDirStat/windirstat/HEAD/windirstat/logos/logo_256px.png#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/WinDirStat/windirstat/HEAD/windirstat/logos/logo_256px.png",
+    "color": "#9dc300"
+  },
+  "process-explorer": {
+    "source": "data/icons/process-explorer.svg",
+    "tier": "bundled",
+    "url": "data/icons/process-explorer.svg",
+    "color": "#3078d6"
+  },
+  "autoruns": {
+    "source": "data/icons/autoruns.svg",
+    "tier": "bundled",
+    "url": "data/icons/autoruns.svg",
+    "color": "#e79518"
+  },
+  "process-monitor": {
+    "source": "data/icons/process-monitor.svg",
+    "tier": "bundled",
+    "url": "data/icons/process-monitor.svg",
+    "color": "#168b84"
+  },
+  "revo-uninstaller": {
+    "source": "https://cdn.winget.microsoft.com/icons/eddbd2cc97855582993ecda2b38bc820ad88e3ac2d3be86eb074082bf599367e.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/eddbd2cc97855582993ecda2b38bc820ad88e3ac2d3be86eb074082bf599367e.ico",
+    "color": "#d10b13"
+  },
+  "bcuninstaller": {
+    "source": "https://cdn.winget.microsoft.com/icons/e64650a06deddbb96acbe7317aba95a99d0622e756598c9bcea6b5a4e6aec94c.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/e64650a06deddbb96acbe7317aba95a99d0622e756598c9bcea6b5a4e6aec94c.ico",
+    "color": "#9f7738"
+  },
+  "ventoy": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ventoy.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/ventoy.svg|https://www.ventoy.net/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=www.ventoy.net&sz=256",
+    "color": "#26619f"
+  },
+  "balena-etcher": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/balena-etcher.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/balena-etcher.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/balena-etcher.svg",
+    "color": "#ffc600"
+  },
+  "raspberry-pi": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/raspberry-pi.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/raspberry-pi.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/raspberry-pi.svg",
+    "color": "#75a928"
+  },
+  "peazip": {
+    "source": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.peazip.PeaZip.png#v3",
+    "tier": "explicit",
+    "url": "https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/io.github.peazip.PeaZip.png",
+    "color": "#9cd300"
+  },
+  "bandizip": {
+    "source": "https://cdn.winget.microsoft.com/icons/f2cf8edb28657ceab4f8e190e8040118586d31a33a3733d4ce186874ee2bc411.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/f2cf8edb28657ceab4f8e190e8040118586d31a33a3733d4ce186874ee2bc411.ico",
+    "color": "#178dfa"
+  },
+  "nanazip": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nanazip.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/nanazip.svg|https://nanazip.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=nanazip.com&sz=256",
+    "color": "#008bec"
+  },
+  "quicklook": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/quicklook.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/quicklook.svg|#v3",
+    "tier": "simple",
+    "url": "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/quicklook.svg",
+    "color": "#0078d3"
+  },
+  "flow-launcher": {
+    "source": "https://cdn.winget.microsoft.com/icons/2759eded6b266ca5e5f69cf7d593582b5adaa670f4c7674c926b8195ed2e0ea1.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/2759eded6b266ca5e5f69cf7d593582b5adaa670f4c7674c926b8195ed2e0ea1.ico",
+    "color": "#008080"
+  },
+  "autohotkey": {
+    "source": "https://cdn.winget.microsoft.com/icons/1a83f9eafd43bead15d7a73d19370552950c9557a5bcd1b02abcd39dd4734ae2.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/1a83f9eafd43bead15d7a73d19370552950c9557a5bcd1b02abcd39dd4734ae2.ico",
+    "color": "#448d39"
+  },
+  "ditto": {
+    "source": "https://cdn.winget.microsoft.com/icons/adfe0bec52e77c311aacfe4e9332e2a3ba88c8eaa5e96073dde3b74e8c578908.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/adfe0bec52e77c311aacfe4e9332e2a3ba88c8eaa5e96073dde3b74e8c578908.ico",
+    "color": "#303a70"
+  },
+  "copyq": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/copyq.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/copyq.svg|#v3",
+    "tier": "dashboard",
+    "url": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/copyq.svg",
+    "color": "#e6e6e6"
+  },
+  "espanso": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/espanso.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/espanso.svg|https://espanso.org/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=espanso.org&sz=256",
+    "color": "#dce929"
+  },
+  "lively": {
+    "source": "https://cdn.winget.microsoft.com/icons/5f23065dd04319e6b396b7dd98884116d54318080f77f7b6311845d0e6e6969d.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/5f23065dd04319e6b396b7dd98884116d54318080f77f7b6311845d0e6e6969d.ico",
+    "color": "#d30403"
+  },
+  "rainmeter": {
+    "source": "https://cdn.winget.microsoft.com/icons/bcba065cdbcae251544f1d910320e18f3592d5d49471ce0c2b4566360e52d0c6.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/bcba065cdbcae251544f1d910320e18f3592d5d49471ce0c2b4566360e52d0c6.ico",
+    "color": "#168ccd"
+  },
+  "translucenttb": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/translucenttb.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/translucenttb.svg|https://translucenttb.github.io/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=translucenttb.github.io&sz=256",
+    "color": "#a0c94f"
+  },
+  "twinkle-tray": {
+    "source": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/twinkle-tray.svg|https://cdn.jsdelivr.net/npm/simple-icons@11/icons/twinkle-tray.svg|https://twinkletray.com/#v3",
+    "tier": "favicon",
+    "url": "https://www.google.com/s2/favicons?domain=twinkletray.com&sz=256",
+    "color": "#e9a5ff"
+  },
+  "flux": {
+    "source": "https://cdn.winget.microsoft.com/icons/6e911610ad75a500587d8e85dbc9e3506b2abc549f517afed2a3bad883b4f208.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/6e911610ad75a500587d8e85dbc9e3506b2abc549f517afed2a3bad883b4f208.ico",
+    "color": "#f5ca7b"
+  },
+  "auto-dark-mode": {
+    "source": "https://cdn.winget.microsoft.com/icons/49ae3fdbf97ba16fd9212f71f33e8f37890f08a45555082fbbe2ce5f92df1e1b.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/49ae3fdbf97ba16fd9212f71f33e8f37890f08a45555082fbbe2ce5f92df1e1b.ico",
+    "color": "#efa903"
+  },
+  "eartrumpet": {
+    "source": "https://raw.githubusercontent.com/File-New-Project/EarTrumpet/HEAD/.chocolatey/logo.png#v3",
+    "tier": "explicit",
+    "url": "https://raw.githubusercontent.com/File-New-Project/EarTrumpet/HEAD/.chocolatey/logo.png",
+    "color": "#ebac01"
+  },
+  "activitywatch": {
+    "source": "https://cdn.winget.microsoft.com/icons/ace4ef75e89cf93e94c9c318d884e533a17a9bfb1ac9dacbcfbe63e7c17332b9.ico#v3",
+    "tier": "explicit",
+    "url": "https://cdn.winget.microsoft.com/icons/ace4ef75e89cf93e94c9c318d884e533a17a9bfb1ac9dacbcfbe63e7c17332b9.ico",
+    "color": "#389f7c"
   }
 }

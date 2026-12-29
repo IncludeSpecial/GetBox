@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import type { InstallErrorCode, InstallProgress, QueueJob } from '../types';
 import { IconClose } from './Icons';
+import './dialogs.css';
 
 interface QueuePanelProps {
   open: boolean;
@@ -38,7 +39,12 @@ function JobProgress({ progress }: { progress?: InstallProgress }) {
 
   return (
     <>
-      <div className={`queue-progress${determinate ? '' : ' queue-progress--indeterminate'}`}>
+      <div
+        className={`queue-progress${determinate ? '' : ' queue-progress--indeterminate'}`}
+        role="progressbar"
+        aria-label={phaseLabel}
+        aria-valuenow={determinate ? Math.round(percent) : undefined}
+      >
         <div
           className="queue-progress-fill"
           style={determinate ? { width: `${Math.round(percent)}%` } : undefined}
@@ -87,7 +93,7 @@ function QueueJobRow({
       : job.message;
 
   return (
-    <div className={`queue-item ${job.status}`}>
+    <div className={`queue-item ${job.status}`} role="group" aria-label={job.name}>
       <div className="queue-item-top">
         <div className="queue-item-name">
           {job.name}
@@ -109,6 +115,7 @@ function QueueJobRow({
         <button
           type="button"
           className="queue-detail-toggle"
+          aria-expanded={detailOpen}
           onClick={() => setDetailOpen((v) => !v)}
         >
           {detailOpen ? t.queue.hideDetail : t.queue.showDetail}
@@ -152,14 +159,46 @@ export function QueuePanel({
 }: QueuePanelProps) {
   const { t } = useI18n();
   const activeCount = jobs.filter((j) => j.status === 'pending' || j.status === 'running').length;
+  const panel = useRef<HTMLDialogElement>(null);
+
+  // Keep the same list (including scroll and expanded errors) when resizing.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const element = panel.current!;
+    const compact = window.matchMedia('(width < 1160px)');
+    const show = () => {
+      if (element.open) element.close();
+      element.setAttribute('aria-modal', String(compact.matches));
+      element.setAttribute('closedby', compact.matches ? 'any' : 'closerequest');
+      if (compact.matches) element.showModal();
+      else element.show();
+    };
+    show();
+    compact.addEventListener('change', show);
+    return () => {
+      compact.removeEventListener('change', show);
+      element.close();
+      element.removeAttribute('aria-modal');
+    };
+  }, [open]);
 
   return (
-    <aside className={`queue-panel${open ? ' open' : ''}`}>
+    <dialog
+      id="queue-panel"
+      ref={panel}
+      className={`queue-panel${open ? ' open' : ''}`}
+      aria-labelledby="queue-title"
+      inert={!open}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
       <div className="queue-header">
-        <h3>
+        <h3 id="queue-title">
           {t.queue.title} {activeCount > 0 && <span className="mono">({activeCount})</span>}
         </h3>
-        <button className="btn btn-ghost btn-sm btn-icon" onClick={onClose} aria-label={t.app.close}>
+        <button type="button" className="btn btn-ghost btn-sm btn-icon" onClick={onClose} aria-label={t.app.close} title={t.app.close}>
           <IconClose size={16} />
         </button>
       </div>
@@ -193,6 +232,6 @@ export function QueuePanel({
           </button>
         </div>
       )}
-    </aside>
+    </dialog>
   );
 }

@@ -1,217 +1,714 @@
 {
+  "1password": {
+    "wingetId": "AgileBits.1Password",
+    "version": "8.12.50.20",
+    "type": "msi",
+    "url": "https://c.1password.com/dist/1P/win8/1PasswordSetup-8.12.50.msi",
+    "sha256": "258fc8516ed131026d31de84b555b4f4407c447db413581e967a32632fea4c97",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
   "7zip": {
     "wingetId": "7zip.7zip",
-    "version": "26.04",
+    "version": "26.06",
     "type": "exe",
-    "url": "https://www.7-zip.org/a/7z2604-x64.exe",
-    "sha256": "d54bf805f9f3704d1e8db2fa3498ae7ef2df0312b40b558e7c71c734430a665d",
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
+    "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
     "silentArgs": "/S",
     "scope": "machine"
+  },
+  "acrobat-reader": {
+    "wingetId": "Adobe.Acrobat.Reader.64-bit",
+    "version": "26.003.22210",
+    "type": "exe",
+    "url": "https://ardownload3.adobe.com/pub/adobe/acrobat/win/AcrobatDC/2600322210/AcroRdrDCx642600322210_MUI.exe",
+    "sha256": "0e2c062df26adb292878e1718cf184a42e4bd04f5d7921f6fdbf4d0d29144e00",
+    "silentArgs": "-sfx_nu /sAll /rs /msi",
+    "scope": "machine"
+  },
+  "activitywatch": {
+    "wingetId": "ActivityWatch.ActivityWatch",
+    "version": "0.14.6",
+    "type": "inno",
+    "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64-setup.exe",
+    "sha256": "c0146e484b3f8457a5385788448feb1a1030d1bcfde998e6824121156dd9e554",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "affine": {
+    "wingetId": "ToEverything.AFFiNE",
+    "version": "0.27.5",
+    "type": "exe",
+    "url": "https://github.com/toeverything/AFFiNE/releases/download/v0.27.5/affine-0.27.5-stable-windows-x64.exe",
+    "sha256": "0088f1d5598f397e610d46c82b742c01388dd26bf734267fed78c3a410ab7b9f",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "afterburner": {
+    "wingetId": "Guru3D.Afterburner",
+    "version": "4.6.6",
+    "type": "zip",
+    "direct": false
+  },
+  "aida64": {
+    "wingetId": "FinalWire.AIDA64.Extreme",
+    "version": "8.50",
+    "type": "inno",
+    "url": "https://download.aida64.com/aida64extreme850.exe",
+    "sha256": "9181177e924f0b3b2d919256c7df615faf449143ab43128e089ea84b95e21cc7",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "aimp": {
+    "wingetId": "AIMP.AIMP",
+    "version": "5.40.2732",
+    "type": "exe",
+    "url": "https://aimp.ru/files/desktop/builds/aimp_5.40.2732_w64.exe",
+    "sha256": "d4203429c334b794f2726208141a3934222cad57cdb8436e7cd93cb6f6295484",
+    "silentArgs": "/AUTO /SILENT",
+    "scope": "machine",
+    "publisherOverrideFor": "5.10.2418",
+    "publisherPage": "https://www.aimp.ru/?do=download&os=windows"
+  },
+  "alacritty": {
+    "wingetId": "Alacritty.Alacritty",
+    "version": "0.17.0",
+    "type": "wix",
+    "direct": false
   },
   "amazon-games": {
     "wingetId": "Amazon.Games",
     "version": "3.0.9700.3",
     "type": "exe",
-    "url": "https://download.amazongames.com/AmazonGamesSetup.exe",
-    "sha256": "b5d74ab5a63cfbef2756e9c445b1e939e51a328f17af301b5d7b9a8e9b1d4141",
+    "direct": false
+  },
+  "android-studio": {
+    "wingetId": "Google.AndroidStudio",
+    "version": "2026.2.3.7",
+    "type": "nullsoft",
+    "url": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-windows.exe",
+    "sha256": "9ef514569296ee67fa9e649d519f9717db126817ece2ea0b33c11d755b87b7d9",
     "silentArgs": "/S",
-    "scope": "user"
+    "scope": "machine",
+    "successCodes": [
+      1223
+    ]
   },
   "anki": {
     "wingetId": "Anki.Anki",
-    "version": "26.09.3",
+    "version": "26.11",
     "type": "wix",
-    "url": "https://github.com/ankitects/anki/releases/download/26.09.3/anki-26.09.3-win-x64.msi",
-    "sha256": "8a45823d1c31017cebb7d3af4493d69b6ae3c185345fcb2390ede4af01e0a950",
-    "silentArgs": "/quiet /norestart",
-    "scope": "user"
+    "url": "https://github.com/ankitects/anki/releases/download/26.11/anki-26.11-win-x64.msi",
+    "sha256": "198418d3356e232533d7bb80c3881fb1b82c20bffc1abe26afcadc17eb5f08d8",
+    "silentArgs": "/quiet /norestart"
   },
   "anydesk": {
     "wingetId": "AnyDesk.AnyDesk",
-    "version": "9.8.1",
+    "version": "9.8.6",
     "type": "exe",
     "url": "https://download.anydesk.com/AnyDesk.exe",
-    "sha256": "dbcb74f0523a2e281c8e0f89cb47234ce46249ad67126dc4ea5af22d4b99af34",
+    "sha256": "12eaa51c45edd1ea95ca6808d96fe1e7e33485a90f601b5cc138226a3b222041",
     "silentArgs": "--install \"C:\\Program Files (x86)\\AnyDesk\" --silent --update-auto --create-desktop-icon --create-shortcuts",
     "args": "--update-auto --create-desktop-icon --create-shortcuts",
     "scope": "machine"
   },
+  "anytype": {
+    "wingetId": "AnyAssociation.Anytype",
+    "version": "0.58.0",
+    "type": "nullsoft",
+    "url": "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype%20Setup%200.58.0.exe",
+    "sha256": "ede5e6cf3f3a223fc9f749c0538057145579607954cabdcdca96b3a5a861ea8c",
+    "silentArgs": "/S"
+  },
+  "appflowy": {
+    "wingetId": "AppFlowy.AppFlowy",
+    "version": "0.16.0",
+    "type": "inno",
+    "direct": false
+  },
+  "arduino-ide": {
+    "wingetId": "ArduinoSA.IDE.stable",
+    "version": "2.3.11",
+    "type": "nullsoft",
+    "url": "https://github.com/arduino/arduino-ide/releases/download/2.3.11/arduino-ide_2.3.11_Windows_64bit.exe",
+    "sha256": "7a7f471522a1a278553bd5d233f0d7155c2ac5b3aa8f88dee2b4acb9a9bb56f0",
+    "silentArgs": "/S"
+  },
+  "aria2": {
+    "wingetId": "aria2.aria2",
+    "version": "1.37.0",
+    "type": "zip",
+    "direct": false
+  },
   "audacity": {
     "wingetId": "Audacity.Audacity",
-    "version": "4.0.1.262721353",
+    "version": "4.0.2.263060742",
     "type": "wix",
-    "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.1/audacity-win-4.0.1-x86_64.msi",
-    "sha256": "efb652bf04168f5d4893f28b7cefaaf5ef385d9251544540ac774e3bf54793a3",
+    "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi",
+    "sha256": "ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22",
     "silentArgs": "/quiet /norestart"
+  },
+  "auto-dark-mode": {
+    "wingetId": "ArminOsaj.AutoDarkMode",
+    "version": "11.1.1.1",
+    "type": "inno",
+    "url": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/releases/download/11.1.1.1/AutoDarkMode_Setup_11.1.1.1_x86.exe",
+    "sha256": "89bcc3d49f87a5f7dfd245fa366ea426039111fed7e3de44b5cbfc1c2871508a",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /VERYSILENT",
+    "args": "/CURRENTUSER /VERYSILENT",
+    "scope": "user"
+  },
+  "autohotkey": {
+    "wingetId": "AutoHotkey.AutoHotkey",
+    "version": "2.0.35",
+    "type": "exe",
+    "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.35/AutoHotkey_2.0.35_setup.exe",
+    "sha256": "f2ec36daffff4b3c27985700a9abe9936e1bd09031b2f30d2758bbae7ebdc7da",
+    "silentArgs": "/silent",
+    "scope": "user"
+  },
+  "autoruns": {
+    "wingetId": "Microsoft.Sysinternals.Autoruns",
+    "version": "14.31",
+    "type": "zip",
+    "direct": false
+  },
+  "balena-etcher": {
+    "wingetId": "Balena.Etcher",
+    "version": "2.1.12",
+    "type": "exe",
+    "url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12.Setup.exe",
+    "sha256": "6d05593b1b08ae886ff85c4bb70db494d7c628538b18aecd54a436fcb19c078e",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "bambu-studio": {
+    "wingetId": "Bambulab.Bambustudio",
+    "version": "02.09.02.65",
+    "type": "nullsoft",
+    "url": "https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539.exe",
+    "sha256": "e93e9c97aa471d32b9695ca2d7e76c9fb20875f8c3df5cc9f707cd6f1df9aa15",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "bandizip": {
+    "wingetId": "Bandisoft.Bandizip",
+    "version": "8.03",
+    "type": "exe",
+    "url": "https://bandisoft.app/bandizip/BANDIZIP-SETUP-STD-X64.EXE",
+    "sha256": "2680c492e62ff3e09d886d5f66f87e0eca96df157bfb074e30b563da11d898a2",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "bat": {
+    "wingetId": "sharkdp.bat",
+    "version": "0.27.0",
+    "type": "zip",
+    "direct": false
   },
   "battlenet": {
     "wingetId": "Blizzard.BattleNet",
-    "version": "1.19.3.3219",
+    "version": "2.0.0.4232",
     "type": "exe",
     "url": "https://downloader.battle.net/download/getInstaller?os=win&installer=Battle.net-Setup.exe",
-    "sha256": "de5d32d4ea5eed5a9e120027fb68b370976dbfecc8f2a8f91305977f0b87fcaf",
+    "sha256": "f4643a2086c0cecb1ab68cc601bf38c1a0a6f7ef5914ad03375cc9449385bec6",
     "silentArgs": "--lang=enUS",
     "args": "--lang=enUS",
     "scope": "machine"
   },
+  "bcuninstaller": {
+    "wingetId": "Klocman.BulkCrapUninstaller",
+    "version": "6.3.0.0",
+    "type": "inno",
+    "url": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/releases/download/v6.3/BCUninstaller_6.3.0_setup.exe",
+    "sha256": "d89c81f4dd029b4862fc6261262a4a9851a6948827af3e55d54e9a8c53b13d88",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "beekeeper": {
+    "wingetId": "beekeeper-studio.beekeeper-studio",
+    "version": "6.3.7",
+    "type": "nullsoft",
+    "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.7/Beekeeper-Studio-Setup-6.3.7.exe",
+    "sha256": "ab6ef81927c03de13c858fe4de49dbd09b5b1c7a89762e5d103c0b088a0b7793",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
   "bitwarden": {
     "wingetId": "Bitwarden.Bitwarden",
-    "version": "2026.9.1",
+    "version": "2026.11.2",
     "type": "nullsoft",
-    "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.9.1/Bitwarden-Installer-2026.9.1.exe",
-    "sha256": "49b10f0840e70bdd1701cc9a0b729813015a70d3d3b487682a4e4a93819a3263",
+    "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-Installer-2026.11.2.exe",
+    "sha256": "65157dea2e151991def58700d8ccd0728d10873c84867c9d4a54319403cb81ca",
     "silentArgs": "/S /currentuser",
     "args": "/currentuser",
     "scope": "user"
   },
   "bleachbit": {
     "wingetId": "BleachBit.BleachBit",
-    "version": "6.0.4",
+    "version": "6.0.6.633",
     "type": "nullsoft",
-    "url": "https://download.bleachbit.org/BleachBit-6.0.4-setup.exe",
-    "sha256": "c4cd6bb1f4b163dc28b13cef2995423de69e6776f16387f54943dcc6e7267a6d",
+    "url": "https://download.bleachbit.org/BleachBit-6.0.6-setup.exe",
+    "sha256": "a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4",
     "silentArgs": "/S /currentuser",
     "args": "/currentuser",
     "scope": "user"
   },
   "blender": {
     "wingetId": "BlenderFoundation.Blender",
-    "version": "5.2.2",
+    "version": "5.3.1",
     "type": "wix",
-    "url": "https://download.blender.org/release/Blender5.2/blender-5.2.2-windows-x64.msi",
-    "sha256": "8dac2751ebe8e3867327eec52f1ef9b344c0a27499bb6221a301b4b35f2828d1",
+    "url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-windows-x64.msi",
+    "sha256": "7fee8f729b655c758097c70800d0e9c582f7308b6c619647d1cf0bfbe423e8b0",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
+  },
+  "blockbench": {
+    "wingetId": "JannisX11.Blockbench",
+    "version": "5.2.4",
+    "type": "nullsoft",
+    "url": "https://github.com/JannisX11/blockbench/releases/download/v5.2.4/Blockbench_5.2.4.exe",
+    "sha256": "85c94a5255678b55596b0c60a6db89f30bbb959f3237bfd07724d27ef9129709",
+    "silentArgs": "/S",
+    "scope": "user"
   },
   "brave": {
     "wingetId": "Brave.Brave",
-    "version": "155.1.97.56",
+    "version": "159.1.101.68",
     "type": "exe",
-    "url": "https://github.com/brave/brave-browser/releases/download/v1.97.56/BraveBrowserStandaloneSilentSetup.exe",
-    "sha256": "860fcd9b0daaa7d2647d5230b16aa7b7f1be0ca03db49944a925e24a2600a9a2",
+    "url": "https://github.com/brave/brave-browser/releases/download/v1.101.68/BraveBrowserStandaloneSilentSetup.exe",
+    "sha256": "e330426773eb7fdd42a789c2f963bbf1aa8e785168df15dd2fdadef586ca6840",
     "scope": "user"
   },
-  "calibre": {
-    "wingetId": "calibre.calibre",
-    "version": "9.16.0",
-    "type": "wix",
-    "url": "https://download.calibre-ebook.com/9.16.0/calibre-64bit-9.16.0.msi",
-    "sha256": "99ba538ca701c7c3b234d19b2236349c3aff3b55244ab9016072f74e6294e40a",
-    "silentArgs": "/quiet /norestart",
-    "scope": "machine"
-  },
-  "chrome": {
-    "wingetId": "Google.Chrome",
-    "version": "155.0.8059.40",
-    "type": "wix",
-    "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
-    "sha256": "32ba438dea18f0fed1ec621bfb274a2669adec67be2aa91d96b3cc6c64779276",
-    "silentArgs": "/quiet /norestart",
-    "scope": "machine"
-  },
-  "cmake": {
-    "wingetId": "Kitware.CMake",
-    "version": "4.4.4",
-    "type": "wix",
-    "url": "https://github.com/Kitware/CMake/releases/download/v4.4.4/cmake-4.4.4-windows-x86_64.msi",
-    "sha256": "f7aac962e8eea82c0a1c603bb11ee3514806a43a35147d5b1e9d69926ffd7d7e",
-    "silentArgs": "/quiet /norestart ADD_CMAKE_TO_PATH=System",
-    "args": "ADD_CMAKE_TO_PATH=System",
-    "scope": "machine"
-  },
-  "cpu-z": {
-    "wingetId": "CPUID.CPU-Z",
-    "version": "3.01",
-    "type": "inno",
-    "url": "https://download.cpuid.com/cpu-z/cpu-z_3.01-en.exe",
-    "sha256": "74ab9b1c24fb223d0a5c23e2e444b6cbba7d0c6882cc4bf389e3f88bfca37490",
-    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
-    "scope": "machine"
-  },
-  "crystaldiskinfo": {
-    "wingetId": "CrystalDewWorld.CrystalDiskInfo",
-    "version": "9.9.3",
-    "type": "inno",
-    "url": "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.3/CrystalDiskInfo9_9_3.exe/download",
-    "sha256": "aeb4f4ab81c71f9b41ce65de841162260ff64c1ec07a758a459cac925bd0fcf6",
-    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
-    "scope": "machine"
-  },
-  "darktable": {
-    "wingetId": "darktable.darktable",
-    "version": "5.6.2",
-    "type": "inno",
-    "url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-win64.exe",
-    "sha256": "7f7a1eabcd0a1b548dcfacac842c8203fc85a4175697fb09f90bb891c8931edd",
-    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
-    "args": "/CURRENTUSER",
-    "scope": "user"
-  },
-  "dbeaver": {
-    "wingetId": "DBeaver.DBeaver.Community",
-    "version": "26.2.0",
+  "bruno": {
+    "wingetId": "Bruno.Bruno",
+    "version": "4.4.0",
     "type": "nullsoft",
-    "url": "https://github.com/dbeaver/dbeaver/releases/download/26.2.0/dbeaver-ce-26.2.0-windows-x86_64.exe",
-    "sha256": "009e8a99be478261d09fdeb40ab5ef64bfe1f5faf79288cac670164719d921d2",
+    "url": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.exe",
+    "sha256": "ad351e149ff9b435d01457c0b6a01005b3620dba22a4023b30f02cd63e8706aa",
     "silentArgs": "/S /currentuser",
     "args": "/currentuser",
     "scope": "user"
   },
+  "bun": {
+    "wingetId": "Oven-sh.Bun",
+    "version": "1.5.0",
+    "type": "zip",
+    "direct": false
+  },
+  "calibre": {
+    "wingetId": "calibre.calibre",
+    "version": "9.21.0",
+    "type": "wix",
+    "url": "https://download.calibre-ebook.com/9.21.0/calibre-64bit-9.21.0.msi",
+    "sha256": "7cf0b104dc427adebd89284b6d3324da687be29a14a956ec734c14557d9d682c",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "canva": {
+    "wingetId": "Canva.Canva",
+    "version": "1.130.0",
+    "type": "nullsoft",
+    "url": "https://desktop-release.canva.com/Canva%20Setup%201.130.0.exe",
+    "sha256": "bc0bed84d3bbdae1c225c2a7254660939b7e79bef893be53d914081f7a732822",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "capcut": {
+    "wingetId": "ByteDance.CapCut",
+    "version": "10.1.0.4336",
+    "type": "exe",
+    "url": "https://sf16-web-tos-buz.capcutstatic.com/obj/capcut-web-buz-sg/packages/CapCut_10_1_0_4336_capcutpc_0_creatortool.exe",
+    "sha256": "533880d5f2298f04f83180372b83eb8babf2fc2530332d444a6bee482f32e1a0",
+    "silentArgs": "/silent_install=1",
+    "scope": "user"
+  },
+  "chatbox": {
+    "wingetId": "Bin-Huang.Chatbox",
+    "version": "1.25.2",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "chatgpt": {
+    "wingetId": "OpenAI.ChatGPT",
+    "version": "26.1218.14179.0",
+    "type": "msix",
+    "direct": false
+  },
+  "cherry-studio": {
+    "wingetId": "kangfenmao.CherryStudio",
+    "version": "2.2.12",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "chrome": {
+    "wingetId": "Google.Chrome",
+    "version": "159.0.8154.113",
+    "type": "wix",
+    "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
+    "sha256": "530d3deb436dda7d8f83c03a86043b31023d1dff9f853000916467630a3fe6b9",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "claude": {
+    "wingetId": "Anthropic.Claude",
+    "version": "19.39161.7",
+    "type": "exe",
+    "url": "https://downloads.claude.ai/releases/win32/x64/19.39161.7/Claude-8886f361d995f1da5d3c7526d77094a0002371a4.exe",
+    "sha256": "02b453a87187ef5a3ef0d542022804f584d848ef576f74c03c21f6dcf70a546e",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "claude-code": {
+    "wingetId": "Anthropic.ClaudeCode",
+    "version": "2.1.356",
+    "type": "portable",
+    "direct": false
+  },
+  "clion": {
+    "wingetId": "JetBrains.CLion",
+    "version": "2026.3.2",
+    "type": "nullsoft",
+    "url": "https://download.jetbrains.com/cpp/CLion-2026.3.2.exe",
+    "sha256": "976afaf9dd32118c464ecf7d1b4b9c0874b8e4e5986022181564dc2de96e9300",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "cmake": {
+    "wingetId": "Kitware.CMake",
+    "version": "4.5.2",
+    "type": "wix",
+    "url": "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-windows-x86_64.msi",
+    "sha256": "87e40df3f28ab18e12f01e5baa9e76664a6ad2ac0d3d8aa5fd8ec4534676d69e",
+    "silentArgs": "/quiet /norestart ADD_CMAKE_TO_PATH=System",
+    "args": "ADD_CMAKE_TO_PATH=System",
+    "scope": "machine"
+  },
+  "codex-cli": {
+    "wingetId": "OpenAI.Codex",
+    "version": "0.180.0",
+    "type": "zip",
+    "direct": false
+  },
+  "comfyui": {
+    "wingetId": "Comfy.ComfyUI-Desktop",
+    "version": "1.4.0",
+    "type": "nullsoft",
+    "url": "https://download.todesktop.com/241130tqe9q3y/Comfy%20Desktop%20Setup%201.4.0%20-%20Build%202612235e8f4sqz4-x64.exe",
+    "sha256": "2c10f7f98ae7753a9f4210e26aff0752549091c130fae3842235d88db203c8dd",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "copyq": {
+    "wingetId": "hluk.CopyQ",
+    "version": "17.0.0",
+    "type": "inno",
+    "direct": false
+  },
+  "cpu-z": {
+    "wingetId": "CPUID.CPU-Z",
+    "version": "3.02.1",
+    "type": "inno",
+    "url": "https://download.cpuid.com/cpu-z/cpu-z_3.02.1-en.exe",
+    "sha256": "ee46f1ab5a4165bb64a9a51c51cfae579ac1c2f869f976efee245aef11e11a9e",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "cryptomator": {
+    "wingetId": "Cryptomator.Cryptomator",
+    "version": "1.20.0",
+    "type": "wix",
+    "url": "https://github.com/cryptomator/cryptomator/releases/download/1.20.0/Cryptomator-1.20.0-x64.msi",
+    "sha256": "ba16356a130b16308febcb1cc359a9715bd75259dd9d6d1555f30ab1b0c6686b",
+    "silentArgs": "/quiet /norestart INSTALLTYPE=winget",
+    "args": "INSTALLTYPE=winget",
+    "scope": "machine"
+  },
+  "crystaldiskinfo": {
+    "wingetId": "CrystalDewWorld.CrystalDiskInfo",
+    "version": "9.9.6",
+    "type": "inno",
+    "url": "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.6/CrystalDiskInfo9_9_6.exe/download",
+    "sha256": "85debcd404e7670f686247c9a0e5e9c41c36ba54b63742b6a7ed0469c25a1514",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "crystaldiskmark": {
+    "wingetId": "CrystalDewWorld.CrystalDiskMark",
+    "version": "9.0.4",
+    "type": "inno",
+    "url": "https://sourceforge.net/projects/crystaldiskmark/files/9.0.4/CrystalDiskMark9_0_4.exe/download",
+    "sha256": "d20b900f98c1ebc3f252a3587eb8635aaf73db789069bbbdf10f0988e6878f93",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "cura": {
+    "wingetId": "Ultimaker.Cura",
+    "version": "5.14.1",
+    "type": "nullsoft",
+    "url": "https://github.com/Ultimaker/Cura/releases/download/5.14.1/UltiMaker-Cura-5.14.1-win64-X64.exe",
+    "sha256": "a81e9f821e798597922d451acff0e01ce8759141751893a3da2cfd6f135b9c66",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "curseforge": {
+    "wingetId": "Overwolf.CurseForge",
+    "version": "0.220.1-9343",
+    "type": "nullsoft",
+    "url": "https://curseforge.overwolf.com/downloads/curseforge-latest-win64.exe",
+    "sha256": "dd450e0f6ef4e653b828a6ae802d545bfb22b80bdec887b1d78c72910dc1012f",
+    "silentArgs": "/S /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "cursor": {
+    "wingetId": "Anysphere.Cursor",
+    "version": "3.36.19",
+    "type": "inno",
+    "url": "https://downloads.cursor.com/production/f95ea8356c851019b59cc1c68184dccdb45b10a9/win32/x64/user-setup/CursorUserSetup-x64-3.36.19.exe",
+    "sha256": "a9d30193eb430d3596629dbb3851ddaea79f8450fffe1096905bd901f080195f",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /mergetasks=!runcode",
+    "args": "/mergetasks=!runcode",
+    "scope": "user"
+  },
+  "cyberduck": {
+    "wingetId": "Iterate.Cyberduck",
+    "version": "9.7.0.46636",
+    "type": "burn",
+    "url": "https://update.cyberduck.io/release/Cyberduck-Installer-9.7.0.46636.exe",
+    "sha256": "0d9dc9e9f45111f616f500d168adda9e1bfffe7db42d1a4b055bfe770acd4781",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "darktable": {
+    "wingetId": "darktable.darktable",
+    "version": "5.8.0",
+    "type": "inno",
+    "url": "https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0-win64.exe",
+    "sha256": "0ae2931bd4b073a044d310b8d3e4b9499f772ab93b0c9b40fa7275ea6d0a5b89",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "datagrip": {
+    "wingetId": "JetBrains.DataGrip",
+    "version": "2026.3.2",
+    "type": "nullsoft",
+    "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2.exe",
+    "sha256": "1ac115d8c908dff1e35c1bd92dd0c8cf102f05cc427516321706db4e132228ab",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "db-browser": {
+    "wingetId": "DBBrowserForSQLite.DBBrowserForSQLite",
+    "version": "3.13.1",
+    "type": "wix",
+    "url": "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1-win64.msi",
+    "sha256": "d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688",
+    "silentArgs": "/quiet /norestart SHORTCUT_SQLITE_DESKTOP=1 SHORTCUT_SQLCIPHER_DESKTOP=1 SHORTCUT_SQLITE_PROGRAMMENU=1 SHORTCUT_SQLCIPHER_PROGRAMMENU=1",
+    "args": "SHORTCUT_SQLITE_DESKTOP=1 SHORTCUT_SQLCIPHER_DESKTOP=1 SHORTCUT_SQLITE_PROGRAMMENU=1 SHORTCUT_SQLCIPHER_PROGRAMMENU=1",
+    "scope": "machine"
+  },
+  "dbeaver": {
+    "wingetId": "DBeaver.DBeaver.Community",
+    "version": "26.3.1",
+    "type": "nullsoft",
+    "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-windows-x86_64.exe",
+    "sha256": "2a637e912596569340cacdc53d03bb1812e4b1265f4f33a5119d733fa204d4d2",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
+  "dbgate": {
+    "wingetId": "JanProchazka.dbgate",
+    "version": "7.4.0",
+    "type": "nullsoft",
+    "url": "https://github.com/dbgate/dbgate/releases/download/v7.4.0/dbgate-7.4.0-win_x64.exe",
+    "sha256": "0348915a3646b6f75fcb518187ddbd498393becbdf6db05ab81a21efb9915971",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "deepl": {
+    "wingetId": "DeepL.DeepL",
+    "version": "26.12.2",
+    "type": "exe",
+    "url": "https://appdownload.deepl.com/windows/0install/DeepLSetup.exe",
+    "sha256": "c0a01c1361213d505fda9feb17dadd3b2a534a0a90bc86b62bc80e760da333b6",
+    "silentArgs": "--verysilent --no-run",
+    "args": "--no-run",
+    "scope": "user"
+  },
+  "deezer": {
+    "wingetId": "Deezer.Deezer",
+    "version": "8.0.10",
+    "type": "nullsoft",
+    "url": "https://www.deezer.com/desktop/update/artifact-win32-x86-8.0.10",
+    "sha256": "21215c49c3b7a3720fc8dad523cb6a384f2432fa5436e4399db8478e774dd96b",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "deno": {
+    "wingetId": "DenoLand.Deno",
+    "version": "2.9.10",
+    "type": "zip",
+    "direct": false
+  },
+  "digikam": {
+    "wingetId": "KDE.digiKam",
+    "version": "9.2.0",
+    "type": "nullsoft",
+    "url": "https://download.kde.org/stable/digikam/9.2.0/digiKam-9.2.0-Qt6-Win64.exe",
+    "sha256": "fda83ba7720f07dd32e56710f8866f61daa2fa907d0cd62d224ab59020910c64",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
   "discord": {
     "wingetId": "Discord.Discord",
-    "version": "1.0.9261",
+    "version": "1.0.9275",
     "type": "exe",
-    "url": "https://dl.discordapp.net/distro/app/stable/win/x64/1.0.9261/DiscordSetup.exe",
-    "sha256": "e6d2f3f781904b6f336a2aa22699d1c97cecab3784509804e870ac4cb69f2ac2",
+    "url": "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9275/DiscordSetup.exe",
+    "sha256": "03e2179416784ed9b181bec6dbc15ef8e451f2dfa69b2c81ebbb97dae7b892de",
     "scope": "user"
+  },
+  "ditto": {
+    "wingetId": "Ditto.Ditto",
+    "version": "3.25.113.0",
+    "type": "inno",
+    "url": "https://github.com/sabrogden/Ditto/releases/download/3.25.113.0/DittoSetup_3_25_113_0.exe",
+    "sha256": "fc354f1e9b9d2984099d4da93b4c569866dfe9bf1f590c1313e85e07f41224d3",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
   },
   "docker": {
     "wingetId": "Docker.DockerDesktop",
-    "version": "4.94.0",
+    "version": "4.103.0",
     "type": "exe",
-    "url": "https://desktop.docker.com/win/main/amd64/241994/Docker%20Desktop%20Installer.exe",
-    "sha256": "a9814e31049d66156477a86614e83365669677733014ec72f74229623ff3890a",
+    "url": "https://desktop.docker.com/win/main/amd64/249122/Docker%20Desktop%20Installer.exe",
+    "sha256": "f4466956220afa71a3faaba6ee37b695dba9ec5e26f8e59081556f107dd9f81a",
     "silentArgs": "install --quiet --accept-license --backend=wsl-2 --no-windows-containers",
     "args": "--accept-license --backend=wsl-2 --no-windows-containers",
     "scope": "machine"
   },
+  "dolphin-emu": {
+    "provider": "chocolatey",
+    "packageId": "dolphin"
+  },
   "dotnet-sdk": {
     "wingetId": "Microsoft.DotNet.SDK.8",
-    "version": "8.0.425",
+    "version": "8.0.428",
     "type": "burn",
-    "url": "https://download.microsoft.com/download/4df5e4e8-4c5f-4fa6-9730-c51e177fb61b/dc7c534c-bf24-48ca-943d-d849785c5d12/dotnet-sdk-8.0.425-win-x64.exe",
-    "sha256": "48c31649ed0c37a161704e68fc9f5f67be9eb01edbd8f92b54b4c2e374ef6dfb",
+    "url": "https://download.microsoft.com/download/8bdd4263-20c6-4e8b-93df-c599d1ee6900/8abaf360-f0ca-4fe5-b493-222f81155008/dotnet-sdk-8.0.428-win-x64.exe",
+    "sha256": "31682051a59090435a141c204a70030f7c2c6d05a8b0556a742a343b4fa0faab",
     "silentArgs": "/quiet /norestart",
     "args": "/norestart",
     "scope": "machine"
   },
+  "double-commander": {
+    "wingetId": "alexx2000.DoubleCommander",
+    "version": "1.2.13",
+    "type": "wix",
+    "url": "https://github.com/doublecmd/doublecmd/releases/download/v1.2.13/doublecmd-1.2.13.x86_64-win64.msi",
+    "sha256": "a2db6303721874b2189cfd4690f9209ad0696cade57b19e49520ded879db9be2",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "drawio": {
+    "wingetId": "JGraph.Draw",
+    "version": "33.0.9",
+    "type": "wix",
+    "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-33.0.9.msi",
+    "sha256": "2b805cfbec694d152b936cc7c24ec593d10232a555488b658d67355a208704ae",
+    "silentArgs": "/quiet /norestart"
+  },
+  "dropbox": {
+    "wingetId": "Dropbox.Dropbox",
+    "version": "281.4.5455",
+    "type": "wix",
+    "url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20281.4.5455%20Enterprise%20Installer.x64.msi",
+    "sha256": "e76c68650959ba27182b9d4cc55c022d51f5a386a2834ec59d8c599e2254e5e2",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "duckdb": {
+    "wingetId": "DuckDB.cli",
+    "version": "2.0.1",
+    "type": "zip",
+    "direct": false
+  },
+  "duckduckgo": {
+    "wingetId": "DuckDuckGo.DesktopBrowser",
+    "version": "0.185.2.0",
+    "type": "msix",
+    "direct": false
+  },
+  "duplicati": {
+    "wingetId": "Duplicati.Duplicati",
+    "version": "2.4.1.2",
+    "type": "wix",
+    "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+    "sha256": "37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
   "ea-app": {
     "wingetId": "ElectronicArts.EADesktop",
-    "version": "13.805.11.6320",
+    "version": "13.847.2.6362",
     "type": "burn",
-    "url": "https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller-13.805.11.6320-15991211.exe",
-    "sha256": "4b581cb5cf94ee0031661ef3cbc98d8f9a60d80030f111acc641a68c20cf958b",
+    "url": "https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller-13.847.2.6362-17256488.exe",
+    "sha256": "1c308362f0f02c6cc68d338f5cc25e56fbb503729bd3c1294e159b53fe76cdca",
     "silentArgs": "/passive /norestart /norestart",
     "args": "/norestart",
     "scope": "machine"
   },
+  "eartrumpet": {
+    "wingetId": "File-New-Project.EarTrumpet",
+    "version": "2.3.0.0",
+    "type": "appx",
+    "direct": false
+  },
+  "easyeda": {
+    "wingetId": "JLC.EasyEDA",
+    "version": "6.5.61",
+    "type": "inno",
+    "url": "https://image.easyeda.com/files/easyeda-windows-x64-6.5.61.exe",
+    "sha256": "7783a1d0b2f41d269c1eb88ec8da85ba683711ff374702d84fbb85a6ead0b83d",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
   "edge": {
     "wingetId": "Microsoft.Edge",
-    "version": "155.0.4283.45",
+    "version": "159.0.4402.70",
     "type": "msi",
-    "url": "https://download.microsoft.com/download/6c6e5c59-4d92-40ad-bb99-daa7e663985d/MicrosoftEdgeEnterpriseX64.msi",
-    "sha256": "46db09d14b85a0df8bca87fbe9c3224ccf54f97d776bedc2eebf4b0c2ccbf5b4",
+    "url": "https://download.microsoft.com/download/95817642-04c6-4382-ac01-c00310522ce2/MicrosoftEdgeEnterpriseX64.msi",
+    "sha256": "6c6096d6b599bc4d1b7b4b7eadc6ff8b727c7b3f31f2c01fe153e4467b9df261",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "element": {
     "wingetId": "Element.Element",
-    "version": "1.12.30",
+    "version": "1.12.38",
     "type": "exe",
-    "url": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.30.exe",
-    "sha256": "b9ac9617acfa667eb5470e67e5db744d3b595b35c285100a53ad17719f7cc6d3",
+    "url": "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.38.exe",
+    "sha256": "3d27cc39e88bec98048367401b92d344e33450d8dc19fd99af63c8ecce913725",
     "silentArgs": "--silent",
     "scope": "user"
+  },
+  "enpass": {
+    "wingetId": "Sinew.Enpass",
+    "version": "6.14.0.2871",
+    "type": "burn",
+    "url": "https://dl.enpass.io/stable/windows/setup/x64/6.14.0.2871/Enpass-setup.exe",
+    "sha256": "858723c78d40ee6e0ed9d5bac517b017f5307c429edc19195613ebc0550ad49f",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "ente-auth": {
+    "wingetId": "ente-io.auth-desktop",
+    "version": "4.4.27",
+    "type": "inno",
+    "direct": false
   },
   "epic": {
     "wingetId": "EpicGames.EpicGamesLauncher",
@@ -222,6 +719,15 @@
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
+  "espanso": {
+    "wingetId": "Espanso.Espanso",
+    "version": "2.4.1",
+    "type": "inno",
+    "url": "https://github.com/espanso/espanso/releases/download/v2.4.1/Espanso-Win-Installer-x86_64.exe",
+    "sha256": "995c9c8ae9df4b1c464caa2595e478ed35521e1433f95d0945eed8ecbfc7a1f2",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "user"
+  },
   "everything": {
     "wingetId": "voidtools.Everything",
     "version": "1.4.1.1032",
@@ -231,12 +737,47 @@
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
+  "fan-control": {
+    "wingetId": "Rem0o.FanControl",
+    "version": "291",
+    "type": "inno",
+    "direct": false
+  },
+  "fastfetch": {
+    "wingetId": "Fastfetch-cli.Fastfetch",
+    "version": "2.73.1",
+    "type": "zip",
+    "direct": false
+  },
+  "faststone": {
+    "wingetId": "FastStone.Viewer",
+    "version": "8.5",
+    "type": "nullsoft",
+    "url": "https://www.faststonesoft.net/DN/FSViewerSetup85.exe",
+    "sha256": "5679d7b5cbc5bf6e222230eba6f38f52798de830a89de9aaea409ac55f5f6c38",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "ferdium": {
+    "wingetId": "Ferdium.Ferdium",
+    "version": "7.2.3",
+    "type": "nullsoft",
+    "url": "https://github.com/ferdium/ferdium-app/releases/download/v7.2.3/Ferdium-win-AutoSetup-7.2.3-x64.exe",
+    "sha256": "ab15d3efcfc7703ac13d159c8a784ff73b22d0c83cd96fbcc33b5527719a9be3",
+    "silentArgs": "/S"
+  },
+  "ffmpeg": {
+    "wingetId": "Gyan.FFmpeg",
+    "version": "9.1",
+    "type": "zip",
+    "direct": false
+  },
   "figma": {
     "wingetId": "Figma.Figma",
-    "version": "126.10.7",
+    "version": "126.13.7",
     "type": "exe",
-    "url": "https://desktop.figma.com/win/build/Figma-126.10.7.exe",
-    "sha256": "97c47d41055813eb1dbebb7416e59c362088d1b7292565f620b7db2f96913271",
+    "url": "https://desktop.figma.com/win/build/Figma-126.13.7.exe",
+    "sha256": "97445cd9163213049b5f6a66a1924f490c563db7b315f39571a60b667509c537",
     "silentArgs": "--silent",
     "scope": "user"
   },
@@ -246,69 +787,201 @@
   },
   "firefox": {
     "wingetId": "Mozilla.Firefox",
-    "version": "157.0.1",
+    "version": "162.0.2",
     "type": "nullsoft",
-    "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/157.0.1/win64/en-US/Firefox%20Setup%20157.0.1.exe",
-    "sha256": "71dc620e7749bb65be6df67b99261a303805a804f9c787b76b81c095cfa7d9ca",
+    "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/win64/en-US/Firefox%20Setup%20162.0.2.exe",
+    "sha256": "5c5920bc40f1bc130adfefa1a97ccf39153f9fac7ebcacbb40788f605a7d7b93",
     "silentArgs": "/S /PreventRebootRequired=true",
+    "scope": "machine"
+  },
+  "flameshot": {
+    "wingetId": "Flameshot.Flameshot",
+    "version": "15.0.0",
+    "type": "wix",
+    "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0-win64.msi",
+    "sha256": "69b8245ab4cb060e70716f493a7b2319e0421649d3e1b194a1b81503f3199a2d",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "floorp": {
+    "wingetId": "Ablaze.Floorp",
+    "version": "12.21.6@162.0.1",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "flow-launcher": {
+    "wingetId": "Flow-Launcher.Flow-Launcher",
+    "version": "2.1.4",
+    "type": "exe",
+    "url": "https://github.com/Flow-Launcher/Flow.Launcher/releases/download/v2.1.4/Flow-Launcher-Setup.exe",
+    "sha256": "0e7b4ea82192702a98a10f8ec257c3830f6591b80517d291a83854c0df54fc20",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "flux": {
+    "wingetId": "flux.flux",
+    "version": "4.150",
+    "type": "nullsoft",
+    "url": "https://justgetflux.com/flux-setup4-150.exe",
+    "sha256": "7d60c73874141b39ce374fc102ae7690e8f635ad702127e9ac2a4444c4a83f81",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "fontforge": {
+    "wingetId": "FontForge.FontForge",
+    "version": "20251009",
+    "type": "inno",
+    "url": "https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-Windows-x64.exe",
+    "sha256": "548523f08834e344bda69abb759e30c0f84a1a5ef9a5e965eb946d86a11118a3",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "machine"
   },
   "foobar2000": {
     "wingetId": "PeterPawlowski.foobar2000",
-    "version": "2.26.1",
+    "version": "2.26.5",
     "type": "nullsoft",
-    "url": "https://www.foobar2000.org/files/foobar2000-x64_v2.26.1.exe",
-    "sha256": "72fe15a88b085ee4e49d68114e2bb9655000c2e0fdf40dcc128bbef8bcaf3600",
+    "url": "https://www.foobar2000.org/files/foobar2000-x64_v2.26.5.exe",
+    "sha256": "96a88d75997dc5649e5396d14c314c2462d9df518c00334ba8b39aaaf2bd7d7d",
     "silentArgs": "/S",
     "scope": "machine"
   },
+  "foxit-reader": {
+    "wingetId": "Foxit.FoxitReader",
+    "version": "2026.2.2.39862",
+    "type": "exe",
+    "url": "https://cdn01.foxitsoftware.com/product/reader/desktop/win/2026.2.2/FoxitPDFReader202622_L10N_Setup_x64.exe",
+    "sha256": "a301b9ec3813990a80a334d67c93278bdd17627d1b89ba6649412a27ba2af42e",
+    "silentArgs": "/quiet",
+    "scope": "machine"
+  },
+  "freac": {
+    "wingetId": "enzo1982.freac",
+    "version": "1.1.7",
+    "type": "zip",
+    "direct": false
+  },
   "free-download-manager": {
     "wingetId": "SoftDeluxe.FreeDownloadManager",
-    "version": "6.35.1.7021",
+    "version": "6.38.0.7290",
     "type": "inno",
     "url": "https://dn3.freedownloadmanager.org/6/latest/fdm_x64_setup.exe",
-    "sha256": "053c7917c490984fb93c8cc74f40ada7dc83f1653438520e96b42a4aff69a5d8",
+    "sha256": "f9910b896b96b7f6561f1ad958aae89065955d536726be021c4d6ee84a776520",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
     "args": "/CURRENTUSER",
     "scope": "user"
   },
   "freecad": {
     "wingetId": "FreeCAD.FreeCAD",
-    "version": "1.1.4",
+    "version": "26.3",
     "type": "nullsoft",
-    "url": "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Windows-x86_64-py311-installer.exe",
-    "sha256": "845f7101d33faf257a82a0cadc5f4f3804441f46ee493eb32b92fcf9c7147a24",
+    "url": "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Windows-x86_64-installer.exe",
+    "sha256": "c5d515f2c1266c986f0f4cb319ae6e6ace7ce83c4fd9d1fd5db3d5d41daecd0b",
     "silentArgs": "/S /CurrentUser",
     "args": "/CurrentUser",
     "scope": "user"
   },
+  "fxsound": {
+    "wingetId": "FxSound.FxSound",
+    "version": "1.2.18.0",
+    "type": "exe",
+    "url": "https://raw.githubusercontent.com/fxsound2/fxsound-app/0dabcceb06b96b5676d17f440d9fca186b2493ca/release/fxsound_setup.exe",
+    "sha256": "37590c9e54401070660887bb1cdca3fafed156eb7d1d7da54039f24b740bc99f",
+    "silentArgs": "/exenoui /quiet /norestart",
+    "scope": "machine"
+  },
+  "fzf": {
+    "wingetId": "junegunn.fzf",
+    "version": "0.77.0",
+    "type": "wix",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-windows_amd64.msi",
+    "sha256": "815af6c2303994d10fc4d9622434acf7a955a09d439868321d05296dd5943861",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "gcompris": {
+    "wingetId": "KDE.GCompris",
+    "version": "26.2",
+    "type": "nullsoft",
+    "url": "https://download.kde.org/stable/gcompris/qt/windows/gcompris-teachers-26.2-win64-gcc.exe",
+    "sha256": "d98510a2737d1af2576356b43561faf09cf93e7c069ace6542d141cfcb0d315f",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "gemini": {
+    "wingetId": "Google.GeminiDesktop",
+    "version": "1.29.3",
+    "type": "nullsoft",
+    "url": "https://dl.google.com/release2/Google%20DeepMind/b3vw2k5rlifwe5wheu6i7xbwtu_1.29.3/GeminiSetup-1.29.3_uncompressed.exe",
+    "sha256": "abab907a32266c5f38076a5b552638310a63d1905ee2c90ea4a8be0ae18cc926",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "gemini-cli": {
+    "wingetId": "Google.GeminiAPICLI",
+    "version": "0.8.0",
+    "type": "zip",
+    "direct": false
+  },
+  "geogebra": {
+    "wingetId": "GeoGebra.Classic",
+    "version": "6.0.940",
+    "type": "wix",
+    "url": "https://download.geogebra.org/installers/6.0/GeoGebra-Windows-Installer-6-0-940-0.msi",
+    "sha256": "8dee92da0e51465fa7cf8030a55bccaae9a68a1095b4ee8d338938ddedca42df",
+    "silentArgs": "/quiet /norestart",
+    "scope": "user"
+  },
   "gimp": {
     "wingetId": "GIMP.GIMP.3",
-    "version": "3.2.6.0",
+    "version": "3.2.8.0",
     "type": "inno",
-    "url": "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.6-setup.exe",
-    "sha256": "9337cccbc01d4098ee7a3dab215b3afbe6ece99c5287c92441d6f12cf541ebca",
+    "url": "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.8-setup.exe",
+    "sha256": "1d78874295661d791eaf149982e9b3564888631ea29186da5ff99e8114020a5b",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
     "args": "/CURRENTUSER",
     "scope": "user"
   },
   "git": {
     "wingetId": "Git.Git",
-    "version": "2.55.0.5",
+    "version": "2.56.1.2",
     "type": "inno",
-    "url": "https://github.com/git-for-windows/git/releases/download/v2.55.0.windows.5/Git-2.55.0.5-64-bit.exe",
-    "sha256": "d065a4e23c3d9a6b5073d609b5be0830227ec3ca053c083ba385061ddfaf94c6",
+    "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
+    "sha256": "4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "user"
   },
+  "github-cli": {
+    "wingetId": "GitHub.cli",
+    "version": "2.108.0",
+    "type": "wix",
+    "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.msi",
+    "sha256": "1b2c948f86d2735862ba60198e206139b8e1ddfe26e88f14d8278da8495dfa5c",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
   "github-desktop": {
     "wingetId": "GitHub.GitHubDesktop",
-    "version": "3.6.7",
+    "version": "4.0.1",
     "type": "exe",
-    "url": "https://desktop.githubusercontent.com/releases/3.6.7-dbc92f97/GitHubDesktopSetup-x64.exe",
-    "sha256": "2e38db8d986884474a1e45afddf554a7187f42124bd38a3d7ea165be7f77f90d",
+    "url": "https://desktop.githubusercontent.com/releases/4.0.1-53be01da/GitHubDesktopSetup-x64.exe",
+    "sha256": "49f7ea69467dfcdd8e7deb5ef18ad59eada567e70e33f2b63cdca88dc2f36f9f",
     "silentArgs": "--silent",
     "scope": "user"
+  },
+  "gitkraken": {
+    "wingetId": "Axosoft.GitKraken",
+    "version": "12.8.0",
+    "type": "exe",
+    "url": "https://api.gitkraken.dev/releases/production/windows/x64/12.8.0/GitKrakenSetup.exe",
+    "sha256": "d48f5d744b6745aa4b8107e24e10dd274a79855552bb5e7318493c375d72844b",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "godot": {
+    "wingetId": "GodotEngine.GodotEngine",
+    "version": "4.8",
+    "type": "zip",
+    "direct": false
   },
   "gog-galaxy": {
     "wingetId": "GOG.Galaxy",
@@ -319,41 +992,113 @@
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "machine"
   },
+  "goland": {
+    "wingetId": "JetBrains.GoLand",
+    "version": "2026.3.2",
+    "type": "nullsoft",
+    "url": "https://download.jetbrains.com/go/goland-2026.3.2.exe",
+    "sha256": "f0d34a4edcf943167b9f958f8e68c247b8feb748c579c42e3495228b828b4d56",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
   "golang": {
     "wingetId": "GoLang.Go",
-    "version": "1.27.0",
+    "version": "1.27.5",
     "type": "wix",
-    "url": "https://go.dev/dl/go1.27.0.windows-amd64.msi",
-    "sha256": "728e9318c061b95082bcf167bab8b6c6e0d91a045f89f403b3285fa39f0c455b",
+    "url": "https://go.dev/dl/go1.27.5.windows-amd64.msi",
+    "sha256": "aa4ca18ae9a33bf7b2ef598cd761df627b8b20f1eca38b9e45ea57e65fd3d164",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "google-drive": {
     "wingetId": "Google.GoogleDrive",
-    "version": "132.0.0.0",
+    "version": "135.0.1.0",
     "type": "exe",
-    "url": "https://dl.google.com/release2/drive-file-stream/glebcd62hy755nfh23p5kqwm4i_132.0.0.0/setup.exe",
-    "sha256": "6ab7af8224736d4b6f0b06345f5bdc78a664c0a995973c0b1b38c3a0ad5cd853",
+    "url": "https://dl.google.com/release2/drive-file-stream/bux2j6g5tb7fdgx6itffyjpjey_135.0.1.0/setup.exe",
+    "sha256": "4484fa4b9276ce9181783aa8c74ec26bcf80dfc9477aa29f60000b7a86cbc23a",
     "silentArgs": "--silent --skip_launch_new --gsuite_shortcuts=false",
     "scope": "machine"
   },
-  "handbrake": {
-    "wingetId": "HandBrake.HandBrake",
-    "version": "1.11.2",
+  "google-earth": {
+    "wingetId": "Google.EarthPro",
+    "version": "7.3.7.1463",
+    "type": "exe",
+    "url": "https://dl.google.com/release2/Earth/acvehkaknyz7gjngsmi7l2xdxtla_7.3.7.1463/googleearth-win-pro-7.3.7.1463-x64.exe",
+    "sha256": "0897d627818311981934d72aeef6e1a21b7d267a40e1f3919f27c6de817fd5fd",
+    "silentArgs": "OMAHA=1",
+    "scope": "machine"
+  },
+  "gpg4win": {
+    "wingetId": "GnuPG.Gpg4win",
+    "version": "5.1.2",
     "type": "nullsoft",
-    "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe",
-    "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd",
+    "url": "https://files.gpg4win.org/gpg4win-5.1.2.exe",
+    "sha256": "6bd36865f951c299e559ecb891f22e19b6fa0f4dfedc596f73d259f8365408eb",
     "silentArgs": "/S",
     "scope": "machine"
   },
+  "gpt4all": {
+    "wingetId": "nomic.gpt4all",
+    "version": "3.10.0",
+    "type": "exe",
+    "url": "https://github.com/nomic-ai/gpt4all/releases/download/v3.10.0/gpt4all-installer-win64-v3.10.0.exe",
+    "sha256": "e284f2d72cf0026dc49c3dce8b5f1a19c088737b36e37bc8e0d48b668926ef52",
+    "silentArgs": "install --accept-licenses --confirm-command --accept-messages"
+  },
+  "gpu-z": {
+    "provider": "chocolatey",
+    "packageId": "gpu-z"
+  },
+  "greenshot": {
+    "wingetId": "Greenshot.Greenshot",
+    "version": "1.3.328",
+    "type": "inno",
+    "url": "https://github.com/greenshot/greenshot/releases/download/v1.3.328/Greenshot-INSTALLER-1.3.328-RELEASE.exe",
+    "sha256": "5d6ec298fb30c010351c100d85dec0fa6f2188833f2bc8edf594d785d9aa478a",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "handbrake": {
+    "wingetId": "HandBrake.HandBrake",
+    "version": "1.12.0",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "handy": {
+    "wingetId": "cjpais.Handy",
+    "version": "0.10.3",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "heidisql": {
+    "wingetId": "HeidiSQL.HeidiSQL",
+    "version": "12.23.0.7453",
+    "type": "inno",
+    "url": "https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.23/HeidiSQL_12.23.0.7453_Setup.exe",
+    "sha256": "4304ea8a221e37685a2e9b0d000208cddab4c380ec0e316802ab6e247bdb28b8",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
   "heroic": {
     "wingetId": "HeroicGamesLauncher.HeroicGamesLauncher",
-    "version": "2.22.3",
+    "version": "2.22.4",
     "type": "nullsoft",
-    "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.3/Heroic-2.22.3-Setup-x64.exe",
-    "sha256": "3c74b3f1727a005d9d578880a97e0b94c8ce04c94c6e08f99e644b072878360b",
-    "silentArgs": "/S",
+    "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-Setup-x64.exe",
+    "sha256": "a0e26e782cb0d7afa7be6469c1d2d5502fc3b559a82f84a7e7dde934879a6810",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
     "scope": "user"
+  },
+  "hwinfo": {
+    "wingetId": "REALiX.HWiNFO",
+    "version": "8.70",
+    "type": "inno",
+    "url": "https://www.sac.sk/download/utildiag/hwi_870x.exe",
+    "sha256": "b3046d54c08aa05b38f85a727eea17903f4dd042821d091fbe39f03cf6558612",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
   },
   "hwmonitor": {
     "wingetId": "CPUID.HWMonitor",
@@ -366,9 +1111,18 @@
   },
   "imageglass": {
     "wingetId": "DuongDieuPhap.ImageGlass",
-    "version": "10.0.906.0",
+    "version": "10.1.0.1221",
     "type": "msix",
     "direct": false
+  },
+  "imagemagick": {
+    "wingetId": "ImageMagick.ImageMagick",
+    "version": "7.1.2.38",
+    "type": "inno",
+    "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-Q16-HDRI-x64-dll.exe",
+    "sha256": "5bf7381ed9966ea7d2b130e51137a476943bae8f14c13acbfaf0d91726f47d30",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
   },
   "inkscape": {
     "wingetId": "Inkscape.Inkscape",
@@ -381,60 +1135,153 @@
   },
   "insomnia": {
     "wingetId": "Insomnia.Insomnia",
-    "version": "13.3.1",
+    "version": "13.5.0",
     "type": "exe",
-    "url": "https://github.com/Kong/insomnia/releases/download/core@13.3.1/Insomnia.Core-13.3.1.exe",
-    "sha256": "ff4d012e135df13cce4fc9afeeb50e11cf6d6e616ad22587b246bf9bbeb51522",
+    "url": "https://github.com/Kong/insomnia/releases/download/core@13.5.0/Insomnia.Core-13.5.0.exe",
+    "sha256": "492ea782ead45767fdfa33dba02f23ba5dd9f57ccf241eeafa019a49adcd2388",
     "silentArgs": "--silent",
     "scope": "user"
   },
   "intellij-idea": {
     "wingetId": "JetBrains.IntelliJIDEA.Community",
-    "version": "2025.2.6.2",
+    "version": "2025.3",
     "type": "nullsoft",
-    "url": "https://download.jetbrains.com/idea/ideaIC-2025.2.6.2.exe",
-    "sha256": "8393c2c9ccbd8581d646f01f0b6f0e7f78e58ebbe5cd8cbd95f9e236518e9fe8",
+    "url": "https://download.jetbrains.com/idea/idea-2025.3.exe",
+    "sha256": "d7f0310423078c6a3b136c8a04090c1b6d316c2104dc2502d99167feb7ecc1fc",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "irfanview": {
+    "wingetId": "IrfanSkiljan.IrfanView",
+    "version": "4.76",
+    "type": "exe",
+    "url": "https://download.fileforum.com/download/967963863-1/iview476_x64_setup.exe",
+    "sha256": "a2fd831e3962222c6ccb9db0d0de301c976a71df49763d82b9d82282480befb1",
+    "silentArgs": "/silent /desktop=1 /group=1 /allusers=1",
+    "args": "/desktop=1 /group=1 /allusers=1",
+    "scope": "machine"
+  },
+  "itch": {
+    "wingetId": "ItchIo.Itch",
+    "version": "26.22.0",
+    "type": "zip",
+    "direct": false
+  },
+  "jabref": {
+    "wingetId": "JabRef.JabRef",
+    "version": "6.0.60000",
+    "type": "wix",
+    "url": "https://github.com/JabRef/jabref/releases/download/v6.0/JabRef-6.0.msi",
+    "sha256": "a71f2247a8932cd50d693959cd0fb2ab4144661a8097d8fba38ce6bbc59cc778",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "jan": {
+    "wingetId": "Jan.Jan",
+    "version": "0.8.8",
+    "type": "nullsoft",
+    "url": "https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe",
+    "sha256": "08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "jdownloader": {
+    "wingetId": "AppWork.JDownloader",
+    "version": "2.0",
+    "type": "exe",
+    "url": "https://installer.jdownloader.org/winget/2026-11-30/JDownloader2Setup_windows-amd64_v1_8_0_514.exe",
+    "sha256": "241802493a40c0f8977cb364605860dbab2985d237e8f66a7e973d3f52bc6e3e",
+    "silentArgs": "-q",
+    "scope": "user",
+    "successCodes": [
+      22
+    ]
+  },
+  "jetbrains-toolbox": {
+    "wingetId": "JetBrains.Toolbox",
+    "version": "3.10.2.0",
+    "type": "exe",
+    "url": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.exe",
+    "sha256": "25bfd629a415f9f135bef314e81cd0cee9b1bb49cf4211d9b6db0437bd701472",
+    "silentArgs": "/headless",
+    "scope": "user"
+  },
+  "jitsi": {
+    "wingetId": "Jitsi.Meet",
+    "version": "2026.12.1",
+    "type": "nullsoft",
+    "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.exe",
+    "sha256": "b5a37947a69b9ddad3cca8d329d7ae9a7472d47a9a5e220fa665cd3def22be28",
     "silentArgs": "/S",
     "scope": "user"
   },
   "joplin": {
     "wingetId": "Joplin.Joplin",
-    "version": "3.7.21",
+    "version": "3.7.27",
     "type": "nullsoft",
-    "url": "https://github.com/laurent22/joplin/releases/download/v3.7.21/Joplin-Setup-3.7.21.exe",
-    "sha256": "4222536c69360a30a566627b35c2e1cd8d38d0c79735ebde4e39edbcddd750cd",
+    "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-Setup-3.7.27.exe",
+    "sha256": "b05fc4b5655ff0710163901b6753ab2dff85afbbfa95462b447afe0ac995f947",
     "silentArgs": "/S /currentuser",
     "args": "/currentuser",
     "scope": "user"
   },
+  "jq": {
+    "wingetId": "jqlang.jq",
+    "version": "1.8.2",
+    "type": "portable",
+    "direct": false
+  },
+  "kde-connect": {
+    "wingetId": "KDE.KDEConnect",
+    "version": "26.12.0",
+    "type": "nullsoft",
+    "url": "https://download.kde.org/stable/release-service/26.12.0/windows/kdeconnect-kde-windows-cl-msvc2026-x86_64.exe",
+    "sha256": "42f093917b1b31911b3e29bcfdb19ef57c9ec0e9376902f0e3904ddc50bcb581",
+    "silentArgs": "/S /CurrentUser",
+    "args": "/CurrentUser",
+    "scope": "user"
+  },
   "kdenlive": {
     "wingetId": "KDE.Kdenlive",
-    "version": "26.08.1",
+    "version": "26.12.0",
     "type": "nullsoft",
-    "url": "https://download.kde.org/stable/kdenlive/26.08/windows/kdenlive-26.08.1.exe",
-    "sha256": "b436430eb7dd4b3d1da318a53a77798cdaf3543a9f790824df214588b07f5d1e",
+    "url": "https://download.kde.org/stable/kdenlive/26.12/windows/kdenlive-26.12.0.exe",
+    "sha256": "c6f868226a51d99acfae77a6f87e258be07929099b2b6d004d7b289515e5fb8f",
     "silentArgs": "/S /CurrentUser",
     "args": "/CurrentUser",
     "scope": "user"
   },
   "keepass": {
     "wingetId": "DominikReichl.KeePass",
-    "version": "2.61.1",
+    "version": "2.62.0",
     "type": "inno",
-    "url": "https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.61.1/KeePass-2.61.1-Setup.exe/download",
-    "sha256": "9923a8b228fe3d8fbe46979991f45d7e0d63f649766596da191eb879b293d38d",
+    "url": "https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.62/KeePass-2.62-Setup.exe/download",
+    "sha256": "84cd9829fc4dbb04320db69d7bc78dbe29a70142c16b474d4acd7463dc45409e",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS",
     "args": "/ALLUSERS",
     "scope": "machine"
   },
   "keepassxc": {
     "wingetId": "KeePassXCTeam.KeePassXC",
-    "version": "2.7.12",
+    "version": "2.8.0",
     "type": "wix",
-    "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.7.12/KeePassXC-2.7.12-Win64.msi",
-    "sha256": "feee096c1d5d0d7bb7b36b18174818f7bac889be7668c550ff0e5ef9206ea9a5",
-    "silentArgs": "/quiet /norestart",
-    "scope": "machine"
+    "direct": false
+  },
+  "kicad": {
+    "wingetId": "KiCad.KiCad",
+    "version": "10.0.9",
+    "type": "nullsoft",
+    "url": "https://github.com/KiCad/kicad-source-mirror/releases/download/10.0.9/kicad-10.0.9-x86_64.exe",
+    "sha256": "57fbbddd41a2a5b9d12d7c650bb159033d508396088582be2e79ac9c1286130a",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
+  "kiwix": {
+    "wingetId": "Kiwix.KiwixJS",
+    "version": "3.9.3.0",
+    "type": "appx",
+    "direct": false
   },
   "kodi": {
     "wingetId": "XBMCFoundation.Kodi",
@@ -445,42 +1292,209 @@
     "silentArgs": "/S",
     "scope": "user"
   },
+  "kopia": {
+    "wingetId": "Kopia.KopiaUI",
+    "version": "0.23.1",
+    "type": "nullsoft",
+    "url": "https://github.com/kopia/kopia/releases/download/v0.23.1/KopiaUI-Setup-0.23.1.exe",
+    "sha256": "a945db629e4456d6616595a9b9fda4bc0407fc02a8d18fbce8f7f89390307c13",
+    "silentArgs": "/S /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
   "krita": {
     "wingetId": "KDE.Krita",
-    "version": "5.3.4.1",
+    "version": "5.3.5.0",
     "type": "nullsoft",
-    "url": "https://download.kde.org/stable/krita/5.3.4.1/krita-x64-5.3.4.1-setup.exe",
-    "sha256": "025523cf1751ff209faf7ecfe1cff851f2cdab64acb8c555b307b349ad56ce8f",
+    "url": "https://download.kde.org/stable/krita/5.3.5/krita-x64-5.3.5-setup.exe",
+    "sha256": "c21930c3d409519a873d3de9793068df954c21a4209c3ac42ef7732f82beaf27",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "kubectl": {
+    "wingetId": "Kubernetes.kubectl",
+    "version": "1.38.0",
+    "type": "portable",
+    "direct": false
+  },
+  "librecad": {
+    "wingetId": "LibreCAD.LibreCAD",
+    "version": "2.2.1.6",
+    "type": "nullsoft",
+    "url": "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-win64-msvc.exe",
+    "sha256": "0cd876d0e3fbfcdcdb85e5019080aca243908f4ad5c3b3c93a55ee9ba154f95b",
     "silentArgs": "/S",
     "scope": "machine"
   },
   "libreoffice": {
     "wingetId": "TheDocumentFoundation.LibreOffice",
-    "version": "26.8.1.1",
+    "version": "26.8.4.1",
     "type": "msi",
-    "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.1/win/x86_64/LibreOffice_26.8.1_Win_x86-64.msi",
-    "sha256": "c6298b10cfa1748bcbedad94c62ce771e240e5021bfd6d7a967cd571b04b5312",
-    "silentArgs": "/quiet /norestart",
+    "direct": false
+  },
+  "librewolf": {
+    "wingetId": "LibreWolf.LibreWolf",
+    "version": "162.0.1-1",
+    "type": "nullsoft",
+    "url": "https://dl.librewolf.net/librewolf/162.0.1-1/librewolf-162.0.1-1-windows-x86_64-setup.exe",
+    "sha256": "dac7d0b6aab3e92c1dd3e7b4136aebce72798d3d7e4464b74107c19d737c91df",
+    "silentArgs": "/S",
     "scope": "machine"
   },
-  "logseq": {
-    "wingetId": "Logseq.Logseq",
-    "version": "2.0.2",
+  "lively": {
+    "wingetId": "rocksdanister.LivelyWallpaper",
+    "version": "2.2.1.0",
+    "type": "inno",
+    "direct": false
+  },
+  "llama-cpp": {
+    "wingetId": "ggml.llamacpp",
+    "version": "b13741",
+    "type": "zip",
+    "direct": false
+  },
+  "lm-studio": {
+    "wingetId": "ElementLabs.LMStudio",
+    "version": "0.4.32+3",
     "type": "nullsoft",
-    "url": "https://github.com/logseq/logseq/releases/download/2.0.2/Logseq-win-x64-2.0.2-nsis.exe",
-    "sha256": "5d7f52fa676a65cb91b88a688ff2705de629dd60a0530dc6c9119e97b463d853",
+    "url": "https://installers.lmstudio.ai/win32/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.exe",
+    "sha256": "5c6a1f4f3e0eb59f00665c698f6d981c7048a304c0c2940a93c2d8dbbcdfc05a",
     "silentArgs": "/S /currentuser",
     "args": "/currentuser",
     "scope": "user"
   },
+  "lmms": {
+    "wingetId": "LMMS.LMMS",
+    "version": "1.2.2",
+    "type": "nullsoft",
+    "url": "https://github.com/LMMS/lmms/releases/download/v1.2.2/lmms-1.2.2-win64.exe",
+    "sha256": "5f20af1d782468507417d0785826b1f064fadba88ed1691e2def269922ace56b",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "localsend": {
+    "wingetId": "LocalSend.LocalSend",
+    "version": "1.19.1",
+    "type": "inno",
+    "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
+    "sha256": "3769facc20090100b40b68836d8dee24fb4a7d5321124af6aad2281f483df98a",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "logseq": {
+    "wingetId": "Logseq.Logseq",
+    "version": "2.0.4",
+    "type": "nullsoft",
+    "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4-nsis.exe",
+    "sha256": "06e958c0f3b493dfdbcb58307bc80151bee0f63ddb05415c1968ec7ad69021be",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
+  "losslesscut": {
+    "wingetId": "ch.LosslessCut",
+    "version": "3.70.2",
+    "type": "zip",
+    "direct": false
+  },
+  "luanti": {
+    "wingetId": "LuantiTeam.Luanti",
+    "version": "5.18.0",
+    "type": "zip",
+    "direct": false
+  },
+  "lunacy": {
+    "wingetId": "Icons8.Lunacy",
+    "version": "16.0.0.0",
+    "type": "inno",
+    "url": "https://lcdn.icons8.com/setup/LunacySetup.exe",
+    "sha256": "808bb71012bc07437b33ae0d2d3cc36b8a6ae33107e2e20df2078f8d26b7c0e9",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "mailspring": {
+    "wingetId": "Foundry376.Mailspring",
+    "version": "2.0.3",
+    "type": "exe",
+    "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.3/MailspringSetup.exe",
+    "sha256": "e0aa87e618694fa0d1814dd0618643eafa0584e9099ff9bb0252d9a640070297",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
   "malwarebytes": {
     "wingetId": "Malwarebytes.Malwarebytes",
-    "version": "5.7.2.358",
+    "version": "5.8.3.438",
     "type": "exe",
-    "url": "https://data-cdn.mbamupdates.com/web/mb5-setup-consumer/offline/mb5-setup-consumer-5.7.2.358-166.0.5763-1.0.115215.exe",
-    "sha256": "aee718183b29d045cf26e3bf3b9cff9f3c31ad4d379ecacba9cfaff4d26756e7",
+    "url": "https://data-cdn.mbamupdates.com/web/mb5-setup-consumer/offline/mb5-setup-consumer-5.8.3.438-171.0.5841-1.0.118450.exe",
+    "sha256": "6d4bdf553b3b0b54cdabb9ee17d8cb8d356547447842e31c7287a699c414afcc",
     "silentArgs": "/VERYSILENT /NORESTART",
     "scope": "machine"
+  },
+  "mariadb": {
+    "wingetId": "MariaDB.Server",
+    "version": "13.1.2.0",
+    "type": "wix",
+    "url": "https://downloads.mariadb.org/rest-api/mariadb/13.1.2/mariadb-13.1.2-winx64.msi",
+    "sha256": "6440e27647148aa56de20c3d0d0d5495a3ece9daef04982e0be9e996fbbfdbc7",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "mattermost": {
+    "wingetId": "Mattermost.MattermostDesktop",
+    "version": "6.4.3",
+    "type": "wix",
+    "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-win-x64.msi",
+    "sha256": "58071accbfcd0a504f269b34e9adfc05243122570b4d9b44b03308010a53af1a",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "mediainfo": {
+    "wingetId": "MediaArea.MediaInfo.GUI",
+    "version": "26.12",
+    "type": "nullsoft",
+    "url": "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_Windows.exe",
+    "sha256": "60ec6d14e3ccbf3cb87c89e606d44b278118732d4878e7f8c973910beed6ea2b",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "mega-sync": {
+    "wingetId": "Mega.MEGASync",
+    "version": "7.0.1.0",
+    "type": "nullsoft",
+    "url": "https://mega.nz/MEGAsyncSetup64.exe",
+    "sha256": "970ea138e48a05c0d4c024ef02c2ee2748180fbbeb5aaf86c943f800c7133ed0",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "mendeley": {
+    "wingetId": "Elsevier.MendeleyReferenceManager",
+    "version": "2.154.0",
+    "type": "nullsoft",
+    "url": "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-2.154.0.exe",
+    "sha256": "b124d01d3d31e1b576b0889a638a26ee34453a402b5bd7b63114ac23fc46460b",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
+  "meshlab": {
+    "wingetId": "CNRISTI.MeshLab",
+    "version": "2025.07",
+    "type": "nullsoft",
+    "url": "https://github.com/cnr-isti-vclab/meshlab/releases/download/MeshLab-2025.07/MeshLab2025.07-windows_x86_64.exe",
+    "sha256": "3465998cb2dbded0dd9336367bdb9d2ba9e68230c9f188e55e03c274937e70ee",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "miktex": {
+    "wingetId": "MiKTeX.MiKTeX",
+    "version": "25.12",
+    "type": "exe",
+    "url": "https://miktex.org/download/ctan/systems/win32/miktex/setup/windows-x64/basic-miktex-25.12-x64.exe",
+    "sha256": "14b42dd9f4b4a7813a8bfd69c8f99316c2888cc4ee26f631f397e163d85d6c62",
+    "silentArgs": "--unattended --private",
+    "args": "--private",
+    "scope": "user"
   },
   "minecraft-launcher": {
     "wingetId": "Mojang.MinecraftLauncher",
@@ -493,20 +1507,63 @@
   },
   "miniconda": {
     "wingetId": "Anaconda.Miniconda3",
-    "version": "py314_26.7.1-1",
+    "version": "py314_26.10.0-0",
     "type": "nullsoft",
-    "url": "https://repo.anaconda.com/miniconda/Miniconda3-py314_26.7.1-1-Windows-x86_64.exe",
-    "sha256": "27f1f8ae8c27bc22bbc383b84bf08c63a20a6e190f3975f3502625b1045330b2",
+    "url": "https://repo.anaconda.com/miniconda/Miniconda3-py314_26.10.0-0-Windows-x86_64.exe",
+    "sha256": "c03f90fd8d6138cfce7435b037cf22f320da27c1829b9bd2603c7676059baa6b",
     "silentArgs": "/S /InstallationType=JustMe",
     "args": "/InstallationType=JustMe",
     "scope": "user"
   },
+  "mixxx": {
+    "wingetId": "Mixxx.Mixxx",
+    "version": "2.6.1",
+    "type": "wix",
+    "url": "https://downloads.mixxx.org/releases/2.6.1/mixxx-2.6.1-win64.msi",
+    "sha256": "5b31b74b031480f20463c419bc7779f9d11480863a364f43e5b174f9d66a17e3",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "mkvtoolnix": {
+    "wingetId": "MoritzBunkus.MKVToolNix",
+    "version": "103.0.0",
+    "type": "nullsoft",
+    "url": "https://mkvtoolnix.download/windows/releases/103.0/mkvtoolnix-64-bit-103.0-setup.exe",
+    "sha256": "3bb4b6efe464c8b852a9813f6be4093fa61bb79229ea755b3a70c5fa42489421",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "mobaxterm": {
+    "wingetId": "Mobatek.MobaXterm",
+    "version": "26.7.0.5580",
+    "type": "zip",
+    "direct": false
+  },
+  "modrinth": {
+    "wingetId": "Modrinth.ModrinthApp",
+    "version": "0.25.1",
+    "type": "nullsoft",
+    "url": "https://launcher-files.modrinth.com/versions/0.25.1/windows/Modrinth%20App_0.25.1_x64-setup.exe",
+    "sha256": "40314cfb14dc39217ced85c0bb8b4fc0f96503365907c4a21b4cf84e203482c5",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "mongodb": {
+    "wingetId": "MongoDB.Server",
+    "version": "9.0.9",
+    "type": "wix",
+    "url": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-9.0.9-signed.msi",
+    "sha256": "0400f920eb5ef3c187cc9ba8a95680049c4b97de8a03bc8673c435db3128da4e",
+    "silentArgs": "/quiet /norestart ADDLOCAL=ServerService REBOOT=ReallySuppress",
+    "args": "ADDLOCAL=ServerService REBOOT=ReallySuppress",
+    "scope": "machine"
+  },
   "mongodb-compass": {
     "wingetId": "MongoDB.Compass.Full",
-    "version": "1.52.0.0",
+    "version": "1.55.0",
     "type": "wix",
-    "url": "https://github.com/mongodb-js/compass/releases/download/v1.52.0/mongodb-compass-1.52.0-win32-x64.msi",
-    "sha256": "74936797eb2bbff0756aa1f20276d95256355344a4af2c824c45c34ccf884344",
+    "url": "https://github.com/mongodb-js/compass/releases/download/v1.55.0/mongodb-compass-1.55.0-win32-x64.msi",
+    "sha256": "65d86634f8e442356a30bf643362b282fa90ada525285831fe2e873d49153d87",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
@@ -518,32 +1575,113 @@
     "sha256": "ee2a1b56ec83010f4f8a275bb71892a7dc7a3bc874dfaebe706b74d5d10831bd",
     "silentArgs": "/quiet /norestart /norestart",
     "args": "/norestart",
-    "scope": "user"
+    "scope": "machine"
+  },
+  "mp3tag": {
+    "wingetId": "FlorianHeidenreich.Mp3tag",
+    "version": "3.37.2",
+    "type": "nullsoft",
+    "url": "https://download.mp3tag.de/mp3tag-v3.37.2-x64-setup.exe",
+    "sha256": "66071d4230620d924e83935491b9880f0e34241549e16061030184bba8704db1",
+    "silentArgs": "/S",
+    "scope": "machine"
   },
   "mpc-hc": {
     "wingetId": "clsid2.mpc-hc",
-    "version": "2.8.3",
+    "version": "2.8.7",
     "type": "inno",
-    "url": "https://github.com/clsid2/mpc-hc/releases/download/2.8.3/MPC-HC.2.8.3.x64.exe",
-    "sha256": "a2f0e384a4222435ab37635e74d975f6518b81c31060ca95bc9bb7d2776e5dbc",
+    "url": "https://github.com/clsid2/mpc-hc/releases/download/2.8.7/MPC-HC.2.8.7.x64.exe",
+    "sha256": "fd08fc63aa583472b1cd36ff9a29029570b27a246d4b06dc0dd402d622de72ef",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "mpv": {
+    "wingetId": "mpv-player.mpv",
+    "version": "0.42.0",
+    "type": "zip",
+    "direct": false
+  },
+  "mullvad-browser": {
+    "wingetId": "MullvadVPN.MullvadBrowser",
+    "version": "16.0.4",
+    "type": "nullsoft",
+    "url": "https://github.com/mullvad/mullvad-browser/releases/download/16.0.4/mullvad-browser-windows-x86_64-16.0.4.exe",
+    "sha256": "a6d47a77ee167ce3e0a594c3bd555f2832f36a33d3ba2d808e3dbb3e1cd31fc6",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "mullvad-vpn": {
+    "wingetId": "MullvadVPN.MullvadVPN",
+    "version": "2026.6",
+    "type": "nullsoft",
+    "url": "https://github.com/mullvad/mullvadvpn-app/releases/download/2026.6/MullvadVPN-2026.6_x64.exe",
+    "sha256": "624d2b0577563f3a7733641514ae9ad94652767bed6f1079e7e94a915e77a46e",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "mumble": {
+    "wingetId": "Mumble.Mumble.Client",
+    "version": "1.5.939",
+    "type": "burn",
+    "direct": false
+  },
+  "musescore": {
+    "wingetId": "Musescore.Musescore",
+    "version": "4.7.8.261202124",
+    "type": "wix",
+    "url": "https://github.com/musescore/MuseScore/releases/download/v4.7.8/MuseScore-Studio-4.7.8.261202124-x86_64.msi",
+    "sha256": "1c0e0b3d25c5ca67aaffef0e6930a04c52e1e2c75c94170902bcff8b33c12dad",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "mysql": {
+    "wingetId": "Oracle.MySQL",
+    "version": "8.4.9",
+    "type": "wix",
+    "direct": false
+  },
+  "mysql-workbench": {
+    "wingetId": "Oracle.MySQLWorkbench",
+    "version": "26.10.0.1",
+    "type": "wix",
+    "direct": false
+  },
+  "nanazip": {
+    "wingetId": "M2Team.NanaZip",
+    "version": "7.0.1935.0",
+    "type": "msix",
+    "direct": false
+  },
+  "naps2": {
+    "wingetId": "Cyanfish.NAPS2",
+    "version": "8.6.1",
+    "type": "inno",
+    "url": "https://github.com/cyanfish/naps2/releases/download/v8.6.1/naps2-8.6.1-win-x64.exe",
+    "sha256": "0aa5ab6797367a10e01063deff0e4e34c2163480038ec6570742e5cd213ee57d",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "machine"
   },
   "neovim": {
     "wingetId": "Neovim.Neovim",
-    "version": "0.12.6",
+    "version": "0.13.0",
     "type": "wix",
-    "url": "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-win64.msi",
-    "sha256": "72ec7df85655528952e086858ca6b3add8498f60977108ba8e7f3ede34a7cca5",
+    "direct": false
+  },
+  "netbird": {
+    "wingetId": "Netbird.Netbird",
+    "version": "0.86.1",
+    "type": "wix",
+    "url": "https://github.com/netbirdio/netbird/releases/download/v0.86.1/netbird_installer_0.86.1_windows_amd64.msi",
+    "sha256": "122e3a0d97a11082bbb596115958800fdfa1a63da7677e623eb2eb324b016b32",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "nextcloud": {
     "wingetId": "Nextcloud.NextcloudDesktop",
-    "version": "35.0.0",
+    "version": "35.0.7",
     "type": "wix",
-    "url": "https://github.com/nextcloud-releases/desktop/releases/download/v35.0.0/Nextcloud-35.0.0-x64.msi",
-    "sha256": "7df0f2fe42519e454e14d45a34c4d8d601e98434710087cb1d6d96f315206cd7",
+    "url": "https://github.com/nextcloud-releases/desktop/releases/download/v35.0.7/Nextcloud-35.0.7-x64.msi",
+    "sha256": "8d564a7df534fa33912186603dd6e39c94614a1da21a33a125a83b12fcb55f6d",
     "silentArgs": "/quiet /norestart Reboot=ReallySuppress",
     "args": "Reboot=ReallySuppress",
     "scope": "machine",
@@ -553,68 +1691,234 @@
   },
   "nodejs": {
     "wingetId": "OpenJS.NodeJS.LTS",
-    "version": "24.20.0",
+    "version": "26.15.1",
     "type": "wix",
-    "url": "https://nodejs.org/dist/v24.20.0/node-v24.20.0-x64.msi",
-    "sha256": "28b69132c35ccc033bf8f2a67cd10c9d75ef5822593363309da448f2afff2d8a",
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi",
+    "sha256": "23756b66f3818ec4a8eeb205eb7088c9559b126444cb1f63351bbe9dce78ff82",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "notepadpp": {
     "wingetId": "Notepad++.Notepad++",
-    "version": "8.9.8.1",
+    "version": "8.9.9.1",
     "type": "nullsoft",
-    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.8.1/npp.8.9.8.1.Installer.x64.exe",
-    "sha256": "26f3bcced788fadbac4e7e577b430ea2ce6060cf3bcad993ef4612ecd7d743da",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+    "sha256": "ce3267f5c4e7e42f847e00f4b20234da6150647203033cdde34a69593efc3152",
     "silentArgs": "/S",
     "scope": "machine"
   },
+  "notesnook": {
+    "wingetId": "Streetwriters.Notesnook",
+    "version": "3.4.15",
+    "type": "nullsoft",
+    "url": "https://github.com/streetwriters/notesnook/releases/download/v3.4.15/notesnook_win_x64.exe",
+    "sha256": "b0931965ccb44fe9da7f5324cc795fe9980c726c6ab3700f99e99862641f8feb",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "notion": {
+    "wingetId": "Notion.Notion",
+    "version": "7.48.0",
+    "type": "nullsoft",
+    "url": "https://desktop-release.notion-static.com/Notion%20Setup%207.48.0.exe",
+    "sha256": "f5ee25051b61a75e51d129333b3ea075e674b5f5228e8a580953ee73fcd0f134",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "nushell": {
+    "wingetId": "Nushell.Nushell",
+    "version": "0.118.0",
+    "type": "wix",
+    "url": "https://github.com/nushell/nushell/releases/download/0.118.0/nu-0.118.0-x86_64-pc-windows-msvc.msi",
+    "sha256": "418f6cb7efd9ec3cc2b5801171f851739275636377a58a555094b2e9848ca698",
+    "silentArgs": "/quiet /norestart"
+  },
   "obs": {
     "wingetId": "OBSProject.OBSStudio",
-    "version": "32.2.2",
+    "version": "33.0.3",
     "type": "nullsoft",
-    "url": "https://github.com/obsproject/obs-studio/releases/download/32.2.2/OBS-Studio-32.2.2-Windows-x64-Installer.exe",
-    "sha256": "c3a0b880adbe64dc4bcb68f93016916ab5b55ae43fd227115287bf80257d92dc",
+    "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+    "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
     "silentArgs": "/S",
     "scope": "machine"
   },
   "obsidian": {
     "wingetId": "Obsidian.Obsidian",
-    "version": "1.14.4",
+    "version": "1.16.2",
     "type": "nullsoft",
-    "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.14.4/Obsidian-1.14.4.exe",
-    "sha256": "28662520368d5956df7798076b8370ac730164a8863dcd4f678ced53f63faa00",
+    "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe",
+    "sha256": "7091e2cbb364120d9a217a63c9eb95e09998d19cd888d1a5dced8b6f461d7f4c",
     "silentArgs": "/S /currentuser",
     "args": "/currentuser",
     "scope": "user"
   },
+  "octave": {
+    "wingetId": "GNU.Octave",
+    "version": "11.3.0",
+    "type": "nullsoft",
+    "url": "https://ftpmirror.gnu.org/octave/windows/octave-11.3.0-w64-installer.exe",
+    "sha256": "251db7f300e6a1227bb11d029b97c489fded9d0618eae106fa704b5b641a8aa3",
+    "silentArgs": "/S /CurrentUser",
+    "args": "/CurrentUser",
+    "scope": "user"
+  },
+  "oh-my-posh": {
+    "wingetId": "JanDeDobbeleer.OhMyPosh",
+    "version": "33.6.1",
+    "type": "appx",
+    "direct": false
+  },
+  "okular": {
+    "wingetId": "KDE.Okular",
+    "version": "26.12.0",
+    "type": "nullsoft",
+    "url": "https://cdn.kde.org/ci-builds/graphics/okular/release-26.12/windows/okular-release_26.12-8397-windows-cl-msvc2026-x86_64.exe",
+    "sha256": "3395755bee1bef061090eeac8b453e16ad66d62e5da112971bb64670b8e0a8af",
+    "silentArgs": "/S /CurrentUser",
+    "args": "/CurrentUser",
+    "scope": "user"
+  },
   "ollama": {
     "wingetId": "Ollama.Ollama",
-    "version": "0.40.3",
+    "version": "0.40.26",
     "type": "inno",
-    "url": "https://github.com/ollama/ollama/releases/download/v0.40.3/OllamaSetup.exe",
-    "sha256": "ab81db6c6f4f65547242d1b2912e854da660ab3bc1dbd5ae3483831cf7668c80",
+    "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe",
+    "sha256": "c9863bd8abebee1edc956b10513ee80e553e8a9e23c23b3b2ba342e9d4ffcd66",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "user"
   },
+  "onedrive": {
+    "wingetId": "Microsoft.OneDrive",
+    "version": "26.218.1108.0006",
+    "type": "exe",
+    "url": "https://oneclient.sfx.ms/Win/Installers/26.218.1108.0006/amd64/OneDriveSetup.exe",
+    "sha256": "eeda48264a4870742592c71249b21a23310a8809fb660145985026c4fed1c1a8",
+    "silentArgs": "/silent",
+    "scope": "user"
+  },
+  "onlyoffice": {
+    "wingetId": "ONLYOFFICE.DesktopEditors",
+    "version": "10.0.0",
+    "type": "inno",
+    "url": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/DesktopEditors_x64.exe",
+    "sha256": "e9f6df29bb09770cfc14c9ebb9bce881ff7ad9705d76b3faf038831fe248e46b",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "open-webui": {
+    "wingetId": "OpenWebUI.OpenWebUI",
+    "version": "0.1.4",
+    "type": "nullsoft",
+    "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64-setup.exe",
+    "sha256": "a5bfe726d1eb84de87e3d093d8e3db6bccc385545a07b755c9ac4efa28131e5c",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "openoffice": {
+    "wingetId": "Apache.OpenOffice",
+    "version": "4.117.9818",
+    "type": "nullsoft",
+    "url": "https://downloads.apache.org/openoffice/4.1.17/binaries/en-US/Apache_OpenOffice_4.1.17_Win_x86_install_en-US.exe",
+    "sha256": "dd56646e4cb7183c9144b9ee1c9ae1f4d24edbb5a92b04f5d9573ac00f80a992",
+    "silentArgs": "/S /GUILEVEL=qn /PARAM1=\"/norestart\"",
+    "scope": "machine"
+  },
+  "openscad": {
+    "wingetId": "OpenSCAD.OpenSCAD",
+    "version": "2021.01",
+    "type": "nullsoft",
+    "url": "https://files.openscad.org/OpenSCAD-2021.01-x86-64-Installer.exe",
+    "sha256": "fbe1e590e1af2af863f5d92bd263eb4644d0ee29352e3ab566366e87a8f6ed12",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "openshot": {
+    "wingetId": "OpenShot.OpenShot",
+    "version": "4.3.0",
+    "type": "inno",
+    "url": "https://github.com/OpenShot/openshot-qt/releases/download/v4.3.0/OpenShot-v4.3.0-x86_64.exe",
+    "sha256": "a2a8dd5e48bef4d17d248730d2c3d2280131d3a93f603bebe4b67c7ca79a7aaf",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "opentoonz": {
+    "wingetId": "DWANGO.OpenToonz",
+    "version": "1.8.0",
+    "type": "inno",
+    "url": "https://github.com/opentoonz/opentoonz/releases/download/v1.8.0/OpenToonzSetup.exe",
+    "sha256": "bd678a03d2725522346bf5a055a7bc44ded6537957efb0026bfd875d3ac061d0",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+  },
+  "openttd": {
+    "wingetId": "OpenTTD.OpenTTD",
+    "version": "16.0",
+    "type": "nullsoft",
+    "url": "https://cdn.openttd.org/openttd-releases/16.0/openttd-16.0-windows-win64.exe",
+    "sha256": "0eedc0cc763c96b13ff10d0b9449a366098cf00d99d4976fec7e7b906a30eba7",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
   "openvpn": {
     "wingetId": "OpenVPNTechnologies.OpenVPNConnect",
-    "version": "3.9.0",
+    "version": "3.9.1",
     "type": "wix",
-    "url": "https://packages.openvpn.net/connect/v3/openvpn-connect-3.9.0.5008_signed.msi",
-    "sha256": "31347812dd37dbbb69bc47de842eb179827266e9dfb45e7f6ce10c5d71a5bad6",
+    "url": "https://packages.openvpn.net/connect/v3/openvpn-connect-3.9.1.5153_signed.msi",
+    "sha256": "5b07b6dfe19f4f620abbc790f202eee6abb4fdf6a60a009c04bc640d83612a8c",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "opera": {
     "wingetId": "Opera.Opera",
-    "version": "137.0.6036.39",
+    "version": "142.0.6098.63",
     "type": "exe",
-    "url": "https://get.geo.opera.com/pub/opera/desktop/137.0.6036.39/win/Opera_137.0.6036.39_Setup_x64.exe",
-    "sha256": "95bdd5acc7c5ba4a59d6baa32ef649d2cf4c30de35f86a29ab99c4ba1ab9daab",
+    "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/win/Opera_142.0.6098.63_Setup_x64.exe",
+    "sha256": "c23c35d10b1b41713309a02b00fc8de4c4acef3a58891579cbdb81ef7b5bef2a",
     "silentArgs": "/silent /allusers=0",
     "args": "/allusers=0",
     "scope": "user"
+  },
+  "opera-gx": {
+    "wingetId": "Opera.OperaGX",
+    "version": "142.0.6098.68",
+    "type": "exe",
+    "url": "https://get.geo.opera.com/pub/opera_gx/142.0.6098.68/win/Opera_GX_142.0.6098.68_Setup_x64.exe",
+    "sha256": "ecd3bcca5431784ee1a7826a8a4fda0d3292b492c5cfe46880b3e043a2f4f9b9",
+    "silentArgs": "/silent /allusers=0",
+    "args": "/allusers=0",
+    "scope": "user"
+  },
+  "orcaslicer": {
+    "wingetId": "SoftFever.OrcaSlicer",
+    "version": "2.5.5",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "osu": {
+    "wingetId": "ppy.osu",
+    "version": "2026.1215.0-lazer",
+    "type": "exe",
+    "url": "https://github.com/ppy/osu/releases/download/2026.1215.0-lazer/install.exe",
+    "sha256": "4a543e9640ac30a22659131f3064b978750d89d0fc1ba45fb7059bf02c622c35",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "owncloud": {
+    "wingetId": "ownCloud.ownCloudDesktop",
+    "version": "6.0.3.18040",
+    "type": "wix",
+    "url": "https://download.owncloud.com/desktop/ownCloud/stable/6.0.3.18040/win/ownCloud-6.0.3.18040.x64.msi",
+    "sha256": "474d390f144ca91aab550a9d3e83291690401310432bbde28f1d1c4f1480ff45",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine",
+    "successCodes": [
+      3010
+    ]
+  },
+  "paint-net": {
+    "wingetId": "dotPDN.PaintDotNet",
+    "version": "5.2.1",
+    "type": "zip",
+    "direct": false
   },
   "parsec": {
     "wingetId": "Parsec.Parsec",
@@ -626,78 +1930,206 @@
     "args": "/currentuser",
     "scope": "user"
   },
+  "pcsx2": {
+    "wingetId": "PCSX2Team.PCSX2",
+    "version": "2.8.2",
+    "type": "inno",
+    "direct": false
+  },
+  "pdf24": {
+    "wingetId": "geeksoftwareGmbH.PDF24Creator",
+    "version": "11.36.1",
+    "type": "wix",
+    "url": "https://download.pdf24.org/pdf24-creator-11.36.1-x64.msi",
+    "sha256": "1ac000e030e8a2dcd56e3f23a905c3b3ffdee18d1a0187472013e3d6eecb5622",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "pdfsam": {
+    "wingetId": "PDFsam.PDFsam",
+    "version": "6.0.11.0",
+    "type": "wix",
+    "url": "https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-windows-x64.msi",
+    "sha256": "0367f3afeeeea4b61750c06ded90b9df7059d3cd85b4d457e01cf9cf14689730",
+    "silentArgs": "/quiet /norestart SKIPTHANKSPAGE=Yes",
+    "scope": "machine"
+  },
+  "peazip": {
+    "wingetId": "Giorgiotani.Peazip",
+    "version": "11.5.0",
+    "type": "inno",
+    "url": "https://github.com/peazip/PeaZip/releases/download/11.5.0/peazip-11.5.0.WIN64.exe",
+    "sha256": "78aeff4d2c918a6762fb02df70ae3adfa1d26bee35c179b2c8092daa154a3ce3",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
   "pgadmin": {
     "wingetId": "PostgreSQL.pgAdmin",
-    "version": "9.18",
+    "version": "9.20",
     "type": "inno",
-    "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.18/windows/pgadmin4-9.18-x64.exe",
-    "sha256": "ca82b9a07007308a70a9af55192f5ca826c9ce839fe716cea465e2cfc4529245",
+    "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/windows/pgadmin4-9.20-x64.exe",
+    "sha256": "071db711661425197c3068e946fa51527b02d0868517b2f4bb02d6ef94c32ffe",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
     "args": "/CURRENTUSER",
     "scope": "user"
   },
+  "phpstorm": {
+    "wingetId": "JetBrains.PhpStorm",
+    "version": "2026.3.2",
+    "type": "nullsoft",
+    "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.2.exe",
+    "sha256": "fadf03d9ad1899e9b923b9a2fba8ad632856aef9c1342a7ba3d7b1ffd473cd9c",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "picard": {
+    "wingetId": "MusicBrainz.Picard",
+    "version": "3.0.6",
+    "type": "nullsoft",
+    "url": "https://data.musicbrainz.org/pub/musicbrainz/picard/picard-setup-3.0.6.exe",
+    "sha256": "fda9c393df094fb65b8224ca668f5f437460985a9d23706ff85ba83116c285d6",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
   "pinta": {
     "wingetId": "Pinta.Pinta",
-    "version": "3.0.5",
+    "version": "3.1.2",
     "type": "inno",
-    "url": "https://github.com/PintaProject/Pinta/releases/download/3.0.5/Pinta.exe",
-    "sha256": "74017975bbf12480994217d13e8a7bde05fc26ec3bb3bd39ee7f0de3c3c4cd46",
-    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+    "url": "https://github.com/PintaProject/Pinta/releases/download/3.1.2/Pinta-x86_64.exe",
+    "sha256": "6c5c9252716a0a6860a25b3184a171045e8d4fca7b15ff3beb635bbe48bb16f6",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
   },
   "playnite": {
     "wingetId": "Playnite.Playnite",
-    "version": "10.58",
+    "version": "10.68",
     "type": "inno",
-    "url": "https://github.com/JosefNemec/Playnite/releases/download/10.58/Playnite1058.exe",
-    "sha256": "acf8bf9c50b8dc8552cee43f348ae5c171ae5219fbad6a916ed3b01e3e9335d7",
+    "url": "https://github.com/JosefNemec/Playnite/releases/download/10.68/Playnite1068.exe",
+    "sha256": "2e54fb4ab529206df23bcbb869fb6f69d5c00277c76555ef486e6a73967b6d76",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NORESTART",
     "args": "/NORESTART",
     "scope": "user"
   },
+  "plex": {
+    "wingetId": "Plex.Plex",
+    "version": "1.115.0",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "podman-desktop": {
+    "wingetId": "RedHat.Podman-Desktop",
+    "version": "1.31.0",
+    "type": "nullsoft",
+    "url": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-setup-x64.exe",
+    "sha256": "ede10a7e779c166bc7332ca790c82e17e2a74a249c40dedee145700d547254b1",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
   "postgresql": {
     "wingetId": "PostgreSQL.PostgreSQL.17",
-    "version": "17.11-5",
+    "version": "17.12-4",
     "type": "exe",
-    "url": "https://get.enterprisedb.com/postgresql/postgresql-17.11-5-windows-x64.exe",
-    "sha256": "612c7f5400a003aaffa0372cb273eed52278f93c680ab911eb9cb2229e329072",
+    "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-4-windows-x64.exe",
+    "sha256": "26f260324a9e78330f8d7b2d5cac2e2aab32c6662cf38a9f11bb78f1e20315e2",
     "silentArgs": "--mode unattended --unattendedmodeui none",
     "scope": "machine"
   },
   "postman": {
     "wingetId": "Postman.Postman",
-    "version": "12.32.0",
+    "version": "12.42.3",
     "type": "exe",
-    "url": "https://dl.pstmn.io/download/version/12.32.0/windows_64",
-    "sha256": "eb56eebfdd0104a1c579cdeac22f99cd11049b5a7cf36c79f6d26a310d56def7",
+    "url": "https://dl.pstmn.io/download/version/12.42.3/windows_64",
+    "sha256": "828769e434ba9c6a0bd3d378a2fb7a09bd885d6f811d9ed0057b056b853d564a",
     "silentArgs": "--silent",
     "scope": "user"
   },
+  "potplayer": {
+    "wingetId": "Daum.PotPlayer",
+    "version": "26.10.21.0",
+    "type": "nullsoft",
+    "url": "https://t1.daumcdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup64.exe",
+    "sha256": "71374ce7f60136b8e8dd1618f736d37ccbefcc5875feb33650f9f8de0bba87e8",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
   "powershell": {
     "wingetId": "Microsoft.PowerShell",
-    "version": "7.6.6.0",
-    "type": "wix",
-    "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.6/PowerShell-7.6.6-win-x64.msi",
-    "sha256": "958838ff55091e1c8705d89efed0cc7e8245a3a6ef6c0ccfae20015227108ad8",
-    "silentArgs": "/quiet /norestart",
-    "scope": "machine"
+    "version": "7.7.1.0",
+    "type": "msix",
+    "direct": false
   },
   "powertoys": {
     "wingetId": "Microsoft.PowerToys",
-    "version": "0.101.2362.0",
+    "version": "0.103.3551",
     "type": "burn",
-    "url": "https://github.com/microsoft/PowerToys/releases/download/v0.101.2362.0/PowerToysUserSetup-0.101.2362.0-x64.exe",
-    "sha256": "d56fa7130fa68afe553068c15a59a6b24c8dbcc9a0989a43ef0fc5a373230de3",
+    "url": "https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551.0-x64.exe",
+    "sha256": "fa51b2c2760458a2d699c0d80dd3d5024368986c26cdcb00981717f14ded8c60",
     "silentArgs": "/quiet /norestart",
     "scope": "user"
   },
+  "ppsspp": {
+    "wingetId": "PPSSPPTeam.PPSSPP",
+    "version": "2.0.2",
+    "type": "inno",
+    "url": "https://www.ppsspp.org/files/2_0_2/PPSSPPSetup.exe",
+    "sha256": "4c4852d96f7b615467998598bc1a4d6ebb2ae64b343e3b3dd39c9fa2e3f9d316",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
   "prism-launcher": {
     "wingetId": "PrismLauncher.PrismLauncher",
-    "version": "11.1.1",
+    "version": "12.0.0",
     "type": "nullsoft",
-    "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/11.1.1/PrismLauncher-Windows-MSVC-Setup-11.1.1.exe",
-    "sha256": "aaf1f371a41d530785b679e3a2e1141dceec98651fc35d56dc0842b2740280ae",
+    "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-Windows-MSVC-Setup-12.0.0.exe",
+    "sha256": "13ec8066b9ac3f05d6a9ed75dbc7614df9153d925a9e2dee2e2a7f9789eb32a1",
     "silentArgs": "/S",
     "scope": "user"
+  },
+  "process-explorer": {
+    "wingetId": "Microsoft.Sysinternals.ProcessExplorer",
+    "version": "17.21",
+    "type": "zip",
+    "direct": false
+  },
+  "process-monitor": {
+    "wingetId": "Microsoft.Sysinternals.ProcessMonitor",
+    "version": "4.21",
+    "type": "zip",
+    "direct": false
+  },
+  "proton-drive": {
+    "wingetId": "Proton.ProtonDrive",
+    "version": "3.2.0",
+    "type": "burn",
+    "url": "https://proton.me/download/drive/windows/3.2.0/x64/Proton%20Drive%20Setup%203.2.0.exe",
+    "sha256": "f6689275d42fa2cba698b8134275b49eb35c5603618e04ee972655528074eaba",
+    "silentArgs": "/quiet /norestart",
+    "scope": "user"
+  },
+  "proton-pass": {
+    "wingetId": "Proton.ProtonPass",
+    "version": "1.46.0",
+    "type": "msix",
+    "direct": false
+  },
+  "proton-vpn": {
+    "wingetId": "Proton.ProtonVPN",
+    "version": "5.1.10",
+    "type": "inno",
+    "url": "https://vpn.protondownload.com/download/ProtonVPN_v5.1.10_x64.exe",
+    "sha256": "67ee2e03322abc313430c0aeb2702db5ab09b070cd7e97c4636b44523589cf56",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "prusaslicer": {
+    "wingetId": "Prusa3D.PrusaSlicer",
+    "version": "2.9.8",
+    "type": "inno",
+    "url": "https://github.com/prusa3d/PrusaSlicer/releases/download/version_2.9.8/PrusaSlicer-2.9.8-setup.exe",
+    "sha256": "e1da057ac040c6496d265605e280e41001b0aaeb25b473eba5da8a132cf0e466",
+    "silentArgs": "/VERYSILENT",
+    "scope": "machine"
   },
   "putty": {
     "wingetId": "PuTTY.PuTTY",
@@ -729,84 +2161,340 @@
   },
   "qbittorrent": {
     "wingetId": "qBittorrent.qBittorrent",
-    "version": "5.2.4",
+    "version": "5.3.2",
     "type": "nullsoft",
-    "url": "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32/qbittorrent-5.2.4/qbittorrent_5.2.4_x64_setup.exe/download",
-    "sha256": "ef6efe581d80efeb0a77df281d93f93021fbdcc48e4d8f7b341dc864f53c30dd",
+    "url": "https://github.com/qbittorrent/qBittorrent/releases/download/release-5.3.2/qbittorrent_5.3.2_x64_setup.exe",
+    "sha256": "be11da32eeaedba833c0c05a01f763f0528c41afd020addfdf0f5c9b8d2f0984",
     "silentArgs": "/S",
     "scope": "machine"
   },
+  "qgis": {
+    "wingetId": "OSGeo.QGIS",
+    "version": "4.4.0",
+    "type": "wix",
+    "url": "https://qgis.org/downloads/QGIS-OSGeo4W-4.4.0-1.msi",
+    "sha256": "9b7bc196b1f67f82af27c6ec2592c3d71306f7fd4e2091a1642c26f01e13b8c5",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "quicklook": {
+    "wingetId": "QL-Win.QuickLook",
+    "version": "4.6.0",
+    "type": "wix",
+    "url": "https://github.com/QL-Win/QuickLook/releases/download/4.6.0/QuickLook-4.6.0.msi",
+    "sha256": "cce9ce043addff4c3c2d74a3a0a4524fb884d41c32ff7c870739b6495ce52db5",
+    "silentArgs": "/quiet /norestart",
+    "scope": "user"
+  },
+  "quickshare": {
+    "wingetId": "Google.QuickShare",
+    "version": "1.0.2757.0",
+    "type": "wix",
+    "url": "https://dl.google.com/release2/Nearby/adxmodzecvn47pv26t6p7cldf2ja_1.0.2757.0/better_together.msi",
+    "sha256": "9b1c6f99fa9e317622a969f5a25e4187263be26891ad849daa58e254279574b1",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "r-lang": {
+    "wingetId": "RProject.R",
+    "version": "4.6.2",
+    "type": "inno",
+    "url": "https://cloud.r-project.org/bin/windows/base/old/4.6.2/R-4.6.2-win.exe",
+    "sha256": "b0b0053baa1963b6d8a28c9642d50107ef9ce2f41c8b9a90e952846c8918b38a",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "rainmeter": {
+    "wingetId": "Rainmeter.Rainmeter",
+    "version": "5.0.3.5430",
+    "type": "nullsoft",
+    "url": "https://github.com/rainmeter/rainmeter/releases/download/v5.0.3.5430/Rainmeter-5.0.3.exe",
+    "sha256": "345e43af764ce81d743894d0e9f6e618810cf4cd4b3879ec44f77268e7b42a5f",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "rawtherapee": {
+    "wingetId": "RawTherapee.RawTherapee",
+    "version": "5.13",
+    "type": "inno",
+    "url": "https://github.com/RawTherapee/RawTherapee/releases/download/5.13/RawTherapee_5.13_win64_x86_64_release.exe",
+    "sha256": "d27df7ebde717c5efa114338a4b1cf1c426a439e5a1a92e142e87868cbe45383",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "rclone": {
+    "wingetId": "Rclone.Rclone",
+    "version": "1.76.1",
+    "type": "zip",
+    "direct": false
+  },
+  "realvnc-viewer": {
+    "wingetId": "RealVNC.VNCViewer",
+    "version": "7.15.1.18",
+    "type": "zip",
+    "direct": false
+  },
+  "reaper": {
+    "wingetId": "Cockos.REAPER",
+    "version": "7.86",
+    "type": "exe",
+    "url": "https://www.reaper.fm/files/7.x/reaper786_x64-install.exe",
+    "sha256": "02af50cc5c5417b92efde1e8fbdb4f37564e8545c3da409782ecbe7c0e90df76",
+    "silentArgs": "/S",
+    "scope": "machine",
+    "successCodes": [
+      1223
+    ]
+  },
+  "redis-insight": {
+    "wingetId": "RedisInsight.RedisInsight",
+    "version": "3.4.2",
+    "type": "nullsoft",
+    "url": "https://github.com/redis/RedisInsight/releases/download/3.4.2/Redis-Insight-win-installer.exe",
+    "sha256": "ae5eeea495c69e7476972f4b9998ded21d31d05e76197dd72cba765fb0032f36",
+    "silentArgs": "/S"
+  },
+  "retroarch": {
+    "wingetId": "Libretro.RetroArch",
+    "version": "1.22.2",
+    "type": "nullsoft",
+    "url": "https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch-Win64-setup.exe",
+    "sha256": "bb2b95329542d98d951bb381c0dd57e803d846242878895f12d374b87201c1c9",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "revo-uninstaller": {
+    "wingetId": "RevoUninstaller.RevoUninstaller",
+    "version": "2.7.5",
+    "type": "inno",
+    "url": "https://revouninstaller.b-cdn.net/ruf275/revosetup.exe",
+    "sha256": "52aee6dfef718e36e0081ee05e0e9e0f7acc0a7829d59c998fae239ebdf8ae08",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "rider": {
+    "wingetId": "JetBrains.Rider",
+    "version": "2026.3.2",
+    "type": "nullsoft",
+    "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.exe",
+    "sha256": "7b5ae0783970e61f8b983930e8a5dcc485b47b9f188e9def822dafbe5989b6c6",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "ripgrep": {
+    "wingetId": "BurntSushi.ripgrep.MSVC",
+    "version": "16.0.0",
+    "type": "zip",
+    "direct": false
+  },
   "roblox": {
     "wingetId": "Roblox.Roblox",
-    "version": "0.726",
-    "type": "exe",
-    "url": "https://setup.rbxcdn.com/version-8884371d30284041-RobloxPlayerInstaller.exe",
-    "sha256": "22858fa38591e6f06b10adff0a994b624c8c45b1ff8cc9f349adcdaaf2cbef7b",
-    "silentArgs": "-install -silent"
+    "version": "0.747",
+    "type": "portable",
+    "direct": false
+  },
+  "rocket-chat": {
+    "wingetId": "RocketChat.RocketChat",
+    "version": "4.20.0",
+    "type": "nullsoft",
+    "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.20.0/rocketchat-4.20.0-win-x64.exe",
+    "sha256": "7b7bf52187ad25a6eb9f682fb2caf704a3024b641acef1d0f66d518513e3ee08",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
   },
   "rockstar": {
     "wingetId": "RockstarGames.Launcher",
-    "version": "1.0.109.3031",
+    "version": "1.0.111.3202",
     "type": "exe",
-    "url": "https://gamedownloads.rockstargames.com/public/installer/Rockstar-Games-Launcher.exe",
-    "sha256": "321886457b7e4ab727a27671c17a815684a3943579eedf7e2248a3b9f0973746",
-    "silentArgs": "/s /f"
+    "direct": false
+  },
+  "rpi-imager": {
+    "wingetId": "RaspberryPiFoundation.RaspberryPiImager",
+    "version": "2.1.0",
+    "type": "inno",
+    "url": "https://github.com/raspberrypi/rpi-imager/releases/download/v2.1.0/imager_2.1.0.exe",
+    "sha256": "4833209595c89ef260ab20b2d5d61a5d06db97c6da20b1bded893318f80bdf95",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "rstudio": {
+    "wingetId": "Posit.RStudio",
+    "version": "2026.12.1+304",
+    "type": "nullsoft",
+    "direct": false
   },
   "rufus": {
     "wingetId": "Rufus.Rufus",
-    "version": "4.15",
+    "version": "4.16",
     "type": "portable",
     "direct": false
   },
   "rust": {
-    "wingetId": "Rustlang.Rust.MSVC",
-    "version": "1.99.0",
-    "type": "wix",
-    "url": "https://static.rust-lang.org/dist/rust-1.99.0-x86_64-pc-windows-msvc.msi",
-    "sha256": "0ccecc0d77722cf4ab3288ecdcf541530bec129b530f91618cbdd9e3a0dbe7fd",
-    "silentArgs": "/quiet /norestart"
+    "wingetId": "Rustlang.Rustup",
+    "version": "1.29.3",
+    "type": "exe",
+    "url": "https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-pc-windows-msvc/rustup-init.exe",
+    "sha256": "38027d51d69a5d05493627a0634dbea52d6cd793c8f072d2373d3f4163eec7db",
+    "silentArgs": "-y -q"
   },
   "rustdesk": {
     "provider": "chocolatey",
     "packageId": "rustdesk"
   },
+  "sandboxie-plus": {
+    "wingetId": "Sandboxie.Plus",
+    "version": "1.19.2",
+    "type": "inno",
+    "url": "https://github.com/sandboxie-plus/Sandboxie/releases/download/v1.19.2/Sandboxie-Plus-x64-v1.19.2.exe",
+    "sha256": "5ae95088171a4b57fc0263add36a576e3218abc2ab2e93197d82b84f2892773d",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS",
+    "args": "/ALLUSERS",
+    "scope": "machine"
+  },
+  "scratch": {
+    "wingetId": "MITMediaLab.Scratch.3",
+    "version": "3.32.1",
+    "type": "nullsoft",
+    "url": "https://downloads.scratch.mit.edu/desktop/Scratch%203.32.1%20Setup.exe",
+    "sha256": "7099efbcf059f880c4f48a5b2238f6f30482a8e75d0aa0c5424dda95f4a61924",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
+  "screentogif": {
+    "wingetId": "NickeManarin.ScreenToGif",
+    "version": "2.43.2",
+    "type": "wix",
+    "url": "https://github.com/NickeManarin/ScreenToGif/releases/download/2.43.2/ScreenToGif.2.43.2.Setup.x64.msi",
+    "sha256": "b494e929ac250d0e09cf2803cd172cc5580d9c35df179b022b451304a06df4a7",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "scribus": {
+    "wingetId": "Scribus.Scribus",
+    "version": "1.6.6",
+    "type": "nullsoft",
+    "url": "https://sourceforge.net/projects/scribus/files/scribus/1.6.6/scribus-1.6.6-windows-x64.exe/download",
+    "sha256": "4c7313da22b8daa025dab0a2d57e82e8b1827c8a46a02db1d4e78b6037b40264",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "seafile": {
+    "wingetId": "Seafile.Seafile",
+    "version": "9.0.22",
+    "type": "wix",
+    "url": "https://sos-ch-dk-2.exo.io/seafile-downloads/seafile-9.0.22-en.msi",
+    "sha256": "03bea055d061cf2d764fac82279b5cfb66e0a14b56beff314f1b3b189eddc5ad",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
   "sharex": {
     "wingetId": "ShareX.ShareX",
-    "version": "21.0.0",
+    "version": "22.5.0",
     "type": "inno",
-    "url": "https://github.com/ShareX/ShareX/releases/download/v21.0.0/ShareX-21.0.0-setup-x64.exe",
-    "sha256": "f213aca04d30e0e2dc7c43bc79acae8622be291cee6014a90962ed87ea5f10cc",
+    "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+    "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NORUN",
     "args": "/NORUN",
     "scope": "user"
   },
   "shotcut": {
     "wingetId": "Meltytech.Shotcut",
-    "version": "26.9.27",
+    "version": "26.11.15",
     "type": "inno",
-    "url": "https://github.com/mltframework/shotcut/releases/download/v26.9.27/shotcut-win64-26.9.27.exe",
-    "sha256": "77e1ee1f713d92bdbaff23266f416e33cde3d367f7ef518b1841ddc961d05af9",
+    "url": "https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-win64-26.11.15.exe",
+    "sha256": "52bfec1d9486e7e18e61898a5baddd8cb96476ab8ec95f7342506e1ddf58df4c",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
     "args": "/CURRENTUSER",
     "scope": "user"
   },
+  "signal": {
+    "wingetId": "OpenWhisperSystems.Signal",
+    "version": "8.39.3",
+    "type": "nullsoft",
+    "url": "https://updates.signal.org/desktop/signal-desktop-win-8.39.3.exe",
+    "sha256": "bbf3fade5baabc570c6285cbebcd5c1e54459affa9ef51fc92c0f6826d93b1da",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "simplenote": {
+    "wingetId": "Automattic.Simplenote",
+    "version": "2.27.3",
+    "type": "nullsoft",
+    "url": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.3/Simplenote-win-2.27.3-x64.exe",
+    "sha256": "62fcec32d8f62ae53eb6cc73828e6af1d82d98297e3e8d044a444eb256f35d5d",
+    "silentArgs": "/S"
+  },
   "slack": {
     "wingetId": "SlackTechnologies.Slack",
-    "version": "4.52.178",
+    "version": "4.53.304",
     "type": "exe",
-    "url": "https://downloads.slack-edge.com/desktop-releases/windows/x64/4.52.178/SlackSetup.exe",
-    "sha256": "edec34a6cd42a33da7556bac0ceb4046ae9e37ac0b1a4ae83a1b321c381ee062",
+    "url": "https://downloads.slack-edge.com/desktop-releases/windows/x64/4.53.304/SlackSetup.exe",
+    "sha256": "b8c881c92bd1881848dbbd8f09a3cf7198bbef4bce3f1f57354e6fc5517f940d",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "sourcetree": {
+    "wingetId": "Atlassian.Sourcetree",
+    "version": "3.4.33",
+    "type": "exe",
+    "url": "https://product-downloads.atlassian.com/software/sourcetree/windows/ga/SourceTreeSetup-3.4.33.exe",
+    "sha256": "5d31605b0ad83ae5d3a8736326fa485594c4f623686bc1c8a5e37ae1b24e2d80",
     "silentArgs": "--silent",
     "scope": "user"
   },
   "spotify": {
     "wingetId": "Spotify.Spotify",
-    "version": "1.3.4.258.gc60b10b0946a",
+    "version": "1.3.14.3042.gfdd7fef95d9f",
     "type": "exe",
     "url": "https://download.scdn.co/SpotifyFullSetupX64.exe",
-    "sha256": "5d7cd1780218fde3de9888b2e7b95398de6d155228f8382961d6dbf14c2a20b0",
+    "sha256": "ceba3041c2748dfcf8849b24ea619c85f07082c2cf354429e6a3bc2b6869696d",
     "silentArgs": "/silent /skip-app-launch",
     "scope": "user"
+  },
+  "sqlite": {
+    "wingetId": "SQLite.SQLite",
+    "version": "3.55.0",
+    "type": "zip",
+    "direct": false
+  },
+  "sqlite-studio": {
+    "wingetId": "PawelSalawa.SQLiteStudio",
+    "version": "3.4.21",
+    "type": "exe",
+    "url": "https://github.com/pawelsalawa/sqlitestudio/releases/download/3.4.21/SQLiteStudio-3.4.21-windows-x64-installer.exe",
+    "sha256": "a918515492592e1404a2d5a82da5725d968ad1f6d78d384e788dcf33bd7e3392",
+    "silentArgs": "--mode unattended --unattendedmodeui none --install_for all",
+    "args": "--install_for all",
+    "scope": "machine"
+  },
+  "ssms": {
+    "wingetId": "Microsoft.SQLServerManagementStudio",
+    "version": "20.2.1",
+    "type": "burn",
+    "url": "https://download.microsoft.com/download/7519f0ff-997c-4f36-b5aa-9a51d47dd34c/SSMS-Setup-RUS.exe",
+    "sha256": "a99d099c45090a733d0462eeee1836918c26e08c5b91c9617e519d325b35b03f",
+    "silentArgs": "/quiet /norestart /norestart",
+    "args": "/norestart",
+    "scope": "machine"
+  },
+  "standard-notes": {
+    "wingetId": "StandardNotes.StandardNotes",
+    "version": "3.203.0",
+    "type": "nullsoft",
+    "url": "https://github.com/standardnotes/app/releases/download/@standardnotes/desktop@3.203.0/standard-notes-3.203.0-win-x64.exe",
+    "sha256": "2859c9bb9027c6800bd3c882770ef2fb1a172310481c4e9bc11d0d94f3ddc142",
+    "silentArgs": "/S"
+  },
+  "starship": {
+    "wingetId": "Starship.Starship",
+    "version": "1.28.1",
+    "type": "wix",
+    "url": "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-pc-windows-msvc.msi",
+    "sha256": "32ac4690fceee61cb7d8e66232d6f8d8cc11fde13e26443fc291729cff371bc9",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
   },
   "steam": {
     "wingetId": "Valve.Steam",
@@ -814,6 +2502,25 @@
     "type": "nullsoft",
     "url": "https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe",
     "sha256": "7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "stellarium": {
+    "wingetId": "Stellarium.Stellarium",
+    "version": "26.3",
+    "type": "inno",
+    "url": "https://github.com/Stellarium/stellarium/releases/download/v26.3/stellarium-26.3-qt6-win64.exe",
+    "sha256": "06d0444e02bca3ad9703e08a641270576c1df581088eb3e7549870887e039cd8",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "streamlabs": {
+    "wingetId": "Streamlabs.Streamlabs",
+    "version": "1.22.6",
+    "type": "nullsoft",
+    "url": "https://slobs-cdn.streamlabs.com/Streamlabs+Desktop+Setup+1.22.6.exe",
+    "sha256": "92ba1371ed649e1a9b2eb7c1aea2ac27d7b56dd2d45d4748cb998be5b5c47080",
     "silentArgs": "/S",
     "scope": "machine"
   },
@@ -826,6 +2533,12 @@
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "machine"
   },
+  "subtitleedit": {
+    "wingetId": "Nikse.SubtitleEdit",
+    "version": "5.5.0.0",
+    "type": "inno",
+    "direct": false
+  },
   "sumatra": {
     "wingetId": "SumatraPDF.SumatraPDF",
     "version": "3.6.1",
@@ -836,6 +2549,38 @@
     "args": "-install -with-preview",
     "scope": "user"
   },
+  "sunshine": {
+    "wingetId": "LizardByte.Sunshine",
+    "version": "2026.914.233613",
+    "type": "wix",
+    "url": "https://github.com/LizardByte/Sunshine/releases/download/v2026.914.233613/Sunshine-Windows-AMD64-installer.msi",
+    "sha256": "1d7fed8beecd5889dc7ff14cf9f42d6d38f37c3066c13c6c2a5f4e91847e0ccf",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "supertuxkart": {
+    "wingetId": "SuperTuxKart.SuperTuxKart",
+    "version": "1.5",
+    "type": "nullsoft",
+    "url": "https://github.com/supertuxkart/stk-code/releases/download/1.5/SuperTuxKart-1.5-installer-x86_64.exe",
+    "sha256": "a1260ebb73dd9da13ec3e37f526f29e494b3b66c00c05fd70767b30a4497d95e",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "sweethome3d": {
+    "wingetId": "eTeks.SweetHome3D",
+    "version": "7.5",
+    "type": "inno",
+    "url": "https://sourceforge.net/projects/sweethome3d/files/SweetHome3D/SweetHome3D-7.5/SweetHome3D-7.5-windows.exe/download",
+    "sha256": "bfc91a3cfe2bfbeecbbbbcf32e1e85d75bf2a9d32fe36e5d621bdf40cb801e5c",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+  },
+  "syncthing": {
+    "wingetId": "Syncthing.Syncthing",
+    "version": "2.2.0",
+    "type": "zip",
+    "direct": false
+  },
   "system-informer": {
     "wingetId": "WinsiderSS.SystemInformer",
     "version": "4.0.26241.138",
@@ -845,18 +2590,28 @@
     "silentArgs": "-install -silent",
     "scope": "machine"
   },
+  "tabby": {
+    "wingetId": "Eugeny.Tabby",
+    "version": "1.0.238",
+    "type": "nullsoft",
+    "url": "https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-setup-x64.exe",
+    "sha256": "55d15ddd2ed4307d13359a5f9f79ea0728cead4c5c723d4a5029715ccfb7886b",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
   "tailscale": {
     "wingetId": "Tailscale.Tailscale",
-    "version": "1.104.1",
+    "version": "1.106.6",
     "type": "burn",
-    "url": "https://pkgs.tailscale.com/stable/tailscale-setup-full-1.104.1.exe",
-    "sha256": "ada83c21ab64bd3658042c8bc6f0bb9846f29937eb37fa1291c6c841999f9cb1",
+    "url": "https://pkgs.tailscale.com/stable/tailscale-setup-full-1.106.6.exe",
+    "sha256": "ab034eff1f5b85f0d0ef884de7e9607178533e5d850207e77e2b4dbedfceb987",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "teams": {
     "wingetId": "Microsoft.Teams",
-    "version": "26198.304.4946.9672",
+    "version": "26334.1708.5530.6563",
     "type": "msix",
     "direct": false
   },
@@ -872,39 +2627,149 @@
   },
   "teamviewer": {
     "wingetId": "TeamViewer.TeamViewer",
-    "version": "15.82.6",
+    "version": "15.85.6",
     "type": "nullsoft",
-    "url": "https://download.teamviewer.com/download/version_15x/TeamViewer_Setup_x64_15.82.6.exe",
-    "sha256": "24625b7445d456a13880bf52bfb8ae3ffe8a1cd5ec6d12a8415a15552d79de7a",
+    "url": "https://download.teamviewer.com/download/version_15x/TeamViewer_Setup_x64_15.85.6.exe",
+    "sha256": "353bb12254940aba1f17408b828827f8eecf4c20651d79aec7df01ebda4dc9b4",
     "silentArgs": "/S",
     "scope": "machine"
   },
   "telegram": {
     "wingetId": "Telegram.TelegramDesktop",
-    "version": "7.3.1",
+    "version": "7.5.4",
     "type": "inno",
-    "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.3.1/td-setup-win-x64-7.3.1.exe",
-    "sha256": "d5534936dcb8913c250b9e0bc14ee438feaf9ce3b5e076ba771b4211645acc81",
+    "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-win-x64-7.5.4.exe",
+    "sha256": "ce0c2129bb1479eeb00ebe54e2c1a5a4aa0b07aeb64372a168b75e93803a3266",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "user"
   },
   "temurin-jdk": {
-    "wingetId": "EclipseAdoptium.Temurin.17.JDK",
-    "version": "17.0.20.101",
+    "wingetId": "EclipseAdoptium.Temurin.21.JDK",
+    "version": "21.0.13.102",
     "type": "wix",
-    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1+1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.msi",
-    "sha256": "a6013774c5e4a34951e11c1997d8b4641d2de7736d3eac839231f4266bd1116f",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1+2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.msi",
+    "sha256": "24742e4539f122f0427e33b195c96c93a5369da1f5da95f642825ce3813ff815",
     "silentArgs": "/quiet /norestart ADDLOCAL=ALL",
     "args": "ADDLOCAL=ALL",
     "scope": "machine"
   },
+  "teracopy": {
+    "wingetId": "CodeSector.TeraCopy",
+    "version": "4.0.5",
+    "type": "exe",
+    "url": "https://codesector.com/files/teracopy4.0.5.exe",
+    "sha256": "22f050b51c80a344cbdaf368c7f6a9266efca4d95b5109d606466906a421ff7e",
+    "silentArgs": "/exenoupdates /exenoui /quiet /norestart",
+    "scope": "machine"
+  },
+  "termius": {
+    "wingetId": "Termius.Termius",
+    "version": "10.4.1",
+    "type": "nullsoft",
+    "url": "https://autoupdate.termius.com/windows/Install%20Termius.exe",
+    "sha256": "9ec2c3ef5903e73e8cd72d27569b25f8535b087f7cd2e8b726fa0e5985d84a49",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "terraform": {
+    "wingetId": "Hashicorp.Terraform",
+    "version": "1.17.3",
+    "type": "zip",
+    "direct": false
+  },
+  "texstudio": {
+    "wingetId": "TeXstudio.TeXstudio",
+    "version": "4.9.10",
+    "type": "nullsoft",
+    "url": "https://github.com/texstudio-org/texstudio/releases/download/4.9.10/texstudio-4.9.10-win-qt6-signed.exe",
+    "sha256": "77aabe169b366b7eda73f98eafda9236d078a5f184c010f618a00ca5d3dd049e",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
   "thunderbird": {
     "wingetId": "Mozilla.Thunderbird",
-    "version": "157.0.1",
+    "version": "162.0",
     "type": "nullsoft",
-    "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/157.0.1/win64/en-US/Thunderbird%20Setup%20157.0.1.exe",
-    "sha256": "dec7acc0e246c9bce3ab23e02fcc55543ea96526bb0a13f5ca8d33a09e904f35",
+    "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/win64/en-US/Thunderbird%20Setup%20162.0.exe",
+    "sha256": "11fb2870b6709bc25ed8042d05f1eaf66d918cf3cc305bb672d421b7b9e65264",
     "silentArgs": "/S /PreventRebootRequired=true",
+    "scope": "machine"
+  },
+  "ticktick": {
+    "wingetId": "Appest.TickTick",
+    "version": "8.2.8.0",
+    "type": "inno",
+    "url": "https://download.ticktick.app/download/win64/tick_win_setup_release_x64_8280.exe",
+    "sha256": "6ad8517d93ac675f1f1b866842d881ef56dffdf0e8b6507023f798975f534a05",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "machine"
+  },
+  "tidal": {
+    "wingetId": "TIDALMusicAS.TIDAL",
+    "version": "2.48.0",
+    "type": "exe",
+    "url": "https://download.tidal.com/desktop/TIDALSetup.exe",
+    "sha256": "e0f9fbc8ae6bc8012d7361478a3b8e8c9e4559efc9339fb4266ed13242cb6fe8",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "tightvnc": {
+    "wingetId": "GlavSoft.TightVNC",
+    "version": "2.8.91",
+    "type": "wix",
+    "url": "https://www.tightvnc.com/download/2.8.91/tightvnc-2.8.91-gpl-setup-64bit.msi",
+    "sha256": "1e62d0c6a61ea0cbe8427c1ed4a926e84c53b0da85bf97056bd2261a88ac8bf8",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "todoist": {
+    "wingetId": "Doist.Todoist",
+    "version": "9.37.0",
+    "type": "nullsoft",
+    "url": "https://electron-dl.todoist.net/windows/Todoist-win32-9.37.0-x64-latest.exe",
+    "sha256": "8cb5819687e213ff414ea65b6fa97e399e901570e59cd40d8401aabb356c3dcd",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "toggl": {
+    "wingetId": "Toggl.TogglTrack",
+    "version": "10.19.0",
+    "type": "exe",
+    "url": "https://toggl.com/track/toggl-desktop/downloads/windows/stable/TogglTrack-windows64.exe",
+    "sha256": "d87fc12650924fe5f2f0a8225169c7512471c2105f70b14dcf3cecd17c5dfd28",
+    "silentArgs": "--silent"
+  },
+  "tor-browser": {
+    "wingetId": "TorProject.TorBrowser",
+    "version": "16.0.4",
+    "type": "nullsoft",
+    "url": "https://archive.torproject.org/tor-package-archive/torbrowser/16.0.4/tor-browser-windows-x86_64-portable-16.0.4.exe",
+    "sha256": "ef457b65ffcaeff5f5b54ca8e9c0feaf69e225dc1c571f508c6bf31472982578",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "total-commander": {
+    "wingetId": "Ghisler.TotalCommander",
+    "version": "11.58.1",
+    "type": "exe",
+    "url": "https://totalcommander.ch/115801/tcmd115801x64.exe",
+    "sha256": "e1b86b14d473af6168b7328ea62268cce4b0da8b3a5582baaaf8653927d91f86",
+    "silentArgs": "/AH",
+    "scope": "user"
+  },
+  "translucenttb": {
+    "wingetId": "CharlesMilette.TranslucentTB",
+    "version": "2026.4.0.0",
+    "type": "msix",
+    "direct": false
+  },
+  "transmission": {
+    "wingetId": "Transmission.Transmission",
+    "version": "4.1.4",
+    "type": "wix",
+    "url": "https://github.com/transmission/transmission/releases/download/4.1.4/transmission-4.1.4-x64.msi",
+    "sha256": "cf51e5772f39a3ead3c8f763b689399b9b4b8b016a4c0ca68ab5d6c634be2e1c",
+    "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "treesize-free": {
@@ -917,47 +2782,116 @@
     "args": "/CURRENTUSER",
     "scope": "user"
   },
+  "trilium": {
+    "wingetId": "TriliumNext.Notes",
+    "version": "0.109.0",
+    "type": "exe",
+    "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-x64.exe",
+    "sha256": "ee69133a8072791bb41ac3b44432acc1a9aaf141b8758ab6c0c90dbdb43c233c",
+    "silentArgs": "--silent",
+    "scope": "user"
+  },
+  "tuxpaint": {
+    "wingetId": "NewBreedSoftware.TuxPaint",
+    "version": "0.9.35",
+    "type": "inno",
+    "url": "https://sourceforge.net/projects/tuxpaint/files/tuxpaint/0.9.35/tuxpaint-0.9.35-windows-x86_64-installer.exe/download",
+    "sha256": "9ab1bd1f9244cf2b1557b587e873b2c22fca586c16883b061e60998f5983a67d",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
+    "args": "/CURRENTUSER",
+    "scope": "user"
+  },
+  "twinkle-tray": {
+    "wingetId": "xanderfrangos.twinkletray",
+    "version": "1.17.2",
+    "type": "nullsoft",
+    "url": "https://github.com/xanderfrangos/twinkle-tray/releases/download/v1.17.2/Twinkle.Tray.v1.17.2.exe",
+    "sha256": "04714c95945304e2dbb92e587cf062667ef653efa19f9c28db2c80225aa08136",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
   "ubisoft-connect": {
     "wingetId": "Ubisoft.Connect",
-    "version": "174.1.0.13380",
+    "version": "175.4.0.13459",
     "type": "nullsoft",
     "url": "https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe",
-    "sha256": "3cba64c512523f58579f83c10c30d55004ef59a7f926a67903fe1fa5ddf2539a",
+    "sha256": "b8ea1cad19af2d73501d0e6cd808065003d327b99a6adf7496dee787ba6c9ddb",
     "silentArgs": "/S",
     "scope": "machine"
   },
+  "unity-hub": {
+    "wingetId": "Unity.UnityHub",
+    "version": "4.0.4.65535",
+    "type": "nullsoft",
+    "url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.4/UnityHubSetup-4.0.4-x64-msix-converter.exe",
+    "sha256": "9ffe38308384af0e91968cabef4057b7830fc12b1ac557d4282d2f392e67faf4",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "upscayl": {
+    "wingetId": "Upscayl.Upscayl",
+    "version": "2.15.0",
+    "type": "nullsoft",
+    "url": "https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-win.exe",
+    "sha256": "5dd7f58abafae2907fede489324a074cb6959a93c5714f3d0609650ab942ff3c",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "uv": {
+    "wingetId": "astral-sh.uv",
+    "version": "0.14.0",
+    "type": "zip",
+    "direct": false
+  },
+  "ventoy": {
+    "wingetId": "Ventoy.Ventoy",
+    "version": "1.1.18",
+    "type": "zip",
+    "direct": false
+  },
   "veracrypt": {
     "wingetId": "IDRIX.VeraCrypt",
-    "version": "1.26.29",
+    "version": "1.26.31",
     "type": "wix",
-    "url": "https://launchpad.net/veracrypt/trunk/1.26.29/+download/VeraCrypt_Setup_x64_1.26.29.msi",
-    "sha256": "5ba6426983123cfb92bc1f09bd888fdbc0f53f300d0d9c5da52ce3aee8d474f0",
+    "url": "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.31/VeraCrypt_Setup_x64_1.26.31.msi",
+    "sha256": "6b0dbcc1d6910ec9f045689dd29172b4ae825b5fdcdae1a2d5f1e5b692782265",
     "silentArgs": "/qn ACCEPTLICENSE=YES /norestart",
     "args": "/norestart",
     "scope": "machine"
   },
+  "viber": {
+    "wingetId": "Rakuten.Viber",
+    "version": "29.11.0.0",
+    "type": "wix",
+    "url": "https://download.cdn.viber.com/desktop/windows/29.11.0/ViberSetup.msi",
+    "sha256": "83e66cf4c681b690dcbd2952148e15122eed07e9a56eef606d5b18604fb15d8b",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
   "virtualbox": {
     "wingetId": "Oracle.VirtualBox",
-    "version": "7.2.20",
+    "version": "7.2.24",
     "type": "exe",
-    "url": "https://download.virtualbox.org/virtualbox/7.2.20/VirtualBox-7.2.20-175154-Win.exe",
-    "sha256": "a81777d2b36380ce042a29e9c554cf032eb46a793f62e3cc82e7411e535c2c26",
-    "silentArgs": "--silent -msiparams REBOOT=ReallySuppress",
-    "args": "-msiparams REBOOT=ReallySuppress",
-    "scope": "machine",
-    "successCodes": [
-      3010
-    ]
+    "direct": false
   },
   "vivaldi": {
     "wingetId": "Vivaldi.Vivaldi",
-    "version": "8.2.4133.84",
+    "version": "8.3.4191.64",
     "type": "exe",
-    "url": "https://downloads.vivaldi.com/stable/Vivaldi.8.2.4133.84.x64.exe",
-    "sha256": "5da83090d30ab69243e68588ba79acd20c2276fa3e26976e32801c22ff42c89d",
+    "url": "https://downloads.vivaldi.com/stable/Vivaldi.8.3.4191.64.x64.exe",
+    "sha256": "952e1563de5f34b1769d0516a85c4708c73b5eec4e64b5a793370031f7d4ba1f",
     "silentArgs": "--vivaldi-silent --do-not-launch-chrome",
     "args": "--do-not-launch-chrome",
     "scope": "user"
+  },
+  "vk-workspace": {
+    "wingetId": "VK.VKWorkspace",
+    "version": "26.4.70.152198",
+    "type": "wix",
+    "url": "https://hb.bizmrg.com/vkteams-www/win/x64/vkworkspace.msi",
+    "sha256": "5f4275d1eb0af47d05267d5200d9d36833913d94d462d1f476a77f9de289d4de",
+    "silentArgs": "/qn REBOOT=ReallySuppress",
+    "args": "REBOOT=ReallySuppress"
   },
   "vlc": {
     "wingetId": "VideoLAN.VLC",
@@ -970,48 +2904,123 @@
   },
   "vs2022": {
     "wingetId": "Microsoft.VisualStudio.2022.Community",
-    "version": "17.14.41",
+    "version": "17.14.47",
     "type": "exe",
-    "url": "https://download.visualstudio.microsoft.com/download/pr/bc92e2cb-33de-4a0c-995d-efa817f16b16/7041ccc4d8d52901e386b0d96d9f11394244fb2b09fc6aae2c573f16c20ccdcc/vs_Community.exe",
-    "sha256": "7041ccc4d8d52901e386b0d96d9f11394244fb2b09fc6aae2c573f16c20ccdcc",
+    "url": "https://download.microsoft.com/download/8a6bab7a-9b95-4f2e-a959-007365cb3d37/4ca89b7c-c5a9-4751-837e-08ff09bd54c5/vs_Community.exe",
+    "sha256": "7f6253726f1dd2fd1210cf749ac679d34aaef34d1fd6e2abd3b1e1177e858b44",
     "silentArgs": "--quiet --wait --campaign \"winget\"",
     "args": "--wait --campaign \"winget\"",
     "scope": "machine"
   },
   "vscode": {
     "wingetId": "Microsoft.VisualStudioCode",
-    "version": "1.141.0",
+    "version": "1.151.1",
     "type": "inno",
-    "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/2a59476c9bfcb90b3ddc372c36762471b7dfad1c/VSCodeUserSetup-x64-1.141.0.exe",
-    "sha256": "e377a8e2e081a4b59dfd19514abdf4f35aa95aa697e217ad819a0fccff11c602",
-    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /mergetasks=!runcode",
-    "args": "/mergetasks=!runcode",
+    "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/VSCodeUserSetup-x64-1.151.1.exe",
+    "sha256": "d83d74ea0a886445c3860b73c7d4ca2ee8c346e89540f0419b4e122f9bb8f4da",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /mergetasks=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath",
+    "args": "/mergetasks=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath",
     "scope": "user"
+  },
+  "vscodium": {
+    "wingetId": "VSCodium.VSCodium",
+    "version": "1.143.17232",
+    "type": "inno",
+    "url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodiumUserSetup-x64-1.143.17232.exe",
+    "sha256": "969c878c06f823e1e48fbc4c8bc5f8b4e25a303c24bc28d1623a492560b5607e",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "user"
+  },
+  "waterfox": {
+    "wingetId": "Waterfox.Waterfox",
+    "version": "6.7.11",
+    "type": "nullsoft",
+    "url": "https://cdn.waterfox.com/waterfox/releases/6.7.11/WINNT_x86_64/Waterfox%20Setup%206.7.11.exe",
+    "sha256": "6194244a3f586ea6d6d701982aedf53e5fb248573b6fdfb8c76f45670fd2bee5",
+    "silentArgs": "-ms",
+    "scope": "machine"
+  },
+  "webex": {
+    "wingetId": "Cisco.Webex",
+    "version": "46.12.0.36362",
+    "type": "wix",
+    "url": "https://binaries.webex.com/WebexDesktop-Win-64-Gold/20261208221730/Webex.msi",
+    "sha256": "a50f7432fc1b542b1499f2c3853ae175870045d7de5a89d28263eb92373b2b0d",
+    "silentArgs": "/quiet /norestart ACCEPT_EULA=TRUE",
+    "args": "ACCEPT_EULA=TRUE",
+    "scope": "user"
+  },
+  "webstorm": {
+    "wingetId": "JetBrains.WebStorm",
+    "version": "2026.3.2",
+    "type": "nullsoft",
+    "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.2.exe",
+    "sha256": "1a2925b26a3ec473c9bf98d2b75ec217ad2484229b5af5cbcdfe2cc4295af749",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "wechat": {
+    "wingetId": "Tencent.WeChat",
+    "version": "3.9.12.57",
+    "type": "nullsoft",
+    "url": "https://dldir1v6.qq.com/weixin/Windows/WeChatSetup.exe",
+    "sha256": "c29fc05630cfc95ef6483f6b5b52aabfe74265bb260e210e78ae437d305d8990",
+    "silentArgs": "/S",
+    "scope": "machine"
+  },
+  "wezterm": {
+    "wingetId": "wez.wezterm",
+    "version": "20240203-110809-5046fc22",
+    "type": "inno",
+    "url": "https://github.com/wez/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-20240203-110809-5046fc22-setup.exe",
+    "sha256": "35a6ec0eff7aa65e3987f14223bfb9df831eaab2964eb441ed6cad4356d252ff",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+  },
+  "winamp": {
+    "wingetId": "Winamp.Winamp",
+    "version": "5.92.0.10042",
+    "type": "nullsoft",
+    "direct": false
+  },
+  "windirstat": {
+    "wingetId": "WinDirStat.WinDirStat",
+    "version": "2.9.3",
+    "type": "wix",
+    "url": "https://github.com/windirstat/windirstat/releases/download/release/v2.9.3/WinDirStat-x64.msi",
+    "sha256": "96c4c4beb63c7c5ad6b1a206f96560d7a9a2b6063f3cd175a82f392977a9af5d",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "windows-terminal": {
+    "wingetId": "Microsoft.WindowsTerminal",
+    "version": "1.25.3551.0",
+    "type": "msix",
+    "direct": false
   },
   "winmerge": {
     "wingetId": "WinMerge.WinMerge",
-    "version": "2.16.58.2",
+    "version": "2.16.60.2",
     "type": "inno",
-    "url": "https://github.com/WinMerge/winmerge/releases/download/v2.16.58.2/WinMerge-2.16.58.2-x64-PerUser-Setup.exe",
-    "sha256": "6ac1e3c0028c39e49962dacd662ab553989d7e817a5cdf96ebbbc1fb345bcff4",
+    "url": "https://github.com/WinMerge/winmerge/releases/download/v2.16.60.2/WinMerge-2.16.60.2-x64-PerUser-Setup.exe",
+    "sha256": "a1212fd437684dcada6303834277e3f4ea27de88bda4776448dc1833ae143380",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "user"
   },
   "winrar": {
     "wingetId": "RARLab.WinRAR",
-    "version": "7.23.0",
+    "version": "7.30.0",
     "type": "exe",
-    "url": "https://www.rarlab.com/rar/winrar-x64-723.exe",
-    "sha256": "8ff0daf3ed564cc743c0e23ff2e253997ffc74460f9673f0b6dd037b2db4ce7b",
+    "url": "https://www.rarlab.com/rar/winrar-x64-730.exe",
+    "sha256": "fd96b506f92e06f5875734f7804ac8352058b892e547f6809f5c9946b83730b5",
     "silentArgs": "-s1",
     "scope": "machine"
   },
   "winscp": {
     "wingetId": "WinSCP.WinSCP",
-    "version": "6.5.7",
+    "version": "6.7.2",
     "type": "inno",
-    "url": "https://sourceforge.net/projects/winscp/files/WinSCP/6.5.7/WinSCP-6.5.7-Setup.exe/download",
-    "sha256": "65103dad94a907bf8b7b9b8db8174dfb60010237d9125db066f34d89817bcd99",
+    "url": "https://sourceforge.net/projects/winscp/files/WinSCP/6.7.2/WinSCP-6.7.2-Setup.exe/download",
+    "sha256": "28bfceab73c0f1e3707e683c6264ef8fabe77183c2700027f35e0ba8dae25aaf",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER",
     "args": "/CURRENTUSER",
     "scope": "user"
@@ -1028,37 +3037,46 @@
   },
   "wireshark": {
     "wingetId": "WiresharkFoundation.Wireshark",
-    "version": "4.6.9",
+    "version": "5.0.1",
     "type": "nullsoft",
-    "url": "https://2.na.dl.wireshark.org/win64/all-versions/Wireshark-4.6.9-x64.exe",
-    "sha256": "bf9b5ce8a89f244c376a9b1a946276eaa06463dde3e33069a34d7f102f5878cf",
+    "url": "https://2.na.dl.wireshark.org/win64/all-versions/Wireshark-5.0.1-x64.exe",
+    "sha256": "7663c5ee8e7d3b4155ff165916c7948866d7d5743cb76a962e9640171776f56b",
     "silentArgs": "/S",
     "scope": "machine"
   },
   "wiztree": {
     "wingetId": "AntibodySoftware.WizTree",
-    "version": "4.33",
+    "version": "4.35",
     "type": "inno",
-    "url": "https://diskanalyzer.com/files/wiztree_4_33_setup.exe",
-    "sha256": "3c56dfc08f06c58b9a9133a137c8559e016749e1605cf81e1b1d6b1deead2ff1",
+    "url": "https://diskanalyzer.com/files/wiztree_4_35_setup.exe",
+    "sha256": "8c7a9432f2d92dc51c2aa2d46bdf96525cce88241e63964e1f7f23cba3ab4c22",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "machine"
   },
+  "xmind": {
+    "wingetId": "Xmind.Xmind",
+    "version": "27.2.4042",
+    "type": "nullsoft",
+    "url": "https://www.xmind.app/xmind/downloads/Xmind-for-Windows-x64bit-27.02.04042-202612282003.exe",
+    "sha256": "ff4942fc854039d0f3e0182e50379884d482b4003bb8aae1c0a2773a0816d059",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
   "xnviewmp": {
     "wingetId": "XnSoft.XnViewMP",
-    "version": "1.12.1.0",
+    "version": "1.12.4.0",
     "type": "inno",
-    "url": "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-1.12.1-win-x64.exe",
-    "sha256": "309bda96d2728c0de254257a50cdf3aa9956e3352c60b6f8a55d0c829ece1ee9",
+    "url": "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-1.12.4-win-x64.exe",
+    "sha256": "c3c95623d1d50239371d84768a1ace3fa621da7d3e50388b55d43dc33dfca8aa",
     "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
     "scope": "machine"
   },
   "yandex-browser": {
     "wingetId": "Yandex.Browser",
-    "version": "26.10.0.1796",
+    "version": "26.12.1.2556",
     "type": "exe",
-    "url": "https://download.cdn.yandex.net/browser/int/26_10_0_1796_118428/en/Yandex.exe",
-    "sha256": "ba3c76e0b4283057b5bc7734e142666ed50ca711b5e135143513bfe495f1d251",
+    "url": "https://download.cdn.yandex.net/browser/int/26_12_1_2556_125589/en/Yandex.exe",
+    "sha256": "4e9841648fbea2fdb15a3895d7e1050ab357515a6c4a69dadafedaa06be600f3",
     "silentArgs": "--silent --do-not-launch-browser",
     "args": "--do-not-launch-browser",
     "scope": "user",
@@ -1067,22 +3085,106 @@
       3
     ]
   },
+  "yandex-disk": {
+    "wingetId": "Yandex.Disk",
+    "version": "3.2.53.5236",
+    "type": "exe",
+    "url": "https://disk.cdn.yandex.net/update/stable/a85eb96974c56beacef4eeaa770fb992/YandexDisk30Setup_x64.exe",
+    "sha256": "912545b67ebaee84e4997b171999b01d6f11d3d26f81fde8f6b6acd997091da2",
+    "silentArgs": "-silent -norestart",
+    "scope": "user"
+  },
+  "yandex-messenger": {
+    "wingetId": "Yandex.Messenger",
+    "version": "2.235.0",
+    "type": "nullsoft",
+    "url": "https://chat-app.s3.yandex.net/chats/Yandex_Messenger_Setup_2.235.0.exe",
+    "sha256": "b30105dbe83e1e620880bb66f01f172244bf12a2c116e844f106b406b312c9e5",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "yandex-music": {
+    "wingetId": "Yandex.Music",
+    "version": "5.133.2",
+    "type": "nullsoft",
+    "url": "https://music-desktop-application.s3.yandex.net/stable/Yandex_Music_x64_5.133.2.exe",
+    "sha256": "c02ba0374892e41124a03f33883a889ca8eec8440575dc56a96e1e9f3993229d",
+    "silentArgs": "/S",
+    "scope": "user"
+  },
+  "yubico-authenticator": {
+    "wingetId": "Yubico.Authenticator",
+    "version": "7.5.2",
+    "type": "wix",
+    "url": "https://github.com/Yubico/yubioath-flutter/releases/download/7.5.2/yubico-authenticator-7.5.2-win-x64.msi",
+    "sha256": "73e1a06ca4bbcec317398f342a4509dc3b4b75ece5db107d86bc7d9ee11e55d3",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "zed": {
+    "wingetId": "ZedIndustries.Zed",
+    "version": "1.33.0",
+    "type": "inno",
+    "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.exe",
+    "sha256": "24dc5959b4b39de3e547176bd09c0fb8a2705e0cc66625f56eff54d775f395d5",
+    "silentArgs": "/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+    "scope": "user"
+  },
+  "zen-browser": {
+    "wingetId": "Zen-Team.Zen-Browser",
+    "version": "1.28b",
+    "type": "nullsoft",
+    "url": "https://github.com/zen-browser/desktop/releases/download/1.28b/zen.installer.exe",
+    "sha256": "5f29eb21ebc749bda9d576b6dc0145c1218dab2ce83c2410ac7c06fff45c2f17",
+    "silentArgs": "/S /PreventRebootRequired=true /DesktopShortcut=false",
+    "args": "/DesktopShortcut=false",
+    "scope": "machine"
+  },
+  "zerotier": {
+    "wingetId": "ZeroTier.ZeroTierOne",
+    "version": "1.16.2",
+    "type": "msi",
+    "url": "https://download.zerotier.com/RELEASES/1.16.2/dist/ZeroTierOne.msi",
+    "sha256": "42514072b0fe44b8f66e0395bcd23a0b1d1642c28ed00831f1527b2f41b14670",
+    "silentArgs": "/quiet /norestart",
+    "scope": "machine"
+  },
+  "zettlr": {
+    "wingetId": "Zettlr.Zettlr",
+    "version": "4.11.1",
+    "type": "nullsoft",
+    "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-x64.exe",
+    "sha256": "61d80ed4e5d8ab51c3d33cbb9abab0642a690e6952e9d5a1e59967a6ac9a4533",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
+  },
   "zoom": {
     "wingetId": "Zoom.Zoom",
-    "version": "7.2.48556",
+    "version": "7.3.55624",
     "type": "msi",
-    "url": "https://zoom.us/client/7.2.1.48556/ZoomInstallerFull.msi?archType=x64",
-    "sha256": "b0dac9fa5237d2e18144ca723644460e7cc26675e5d3db0f89fdfe47ad8c429b",
+    "url": "https://zoom.us/client/7.3.0.55624/ZoomInstallerFull.msi?archType=x64",
+    "sha256": "04b389e4f8bff57d3894878d12d380f41cdb31021e1c57e29403f2d0c5d2093b",
     "silentArgs": "/quiet /norestart",
     "scope": "machine"
   },
   "zotero": {
     "wingetId": "DigitalScholar.Zotero",
-    "version": "10.0.6",
+    "version": "11.0",
     "type": "nullsoft",
-    "url": "https://download.zotero.org/client/release/10.0.6/Zotero-10.0.6_x64_setup.exe",
-    "sha256": "1cf48672c17c4be057d28b309875204f35b52b7d045d38bb7a1992828828b124",
+    "url": "https://download.zotero.org/client/release/11.0/Zotero-11.0_x64_setup.exe",
+    "sha256": "76d3fffa1f9442a8919b0075504f78d3e53d355e2a9cd090abf472a533edba0b",
     "silentArgs": "/S",
     "scope": "machine"
+  },
+  "zulip": {
+    "wingetId": "Zulip.Zulip",
+    "version": "5.14.3",
+    "type": "nullsoft",
+    "url": "https://github.com/zulip/zulip-desktop/releases/download/v5.14.3/Zulip-Web-Setup-5.14.3.exe",
+    "sha256": "2e6aa87ae1a587e35c700dfbb6b0ad21bb0891ecf64e2635c2ba0878caf5ea72",
+    "silentArgs": "/S /currentuser",
+    "args": "/currentuser",
+    "scope": "user"
   }
 }

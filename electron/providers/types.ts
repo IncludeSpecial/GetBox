@@ -113,7 +113,10 @@ export interface CuratedEntry {
   id: string;
   name: string;
   description: string;
+  descriptionEn?: string;
   features: string[];
+  featuresEn?: string[];
+  keywords?: string[];
   category: string;
   packageId: string;
   provider: string;
@@ -148,7 +151,9 @@ export interface PickEntry {
 export interface ProfileEntry {
   id: string;
   name: string;
+  nameEn?: string;
   description: string;
+  descriptionEn?: string;
   packages: Array<{ provider: string; packageId: string }>;
 }
 
@@ -242,30 +247,22 @@ export function normalizeName(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9а-яё]/gi, '');
 }
 
-function abbrevNorm(name: string): string {
-  return normalizeName(name)
-    .replace(/visualstudio/g, 'vs')
-    .replace(/nodejs/g, 'node');
-}
-
-const SHORT_TOKENS = new Set(['git', 'code', 'go', 'npm', 'jdk', 'jre', 'vc', 'vs']);
-
-export function softIsInstalled(appName: string, installedSet: Set<string>): boolean {
-  const norm = normalizeName(appName);
-  const abbrev = abbrevNorm(appName);
-  if (norm.length < 5) return false;
-  if (SHORT_TOKENS.has(norm)) return false;
-
-  for (const inst of installedSet) {
-    const instNorm = normalizeName(inst);
-    if (instNorm.length < 2) continue;
-    if (SHORT_TOKENS.has(instNorm) && SHORT_TOKENS.has(norm)) continue;
-    const forms = [norm, abbrev];
-    for (const form of forms) {
-      if (instNorm === form || instNorm.includes(form) || form.includes(instNorm)) {
-        return true;
-      }
-    }
+/** Only exact IDs or whole app names are evidence of installation.
+ * Short package names (git, go, vim) are common parts of unrelated titles. */
+export function createInstalledMatcher(installed: ReadonlySet<string>) {
+  const ids = new Set<string>();
+  const names = new Set<string>();
+  for (const id of installed) {
+    ids.add(id.toLowerCase());
+    const normalized = normalizeName(id);
+    if (normalized.length >= 4) names.add(normalized);
   }
-  return false;
+  return (id: string, name: string): boolean => {
+    if (ids.has(id.toLowerCase())) return true;
+    const normalized = normalizeName(name);
+    if (normalized.length < 5) return false;
+    if (names.has(normalized)) return true;
+    const alias = normalized.replace(/^visualstudio/, 'vs').replace(/^nodejs/, 'node');
+    return alias !== normalized && names.has(alias);
+  };
 }

@@ -18,7 +18,7 @@ const ICONS = path.join(DATA, 'icons');
 const CHECK_LINKS = !process.argv.includes('--no-links');
 const CONCURRENCY = 8;
 
-const REQUIRED = ['id', 'name', 'description', 'category', 'packageId', 'provider'];
+const REQUIRED = ['id', 'name', 'description', 'descriptionEn', 'category', 'packageId', 'provider'];
 /** Install fields moved to installers.json, generated from winget manifests. */
 const LINK_FIELDS = ['installUrl', 'installUrlFallbacks', 'silentArgs', 'altProvider', 'noWingetFallback'];
 const ICON_EXTENSIONS = ['.svg', '.png', '.ico', '.jpg'];
@@ -93,6 +93,10 @@ function verifyStructure(catalog, categories, picks, profiles) {
   const seenIds = new Set();
   const seenPackageIds = new Set();
   const knownCategories = new Set(Object.keys(categories));
+  const english = readJson('categories.en.json');
+  for (const id of new Set([...knownCategories, ...Object.keys(english)])) {
+    if (!categories[id]?.trim() || !english[id]?.trim()) errors.push(`Missing category translation: ${id}`);
+  }
 
   for (const entry of catalog) {
     const label = entry.id || entry.name || '(unnamed)';
@@ -104,9 +108,13 @@ function verifyStructure(catalog, categories, picks, profiles) {
       }
     }
 
-    if (!Array.isArray(entry.features) || entry.features.length === 0) {
-      errors.push(`${label}: "features" must be a non-empty array`);
+    for (const field of ['features', 'featuresEn', 'keywords']) {
+      const values = entry[field];
+      if (!Array.isArray(values) || !values.length || values.some((value) => typeof value !== 'string' || !value.trim())) {
+        errors.push(`${label}: "${field}" must contain non-empty strings`);
+      }
     }
+    if (entry.features?.length !== entry.featuresEn?.length) errors.push(`${label}: feature count differs between locales`);
     for (const field of LINK_FIELDS) {
       if (field in entry) errors.push(`${label}: "${field}" belongs in installers.json (npm run catalog:installers)`);
     }
@@ -140,13 +148,16 @@ function verifyStructure(catalog, categories, picks, profiles) {
     }
   }
 
+  const pickRefs = new Set();
   for (const pick of picks) {
+    if (pickRefs.has(pick.packageRef)) errors.push(`picks.json: duplicate ${pick.packageRef}`);
+    pickRefs.add(pick.packageRef);
     const [provider, packageId] = String(pick.packageRef).split(':');
     if (provider !== 'catalog') {
       errors.push(`picks.json: "${pick.packageRef}" uses unknown provider "${provider}"`);
       continue;
     }
-    if (!catalog.some((e) => e.packageId === packageId || e.id === packageId)) {
+    if (!seenPackageIds.has(packageId)) {
       errors.push(`picks.json: "${pick.packageRef}" does not match any catalog entry`);
     }
     if (!pick.whyEn || !pick.tagEn) {
@@ -154,15 +165,36 @@ function verifyStructure(catalog, categories, picks, profiles) {
     }
   }
 
+  const profileIds = new Set();
   for (const profile of profiles) {
+    if (!profile.id || profileIds.has(profile.id)) errors.push(`profiles.json: missing or duplicate id ${profile.id}`);
+    profileIds.add(profile.id);
+    for (const field of ['name', 'nameEn', 'description', 'descriptionEn']) {
+      if (!profile[field]?.trim()) errors.push(`profiles.json: ${profile.id} missing ${field}`);
+    }
+    if (!profile.packages?.length) errors.push(`profiles.json: ${profile.id} has no packages`);
+    const included = new Set();
     for (const pkg of profile.packages || []) {
+      if (included.has(pkg.packageId)) errors.push(`profiles.json: ${profile.id} repeats ${pkg.packageId}`);
+      included.add(pkg.packageId);
       if (pkg.provider !== 'catalog') {
         errors.push(`profiles.json: ${profile.id} uses unknown provider "${pkg.provider}"`);
         continue;
       }
-      if (!catalog.some((e) => e.packageId === pkg.packageId || e.id === pkg.packageId)) {
+      if (!seenPackageIds.has(pkg.packageId)) {
         errors.push(`profiles.json: ${profile.id} references missing package "${pkg.packageId}"`);
       }
+    }
+  }
+
+  const related = readJson('related.json');
+  for (const kind of ['stacks', 'alternatives']) {
+    const groups = new Set();
+    for (const { id, apps } of related[kind]) {
+      if (!id || groups.has(id)) errors.push(`related.json: missing or duplicate ${kind} id ${id}`);
+      groups.add(id);
+      if (apps.length < 2 || new Set(apps).size !== apps.length) errors.push(`related.json: invalid group ${id}`);
+      for (const ref of apps) if (!seenIds.has(ref)) errors.push(`related.json: ${id} references missing app ${ref}`);
     }
   }
 }
@@ -173,6 +205,19 @@ function verifyInstallers(catalog, installers) {
     if (!inst) {
       errors.push(`${entry.id}: missing from installers.json — run npm run catalog:installers`);
       continue;
+    }
+    if (inst.provider) {
+      if (!['scoop', 'winget', 'chocolatey'].includes(inst.provider) || !inst.packageId?.trim()) {
+        errors.push(`${entry.id}: invalid provider route`);
+      }
+      continue;
+    }
+    if (!inst.version || !inst.wingetId || !inst.type) errors.push(`${entry.id}: incomplete installer metadata`);
+    if (inst.direct !== false && (!inst.url?.startsWith('https://') || !/^[a-f0-9]{64}$/i.test(inst.sha256))) {
+      errors.push(`${entry.id}: direct installers require an HTTPS URL and SHA256`);
+    }
+    if (inst.publisherOverrideFor && !inst.publisherPage?.startsWith('https://')) {
+      errors.push(`${entry.id}: a manual replacement requires a publisher page`);
     }
     if (inst.url && !inst.silentArgs) {
       warnings.push(`${entry.id}: ${inst.type} installer has no silent switches, the vendor UI will show`);
@@ -197,7 +242,7 @@ function verifyWingetMap(catalog, installers) {
     return;
   }
 
-  const idPattern = /^[A-Za-z0-9][A-Za-z0-9_.+-]+\.[A-Za-z0-9][A-Za-z0-9_.+-]+$/;
+  const idPattern = /^[A-Za-z0-9][A-Za-z0-9_+-]*(?:\.[A-Za-z0-9][A-Za-z0-9_+-]*)+$/;
   const catalogIds = new Set(catalog.map((e) => e.id));
 
   for (const [id, pkgId] of Object.entries(wingetMap)) {
@@ -210,6 +255,8 @@ function verifyWingetMap(catalog, installers) {
   }
 
   for (const entry of catalog) {
+    const installerId = installers[entry.id]?.wingetId;
+    if (installerId && wingetMap[entry.id] !== installerId) errors.push(`${entry.id}: installer and WinGet IDs disagree`);
     if (wingetMap[entry.id] || installers[entry.id]?.provider) continue;
     errors.push(`${entry.id}: no winget-map entry and no hand-pinned provider in installers.json`);
   }
@@ -237,7 +284,8 @@ function verifyWingetMap(catalog, installers) {
     process.exit(1);
   }
 
-  console.log(`Catalog: ${catalog.length} apps, ${Object.keys(categories).length} categories\n`);
+  const populated = new Set(catalog.map((entry) => entry.category));
+  console.log(`Catalog: ${catalog.length} apps, ${populated.size} categories, ${profiles.length} bundles\n`);
   verifyStructure(catalog, categories, picks, profiles);
   verifyInstallers(catalog, installers);
   verifyWingetMap(catalog, installers);
@@ -245,7 +293,7 @@ function verifyWingetMap(catalog, installers) {
   const byCategory = {};
   for (const entry of catalog) byCategory[entry.category] = (byCategory[entry.category] || 0) + 1;
   for (const key of Object.keys(categories)) {
-    console.log(`  ${key.padEnd(10)} ${byCategory[key] || 0}`);
+    if (byCategory[key]) console.log(`  ${key.padEnd(10)} ${byCategory[key]}`);
   }
 
   if (CHECK_LINKS) {

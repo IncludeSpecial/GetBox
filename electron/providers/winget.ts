@@ -1,3 +1,5 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import type {
   InstallOptions,
   InstallResult,
@@ -7,11 +9,20 @@ import type {
   ProviderStatus,
   UpdateInfo,
 } from './types.js';
-import { getRuntimePaths, testWinget, runCmd } from '../bootstrap/runtime.js';
+import { getRuntimePaths, testWinget } from '../bootstrap/runtime.js';
 import { runCliWithProgress } from './cli-progress.js';
 import { cleanQuery } from './shell-args.js';
 import { classifyError } from './install-errors.js';
 import { parseWingetUpgrade } from '../updates/parse.js';
+
+// WinGet is a native executable. Pass arguments directly so its intentional
+// empty --query survives and package identifiers are never parsed by cmd.exe.
+const execWinget = promisify(execFile);
+
+async function runWinget(exe: string, args: string[], timeout: number) {
+  const { stdout } = await execWinget(exe, args, { timeout, windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
+  return stdout;
+}
 
 /** winget prints in the Windows display language, so every label needs both forms. */
 const FIELD_LABELS: Record<keyof PackageDetails, RegExp> = {
@@ -62,6 +73,31 @@ export function isWingetInstallSuccess(code: number, output: string): boolean {
   return false;
 }
 
+/** The source-specific inventory always has Name, Id and Version columns.
+ * A full-width cell leaves a single separating space. In that case recover
+ * column offsets from the localized header, without splitting multi-word names. */
+export function parseWingetList(output: string): Package[] {
+  const lines = output.split(/\r?\n/);
+  const divider = lines.findIndex((line) => /^\s*-{5,}\s*$/.test(line));
+  if (divider < 1) return [];
+  const columns = [...lines[divider - 1].split('\r').pop()!.matchAll(/\S+/g)];
+  const idStart = columns[1]?.index;
+  const versionStart = columns[2]?.index;
+  const items: Package[] = [];
+  for (const line of lines.slice(divider + 1)) {
+    if (!line.trim()) continue;
+    let [name, id, version] = line.trim().split(/\s{2,}/);
+    if (!version && idStart && versionStart) {
+      name = line.slice(0, idStart).trim();
+      id = line.slice(idStart, versionStart).trim();
+      version = line.slice(versionStart).trim();
+    }
+    if (!name || !version || !id || !/^[^-\s][^\s]*\.[^\s]+$/.test(id) || id.includes('…')) continue;
+    items.push({ provider: 'winget', name, id, version });
+  }
+  return items;
+}
+
 export class WingetProvider implements PackageProvider {
   id = 'winget';
   displayName = 'winget';
@@ -84,7 +120,7 @@ export class WingetProvider implements PackageProvider {
     const q = cleanQuery(query);
     if (!exe || !q || !(await this.available()).ok) return [];
     try {
-      const out = await runCmd(
+      const out = await runWinget(
         exe,
         ['search', q, '--accept-source-agreements', '--disable-interactivity'],
         60000,
@@ -121,14 +157,19 @@ export class WingetProvider implements PackageProvider {
   }
 
   async listAll(): Promise<Package[]> {
-    return this.search('');
+    const exe = this.wingetExe();
+    if (!exe) return [];
+    const output = await runWinget(
+      exe, ['search', '--query', '', '--source', 'winget', '--disable-interactivity'], 120000,
+    );
+    return parseWingetList(output);
   }
 
   async describe(packageId: string): Promise<PackageDetails | undefined> {
     const exe = this.wingetExe();
     if (!exe) return undefined;
     try {
-      const out = await runCmd(
+      const out = await runWinget(
         exe,
         ['show', '--id', packageId, '-e', '--accept-source-agreements', '--disable-interactivity'],
         30000,
@@ -140,7 +181,8 @@ export class WingetProvider implements PackageProvider {
   }
 
   async install(packageId: string, opts: InstallOptions): Promise<InstallResult> {
-    return this.run(packageId, ['install', '--id', packageId, '-e', '--scope', 'user'], opts);
+    // A forced user scope excludes machine-only programs and their prerequisites.
+    return this.run(packageId, ['install', '--id', packageId, '-e'], opts);
   }
 
   async upgrade(packageId: string, opts: InstallOptions): Promise<InstallResult> {
@@ -154,7 +196,7 @@ export class WingetProvider implements PackageProvider {
   async listUpgrades(): Promise<UpdateInfo[]> {
     const exe = this.wingetExe();
     if (!exe || !(await this.available()).ok) return [];
-    const out = await runCmd(exe, ['upgrade', '--accept-source-agreements', '--disable-interactivity'], 120000);
+    const out = await runWinget(exe, ['upgrade', '--accept-source-agreements', '--disable-interactivity'], 120000);
     return parseWingetUpgrade(out).map((u) => ({ ...u, provider: this.id }));
   }
 
@@ -165,6 +207,7 @@ export class WingetProvider implements PackageProvider {
       const args = [...base, '--accept-package-agreements', '--accept-source-agreements', '--disable-interactivity'];
       if (opts.quiet) args.push('--silent');
       const { code, output } = await runCliWithProgress(exe, args, {
+        native: true,
         timeout: 600000,
         onProgress: opts.onProgress,
         signal: opts.signal,
@@ -184,7 +227,7 @@ export class WingetProvider implements PackageProvider {
     const exe = this.wingetExe();
     if (!exe || !(await this.available()).ok) return new Set();
     try {
-      const out = await runCmd(exe, ['list', '--disable-interactivity'], 60000);
+      const out = await runWinget(exe, ['list', '--disable-interactivity'], 60000);
       const items = new Set<string>();
       let inTable = false;
       for (const line of out.split('\n')) {

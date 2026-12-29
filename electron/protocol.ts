@@ -15,8 +15,8 @@ const MIME: Record<string, string> = {
 function resolveMediaFile(filename: string): string | null {
   const safeName = path.basename(filename);
   const candidates = [
-    path.join(getImagesDir(), safeName),
     path.join(getBundledIconsDir(), safeName),
+    path.join(getImagesDir(), safeName),
   ];
   for (const filePath of candidates) {
     const resolved = path.resolve(filePath);

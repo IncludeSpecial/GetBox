@@ -13,15 +13,15 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="toast-container">
+    <div className="toast-container" aria-live="polite">
       {toasts.map((t) => (
-        <div
+        <button type="button"
           key={t.id}
           className={`toast${t.type === 'error' ? ' error' : ''}`}
           onClick={() => onDismiss(t.id)}
         >
           {t.message}
-        </div>
+        </button>
       ))}
     </div>
   );

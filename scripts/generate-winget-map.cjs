@@ -21,7 +21,7 @@ const DRY_RUN = process.argv.includes('--dry-run');
 const LIVE = process.argv.includes('--live');
 
 /** Publisher.Package — winget Id shape used in CI verify. */
-const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_.+-]+\.[A-Za-z0-9][A-Za-z0-9_.+-]+$/;
+const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_+-]*(?:\.[A-Za-z0-9][A-Za-z0-9_+-]*)+$/;
 
 function readJson(file, fallback) {
   try {
@@ -144,9 +144,15 @@ function validateMapStructure(catalog, map) {
   return errors;
 }
 
-function buildMap(catalog, overrides, useWinget) {
+function buildMap(catalog, existing, overrides, useWinget) {
   const pinned = pinnedElsewhere();
-  const map = { ...overrides };
+  // Never replace a reviewed package id with the first fuzzy search result.
+  // Search only for genuinely new entries. Discard mappings for removed apps.
+  const map = {};
+  for (const { id } of catalog) {
+    const known = overrides[id] ?? existing[id];
+    if (known) map[id] = known;
+  }
 
   const pending = catalog.filter((e) => !pinned.has(e.id) && !map[e.id]);
   if (pending.length && useWinget) {
@@ -204,7 +210,7 @@ function main() {
   const useWinget = wingetAvailable();
   if (!useWinget) console.log('  winget not on PATH — using seeds + overrides only');
 
-  const map = buildMap(catalog, overrides, useWinget);
+  const map = buildMap(catalog, existing, overrides, useWinget);
   const errors = validateMapStructure(catalog, map);
   if (errors) {
     console.error(`\n${errors} structural error(s) — fix winget-overrides.json or pin a provider in installers.json\n`);

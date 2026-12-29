@@ -64,26 +64,34 @@ export function packageNeedsMeta(provider: string, id: string): boolean {
   return Date.now() - entry.fetchedAt > RETRY_AFTER_MS;
 }
 
-export function enqueuePackageMeta(items: PackageMetaRequest[]): void {
+/** Return the keys that won't receive an update, including evictions from earlier batches. */
+export function enqueuePackageMeta(items: PackageMetaRequest[]): string[] {
+  const skipped = new Set<string>();
   for (const item of items) {
-    if (!item.id || item.provider === 'catalog') continue;
-    if (!packageNeedsMeta(item.provider, item.id)) continue;
     const key = requestKey(item);
     if (queued.has(key)) continue;
+    if (!item.id || !item.provider || item.provider === 'catalog' || !packageNeedsMeta(item.provider, item.id)) {
+      skipped.add(key);
+      continue;
+    }
     queued.add(key);
     queue.push(item);
   }
 
   // The tail is what the user is looking at right now, so trim from the front.
-  while (queue.length > MAX_QUEUE) {
-    const dropped = queue.shift();
-    if (dropped) queued.delete(requestKey(dropped));
+  if (queue.length > MAX_QUEUE) {
+    for (const dropped of queue.splice(0, queue.length - MAX_QUEUE)) {
+      const key = requestKey(dropped);
+      queued.delete(key);
+      skipped.add(key);
+    }
   }
 
   while (workers < CONCURRENCY && queue.length > 0) {
     workers++;
     void runWorker();
   }
+  return [...skipped];
 }
 
 async function runWorker(): Promise<void> {
@@ -91,13 +99,16 @@ async function runWorker(): Promise<void> {
     for (;;) {
       const item = queue.pop();
       if (!item) return;
-      queued.delete(requestKey(item));
+      let update: PackageMetaUpdate;
       try {
-        // Emitted even when nothing was found, so the UI can stop showing a spinner.
-        emit(await resolvePackageMeta(item));
+        update = await resolvePackageMeta(item);
       } catch {
-        // one bad package must not stop the queue
+        // Even a failed provider or disk write must clear the renderer's spinner.
+        update = { provider: item.provider, id: item.id };
       }
+      // Keep requests deduplicated until the provider has actually finished.
+      queued.delete(requestKey(item));
+      emit(update);
     }
   } finally {
     workers--;

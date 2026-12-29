@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { MergedApp, ProfileEntry, QueueJob, SearchResult, ViewMode, AppSettings, ListView, UpdatesState, SelfUpdateState } from './types';
+import type { MergedApp, ProfileEntry, QueueJob, ViewMode, AppSettings, ListView, UpdatesState, SelfUpdateState } from './types';
 import { packageKey } from './types';
 import { I18nProvider } from './i18n/I18nContext';
 import { translations, type Locale } from './i18n/translations';
-import { categoryLabel, profileLabel, reasonLabel } from './i18n/helpers';
+import { categoryLabel, reasonLabel } from './i18n/helpers';
 import { buildRecommender, type RelatedData } from './recommend';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { HeroBanner } from './components/HeroBanner';
-import { TabBar, type TabDescriptor } from './components/TabBar';
+import { useCatalogSearch } from './useCatalogSearch';
+import { usePackageFilter } from './catalogFilter';
+import { mergeSearch } from './mergeSearch';
+import { SearchFeedback } from './components/SearchFeedback';
+import { useVisibleMetadata } from './useVisibleMetadata';
+import { groupCatalog } from './groupCatalog';
+import { BundleBrowser, BundlePreview } from './components/Bundles';
 import { ShelfRow } from './components/ShelfRow';
 import { PagedGrid } from './components/PagedGrid';
 import { QueuePanel } from './components/QueuePanel';
@@ -23,6 +29,9 @@ import { ViewSwitcher } from './components/ViewSwitcher';
 import { UpdatesView } from './components/UpdatesView';
 import { SelfUpdateButton } from './components/SelfUpdateButton';
 import { WhatsNew, notesFor } from './components/WhatsNew';
+import { AppearanceSettings } from './components/AppearanceSettings';
+import { applyAppearance } from './appearance';
+import type { MetaProgress } from './types';
 import { AppUpdateSettings } from './components/AppUpdateSettings';
 
 /** -1 / 0 / 1 for dotted versions; enough for «is this a newer GetBox». */
@@ -31,10 +40,6 @@ function compareVersions(a: string, b: string): number {
   for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return Math.sign((pa[i] || 0) - (pb[i] || 0));
   return 0;
 }
-import { AppearanceSettings } from './components/AppearanceSettings';
-import { applyAppearance } from './appearance';
-import type { MetaProgress } from './types';
-import { isStoreApp } from './i18n/helpers';
 
 type BootstrapTools = {
   scoop: { status: string; ok: boolean; version?: string; message?: string; uacPending?: boolean };
@@ -47,6 +52,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>();
   const [apps, setApps] = useState<MergedApp[]>([]);
   const [categories, setCategories] = useState<Record<string, string>>({});
+  const [firstProfile, setFirstProfile] = useState<string>();
   const [profiles, setProfiles] = useState<ProfileEntry[]>([]);
   const [related, setRelated] = useState<RelatedData>({ stacks: [], alternatives: [] });
   const [providers, setProviders] = useState<Array<{ id: string; displayName: string; ok: boolean; version?: string; message?: string }>>([]);
@@ -57,13 +63,11 @@ export default function App() {
   const [whatsNew, setWhatsNew] = useState<{ version: string; previous?: string } | null>(null);
   const [titleSlot, setTitleSlot] = useState<HTMLElement | null>(null);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<SearchResult | null>(null);
-  const [searchBadge, setSearchBadge] = useState<string | undefined>();
+  const [refreshing, setRefreshing] = useState(false);
   const [queueJobs, setQueueJobs] = useState<QueueJob[]>([]);
   const [updatesState, setUpdatesState] = useState<UpdatesState>({ items: [], checking: false, history: [] });
   const [queueOpen, setQueueOpen] = useState(false);
-  const [selectedApp, setSelectedApp] = useState<MergedApp | null>(null);
+  const [openedApp, setSelectedApp] = useState<MergedApp | null>(null);
   const [featuredId, setFeaturedId] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Array<{ id: string; message: string; type: 'error' | 'info' }>>([]);
   const [bootstrapRunning, setBootstrapRunning] = useState(false);
@@ -78,8 +82,14 @@ export default function App() {
   const [indexBuilding, setIndexBuilding] = useState(false);
   const [indexStatus, setIndexStatus] = useState<string | undefined>();
   const [packageFilter, setPackageFilter] = useState('');
-  const enrichTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [packageSource, setPackageSource] = useState('');
+  const [catalogSort, setCatalogSort] = useState('original');
+  const content = useRef<HTMLElement>(null);
+  const enrichVisible = useVisibleMetadata(setApps);
+
+  useLayoutEffect(() => {
+    content.current?.scrollTo(0, 0);
+  }, [view, selectedCategory, packageFilter, packageSource, catalogSort]);
 
   const addToast = useCallback((message: string, type: 'error' | 'info' = 'info') => {
     const id = crypto.randomUUID();
@@ -89,9 +99,20 @@ export default function App() {
 
   const locale: Locale = settings?.language ?? 'ru';
   const t = translations[locale];
-  const storeApps = apps.filter(isStoreApp);
-  // Everything the providers discovered: no curated icons or copy, but thousands of entries.
-  const indexApps = apps.filter((a) => !isStoreApp(a));
+  const {
+    searchQuery, searchResults, localMatches, searchBadge, handleSearchChange,
+    handleSearchSubmit, resetSearch, searchPending, searchFailed,
+  } = useCatalogSearch(view, setView, t);
+  const { storeApps, indexApps, favorites, installed, byCategory, appsByKey } =
+    useMemo(() => groupCatalog(apps), [apps]);
+  const packageCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const app of indexApps) counts.set(app.provider, (counts.get(app.provider) ?? 0) + 1);
+    return counts;
+  }, [indexApps]);
+  const source = packageCounts.has(packageSource) ? packageSource : '';
+  const filteredPackages = usePackageFilter(indexApps, packageFilter, view === 'packages', source);
+  const selectedApp = openedApp && (appsByKey.get(packageKey(openedApp.provider, openedApp.id)) ?? openedApp);
 
   // Read inside callbacks that must stay stable: the mount effect subscribes to
   // IPC events and must not tear down and resubscribe on every language switch.
@@ -112,8 +133,10 @@ export default function App() {
       setProfiles(data.profiles ?? []);
       setRelated(data.related ?? { stacks: [], alternatives: [] });
       if (data.error) addToast(`${tRef.current.nav.catalog}: ${data.error}`, 'error');
+      return !data.error;
     } catch (err) {
       addToast(err instanceof Error ? err.message : tRef.current.toast.catalogError, 'error');
+      return false;
     }
   }, [addToast]);
 
@@ -170,7 +193,10 @@ export default function App() {
   }, [appVersion]);
 
   useEffect(() => {
-    if (settings) applyAppearance(settings, nativeMica);
+    if (settings) {
+      document.documentElement.lang = settings.language;
+      applyAppearance(settings, nativeMica);
+    }
   }, [settings, nativeMica]);
 
   const listView: ListView = settings?.listView ?? 'cards';
@@ -195,78 +221,20 @@ export default function App() {
     }
   }, []);
 
-  const enrichVisible = useCallback((visibleApps: MergedApp[]) => {
-    if (enrichTimer.current) clearTimeout(enrichTimer.current);
-    enrichTimer.current = setTimeout(async () => {
-      // Provider packages are resolved one CLI call at a time in the main
-      // process, so they are handed over as a fire-and-forget request.
-      const packages = visibleApps.filter(
-        (a) => a.provider !== 'catalog' && !a.metaPending && (!a.iconUrl || !a.enrichedDescription),
-      );
-      if (packages.length > 0) {
-        window.getbox
-          .enrichPackages(packages.map((a) => ({ provider: a.provider, id: a.id, name: a.name })))
-          .catch(() => {});
-        const requested = new Set(packages.map((a) => packageKey(a.provider, a.id)));
-        setApps((prev) =>
-          prev.map((a) =>
-            requested.has(packageKey(a.provider, a.id)) ? { ...a, metaPending: true } : a,
-          ),
-        );
-      }
-
-      const needsEnrich = visibleApps.filter(
-        (a) => (!a.iconUrl || !a.enrichedDescription) && (a.wikiTitle || a.logoSlug),
-      );
-      if (needsEnrich.length === 0) return;
-      try {
-        const chunk = needsEnrich.slice(0, 20).map((a) => ({
-          slug: a.curatedId ?? a.id,
-          wikiTitle: a.wikiTitle,
-          logoSlug: a.logoSlug,
-          description: a.description,
-        }));
-        const enriched = (await window.getbox.enrichMeta(chunk)) as Array<{
-          slug: string;
-          description?: string;
-          iconUrl?: string;
-        }>;
-        setApps((prev) =>
-          prev.map((app) => {
-            const match = enriched.find(
-              (e) => e.slug === (app.curatedId ?? app.id) || e.slug === app.logoSlug || e.slug === app.id,
-            );
-            if (!match) return app;
-            return {
-              ...app,
-              enrichedDescription: match.description ?? app.enrichedDescription,
-              iconUrl: match.iconUrl ?? app.iconUrl,
-            };
-          }),
-        );
-      } catch {
-        // enrich optional
-      }
-    }, 200);
-  }, []);
-
   useEffect(() => {
     let cancelled = false;
 
-    (async () => {
-      setLoading(true);
-      try {
-        await Promise.all([loadCatalog(), loadProviders(), loadSettings(), loadQueue(), loadBootstrap()]);
-        try {
-          const mp = await window.getbox.getMetaProgress();
-          setMetaProgress(mp);
-        } catch {
-          // optional
-        }
-      } finally {
+    // The local store works while package managers are being detected.
+    // Wait a microtask so a StrictMode cleanup can cancel the first request.
+    queueMicrotask(() => {
+      if (cancelled) return;
+      void Promise.all([loadCatalog(), loadSettings(), loadQueue()]).then(() => {
         if (!cancelled) setLoading(false);
-      }
-    })();
+      });
+      void loadProviders();
+      void loadBootstrap();
+      void window.getbox.getMetaProgress().then(setMetaProgress, () => {});
+    });
 
     const unsubDirty = window.getbox.onCatalogDirty(() => loadCatalog());
     const unsubQueue = window.getbox.onQueueUpdated((jobs) => setQueueJobs(jobs));
@@ -276,20 +244,6 @@ export default function App() {
     const unsubIndex = window.getbox.onIndexProgress((msg) => {
       setIndexBuilding(true);
       setIndexStatus(msg);
-    });
-    const unsubPackageMeta = window.getbox.onPackageMeta((updates) => {
-      setApps((prev) =>
-        prev.map((app) => {
-          const match = updates.find((u) => u.provider === app.provider && u.id === app.id);
-          if (!match) return app;
-          return {
-            ...app,
-            enrichedDescription: match.description ?? app.enrichedDescription,
-            iconUrl: match.iconUrl ?? app.iconUrl,
-            metaPending: false,
-          };
-        }),
-      );
     });
     const unsubIndexDone = window.getbox.onIndexDone(() => {
       setIndexBuilding(false);
@@ -314,11 +268,9 @@ export default function App() {
     });
     const unsubMetaProgress = window.getbox.onMetaProgress((progress) => {
       setMetaProgress(progress);
-      if (progress.running) loadCatalog();
     });
     const unsubMetaDone = window.getbox.onMetaDone(() => {
       setMetaProgress((p) => (p ? { ...p, running: false, done: p.total } : null));
-      loadCatalog();
     });
 
     return () => {
@@ -329,7 +281,6 @@ export default function App() {
       unsubToast();
       unsubIndex();
       unsubIndexDone();
-      unsubPackageMeta();
       unsubBootstrapProgress();
       unsubBootstrapDone();
       unsubBootstrapError();
@@ -339,15 +290,13 @@ export default function App() {
   }, [loadCatalog, loadProviders, loadSettings, loadQueue, loadBootstrap, addToast]);
 
   useEffect(() => {
-    if (loading || storeApps.length === 0) return;
-    enrichVisible(storeApps.slice(0, 40));
-    // storeApps is a fresh array every render; its length is the change worth reacting to.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, storeApps.length, enrichVisible]);
+    if (!loading && view === 'home') enrichVisible(storeApps.slice(0, 40));
+  }, [loading, view, storeApps, enrichVisible]);
 
   const handleInstall = useCallback(async (app: MergedApp) => {
     try {
       await window.getbox.addToQueue(app.provider, app.id, app.name);
+      setSelectedApp(null);
       setQueueOpen(true);
     } catch (err) {
       addToast(err instanceof Error ? err.message : t.toast.queueError, 'error');
@@ -358,22 +307,26 @@ export default function App() {
     void window.getbox.cancelQueueJob(jobId);
   }, []);
 
+  const latestJobs = useRef(queueJobs);
+  useLayoutEffect(() => { latestJobs.current = queueJobs; }, [queueJobs]);
+
   const handleRetryJob = useCallback(
     (app: MergedApp) => {
       const key = packageKey(app.provider, app.id);
-      const job = queueJobs.find(
+      const job = latestJobs.current.find(
         (j) =>
           packageKey(j.provider, j.packageId) === key &&
           (j.status === 'failed' || j.status === 'cancelled'),
       );
       if (job) {
         void window.getbox.retryQueueJob(job.id);
+        setSelectedApp(null);
         setQueueOpen(true);
         return;
       }
       void handleInstall(app);
     },
-    [queueJobs, handleInstall],
+    [handleInstall],
   );
 
   const handleToggleFavorite = useCallback(async (app: MergedApp) => {
@@ -384,71 +337,41 @@ export default function App() {
           a.provider === app.provider && a.id === app.id ? { ...a, isFavorite: isFav } : a,
         ),
       );
-      if (selectedApp?.provider === app.provider && selectedApp.id === app.id) {
-        setSelectedApp((s) => s ? { ...s, isFavorite: isFav } : null);
-      }
+      setSelectedApp((s) => s?.provider === app.provider && s.id === app.id ? { ...s, isFavorite: isFav } : s);
     } catch (err) {
       addToast(err instanceof Error ? err.message : t.toast.favoriteError, 'error');
     }
-  }, [selectedApp, addToast, t]);
-
-  const handleSearch = useCallback(async (query: string) => {
-    if (!query.trim()) {
-      setSearchResults(null);
-      setSearchBadge(undefined);
-      setView('home');
-      return;
-    }
-    try {
-      const result = await window.getbox.search(query);
-      setSearchResults(result);
-      setView('search');
-      if (result.fromCache && result.stale) {
-        setSearchBadge(t.search.stale);
-      } else if (result.fromCache) {
-        setSearchBadge(t.search.fromCache);
-      } else {
-        setSearchBadge(undefined);
-      }
-    } catch (err) {
-      addToast(err instanceof Error ? err.message : t.toast.searchError, 'error');
-    }
   }, [addToast, t]);
-
-  const handleSearchChange = useCallback((q: string) => {
-    setSearchQuery(q);
-    if (searchTimer.current) clearTimeout(searchTimer.current);
-    searchTimer.current = setTimeout(() => handleSearch(q), 400);
-  }, [handleSearch]);
 
   const handleNavigate = useCallback((v: ViewMode, category?: string) => {
     setView(v);
+    setFirstProfile(undefined);
     setSelectedCategory(category);
-    if (v !== 'search') {
-      setSearchQuery('');
-      setSearchResults(null);
-      setSearchBadge(undefined);
-    }
-  }, []);
+    if (v !== 'search') resetSearch();
+    content.current?.scrollTo(0, 0);
+  }, [resetSearch]);
 
   const handleRebuildIndex = useCallback(async () => {
     setIndexBuilding(true);
     try {
       const r = await window.getbox.rebuildIndex();
-      addToast(r.message ?? `${tRef.current.nav.packages}: ${r.count}`);
-      await loadCatalog();
+      addToast(r.message ?? `${tRef.current.nav.packages}: ${r.count}`, r.ok ? 'info' : 'error');
     } catch (err) {
       addToast(err instanceof Error ? err.message : tRef.current.toast.catalogError, 'error');
     } finally {
       setIndexBuilding(false);
       setIndexStatus(undefined);
     }
-  }, [addToast, loadCatalog]);
+  }, [addToast]);
 
   const handleRefresh = useCallback(async () => {
-    await loadCatalog();
-    await loadProviders();
-    addToast(t.toast.updated);
+    setRefreshing(true);
+    try {
+      const [ok] = await Promise.all([loadCatalog(), loadProviders()]);
+      if (ok) addToast(t.toast.updated);
+    } finally {
+      setRefreshing(false);
+    }
   }, [loadCatalog, loadProviders, addToast, t]);
 
   const handleDisableProvider = useCallback(async (providerId: string) => {
@@ -473,11 +396,11 @@ export default function App() {
     }
   }, [addToast, loadProviders, loadBootstrap, t]);
 
-  const handleInstallProfile = useCallback(async (profileId: string) => {
+  const handleInstallProfile = useCallback(async (profileId: string, selected: string[]) => {
     try {
-      const result = await window.getbox.installProfile(profileId);
+      const result = await window.getbox.installProfile(profileId, selected);
       addToast(result.message, result.ok ? 'info' : 'error');
-      setQueueOpen(true);
+      if (result.ok) setQueueOpen(true);
     } catch (err) {
       addToast(err instanceof Error ? err.message : t.toast.profileError, 'error');
     }
@@ -487,8 +410,7 @@ export default function App() {
     if (settings?.language === lang) return;
     const s = await window.getbox.updateSettings({ language: lang });
     setSettings(s);
-    await loadCatalog();
-  }, [settings, loadCatalog]);
+  }, [settings]);
 
   const recommender = useMemo(() => buildRecommender(apps, related, profiles), [apps, related, profiles]);
   const recommendations = useMemo(() => recommender.forYou(60), [recommender]);
@@ -497,37 +419,29 @@ export default function App() {
     [recommendations, t, categories],
   );
 
-  const getFilteredApps = (): MergedApp[] => {
+  const filteredApps = useMemo((): MergedApp[] => {
     switch (view) {
-      case 'catalog':
-        return selectedCategory
-          ? storeApps.filter((a) => a.category === selectedCategory)
-          : storeApps;
-      case 'packages': {
-        const q = packageFilter.trim().toLowerCase();
-        const list = q
-          ? indexApps.filter((a) => a.name.toLowerCase().includes(q) || a.id.toLowerCase().includes(q))
-          : indexApps;
-        return [...list].sort((a, b) => a.name.localeCompare(b.name));
+      case 'catalog': {
+        const rows = selectedCategory ? byCategory.get(selectedCategory) ?? [] : storeApps;
+        if (catalogSort === 'original') return rows;
+        if (catalogSort === 'featured') {
+          const featured = (app: MergedApp) => Number(!!(app.recommended || app.pickTag));
+          return [...rows].sort((a, b) => featured(b) - featured(a));
+        }
+        const collator = new Intl.Collator(locale, { numeric: true, sensitivity: 'base' });
+        return [...rows].sort((a, b) => collator.compare(a.name, b.name));
       }
-      case 'recommended':
-        return recommendations.map((r) => r.app);
-      case 'favorites':
-        return apps.filter((a) => a.isFavorite);
-      case 'installed':
-        return apps.filter((a) => a.isInstalled);
+      case 'packages': return filteredPackages;
+      case 'recommended': return recommendations.map((r) => r.app);
+      case 'favorites': return favorites;
+      case 'installed': return installed;
       case 'search':
-        if (!searchResults) return [];
-        return searchResults.results.map((r) => {
-          const existing = apps.find((a) => a.provider === r.provider && a.id === r.id);
-          return existing ?? { ...r, isInstalled: false, isFavorite: false } as MergedApp;
-        });
-      default:
-        return storeApps;
+        return mergeSearch(searchQuery, localMatches, searchResults, indexApps, appsByKey, settings?.enabledProviders);
+      default: return storeApps;
     }
-  };
+  }, [view, selectedCategory, byCategory, storeApps, filteredPackages, recommendations, favorites, installed,
+    searchQuery, localMatches, searchResults, indexApps, appsByKey, settings?.enabledProviders, catalogSort, locale]);
 
-  const filteredApps = getFilteredApps();
   const forYouTitle = recommender.personalized ? t.recommend.forYou : t.recommend.startHere;
   const forYouHint = recommender.personalized ? t.recommend.forYouHint : t.recommend.startHereHint;
   const heroPool = storeApps.filter((a) => a.pickTag || a.recommended).slice(0, 5);
@@ -542,21 +456,18 @@ export default function App() {
     }
   }
   const runningPercent = activeQueueJobs.find((j) => j.status === 'running')?.progress?.percent;
-  const categoryCounts = storeApps.reduce<Record<string, number>>((acc, app) => {
-    if (app.category) acc[app.category] = (acc[app.category] ?? 0) + 1;
-    return acc;
-  }, {});
-  const shelfCategories = Object.keys(categories).filter((id) => (categoryCounts[id] ?? 0) > 0);
+  const shelfCategories = Object.keys(categories).filter((id) => byCategory.has(id));
 
-  const tabs: TabDescriptor[] = [
+  const sections = [
     { id: 'home', label: t.nav.home },
     { id: 'catalog', label: t.nav.catalog, count: storeApps.length },
+    { id: 'profiles', label: t.nav.profiles, count: profiles.length },
     { id: 'packages', label: t.nav.packages, count: indexApps.length },
     { id: 'recommended', label: t.nav.recommended },
-    { id: 'favorites', label: t.nav.favorites, count: apps.filter((a) => a.isFavorite).length },
-    { id: 'installed', label: t.nav.installed, count: apps.filter((a) => a.isInstalled).length },
+    { id: 'favorites', label: t.nav.favorites, count: favorites.length },
+    { id: 'installed', label: t.nav.installed, count: installed.length },
     { id: 'updates', label: t.nav.updates, count: updatesState.items.length, highlight: true },
-  ];
+  ] satisfies React.ComponentProps<typeof Sidebar>['sections'];
 
   return (
     <I18nProvider locale={locale}>
@@ -564,20 +475,24 @@ export default function App() {
       <Sidebar
         view={view}
         categories={categories}
-        categoryCounts={categoryCounts}
+        sections={sections}
+        groups={byCategory}
         providers={providers}
         enabledProviderIds={settings?.enabledProviders ?? ['catalog']}
         bootstrapRunning={bootstrapRunning}
         onNavigate={handleNavigate}
         onRefresh={handleRefresh}
+        refreshing={refreshing}
         selectedCategory={selectedCategory}
       />
       <div className={`main-area${queueOpen ? ' with-queue' : ''}`}>
         <TopBar
           searchQuery={searchQuery}
           onSearchChange={handleSearchChange}
-          onSearchSubmit={() => handleSearch(searchQuery)}
-          searchBadge={searchBadge}
+          onSearchSubmit={handleSearchSubmit}
+          searchBadge={view === 'search' && filteredApps.length && (searchPending || searchFailed)
+            ? searchPending ? t.search.checking : t.search.local
+            : searchBadge}
           queueCount={activeQueueCount}
           queueOpen={queueOpen}
           queuePercent={queueOpen ? undefined : runningPercent}
@@ -585,8 +500,7 @@ export default function App() {
           language={locale}
           onLanguageChange={handleLanguageChange}
         />
-        <TabBar tabs={tabs} active={view} onSelect={(v) => handleNavigate(v)} />
-        <main className="content-area">
+        <main ref={content} className="content-area">
           {loading ? (
             <div className="content-skeleton">
               <div className="skeleton-hero" />
@@ -636,27 +550,16 @@ export default function App() {
                     onToggleFavorite={handleToggleFavorite}
                     onSeeAll={() => handleNavigate('recommended')}
                   />
-                  {profiles.length > 0 && (
-                    <section className="profiles-section">
-                      <h3 className="section-title">{t.hero.profiles}</h3>
-                      <div className="profiles-grid">
-                        {profiles.map((p) => (
-                          <div key={p.id} className="profile-card">
-                            <h4>{profileLabel(t, p.id, 'name', p.name)}</h4>
-                            <p>{profileLabel(t, p.id, 'description', p.description)}</p>
-                            <button className="btn btn-primary btn-sm" onClick={() => handleInstallProfile(p.id)}>
-                              {t.hero.installSet} ({p.packages.length})
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  )}
+                  <BundlePreview profiles={profiles} appsByKey={appsByKey} onBrowse={(id) => {
+                    handleNavigate('profiles');
+                    setFirstProfile(id);
+                  }} />
                   {shelfCategories.map((catId) => (
                     <ShelfRow
                       key={catId}
+                      lazy
                       title={categoryLabel(t, catId, categories[catId])}
-                      apps={storeApps.filter((a) => a.category === catId)}
+                      apps={byCategory.get(catId)!}
                       categories={categories}
                       activeJobs={activeJobs}
                       onInstall={handleInstall}
@@ -727,6 +630,7 @@ export default function App() {
                       type="text"
                       className="mono"
                       placeholder="https://…"
+                      aria-label={t.settings.remoteCatalog}
                       defaultValue={settings.remoteCatalogUrl ?? ''}
                       onBlur={async (e) => {
                         const s = await window.getbox.updateSettings({ remoteCatalogUrl: e.target.value || undefined });
@@ -737,11 +641,8 @@ export default function App() {
                   <div className="settings-actions">
                     <button
                       className="btn btn-secondary"
-                      onClick={async () => {
-                        const r = await window.getbox.rebuildIndex();
-                        addToast(r.message ?? `Индекс: ${r.count} пакетов`);
-                        await loadCatalog();
-                      }}
+                      disabled={indexBuilding}
+                      onClick={handleRebuildIndex}
                     >
                       {t.settings.rebuildIndex}
                     </button>
@@ -752,7 +653,6 @@ export default function App() {
                         addToast(r.message ?? `Meta: ${r.count}`);
                         const mp = await window.getbox.getMetaProgress();
                         setMetaProgress(mp);
-                        await loadCatalog();
                       }}
                     >
                       {t.settings.prewarmMeta}
@@ -782,25 +682,59 @@ export default function App() {
                 />
               )}
 
-              {view !== 'home' && view !== 'settings' && view !== 'updates' && (
+              {view === 'profiles' && (
+                <BundleBrowser
+                  profiles={profiles}
+                  firstId={firstProfile}
+                  appsByKey={appsByKey}
+                  jobs={activeJobs}
+                  onInstall={handleInstallProfile}
+                  onOpen={setSelectedApp}
+                />
+              )}
+
+              {view !== 'home' && view !== 'settings' && view !== 'updates' && view !== 'profiles' && (
                 <>
-                  {view === 'catalog' && (
+                  <div className="list-heading">
                     <h2 className="page-title">
-                      {selectedCategory ? categoryLabel(t, selectedCategory, categories[selectedCategory]) : t.nav.catalog}
-                      <span className="page-count mono">{filteredApps.length} {t.app.programs}</span>
+                      {view === 'catalog' && (selectedCategory ? categoryLabel(t, selectedCategory, categories[selectedCategory]) : t.nav.catalog)}
+                      {view === 'packages' && t.nav.packages}
+                      {view === 'recommended' && forYouTitle}
+                      {view === 'favorites' && t.nav.favorites}
+                      {view === 'installed' && t.nav.installed}
+                      {view === 'search' && t.search.results}
+                      {(view !== 'search' || searchResults || filteredApps.length > 0) && <span className="page-count">{filteredApps.length.toLocaleString(locale)}</span>}
                     </h2>
-                  )}
+                    {view === 'catalog' && (
+                      <select className="catalog-select catalog-sort" value={catalogSort}
+                        aria-label={t.packages.sort} onChange={(e) => setCatalogSort(e.target.value)}>
+                        <option value="original">{t.packages.original}</option>
+                        <option value="byName">{t.packages.byName}</option>
+                        <option value="featured">{t.packages.featured}</option>
+                      </select>
+                    )}
+                    {filteredApps.length > 0 && (
+                      <ViewSwitcher value={listView} onChange={(v) => void patchSettings({ listView: v })} />
+                    )}
+                  </div>
+                  {view === 'recommended' && <p className="page-hint">{forYouHint}</p>}
                   {view === 'packages' && (
                     <div className="packages-header">
-                      <h2 className="page-title">
-                        {t.nav.packages}
-                        <span className="page-count mono">{filteredApps.length} {t.packages.count}</span>
-                      </h2>
                       <p className="packages-hint">{t.packages.hint}</p>
                       <div className="packages-toolbar">
+                        <select className="catalog-select" aria-label={t.nav.providers} value={source}
+                          onChange={(e) => setPackageSource(e.target.value)}>
+                          <option value="">{t.packages.allProviders}</option>
+                          {Array.from(packageCounts, ([id, count]) => (
+                            <option key={id} value={id}>
+                              {providers.find((item) => item.id === id)?.displayName ?? id} ({count.toLocaleString(locale)})
+                            </option>
+                          ))}
+                        </select>
                         <input
                           type="search"
                           className="packages-filter"
+                          aria-label={t.packages.filter}
                           placeholder={t.packages.filter}
                           value={packageFilter}
                           onChange={(e) => setPackageFilter(e.target.value)}
@@ -821,24 +755,10 @@ export default function App() {
                       )}
                     </div>
                   )}
-                  {view === 'recommended' && (
-                    <>
-                      <h2 className="page-title">{forYouTitle}</h2>
-                      <p className="page-hint">{forYouHint}</p>
-                    </>
-                  )}
-                  {view === 'favorites' && <h2 className="page-title">{t.nav.favorites}</h2>}
-                  {view === 'installed' && <h2 className="page-title">{t.nav.installed}</h2>}
-                  {view === 'search' && <h2 className="page-title">{t.search.results}</h2>}
-
-                  {filteredApps.length > 0 && (
-                    <div className="list-toolbar">
-                      <ViewSwitcher value={listView} onChange={(v) => void patchSettings({ listView: v })} />
-                    </div>
-                  )}
-
                   {filteredApps.length === 0 ? (
-                    view === 'packages' && packageFilter.trim() ? (
+                    view === 'search' ? (
+                      <SearchFeedback pending={searchPending} failed={searchFailed} onRetry={handleSearchSubmit} onClear={() => handleSearchChange('')} />
+                    ) : view === 'packages' && packageFilter.trim() ? (
                       <div className="empty-state empty-state--compact">
                         <p>{t.packages.nothingFound}</p>
                       </div>
